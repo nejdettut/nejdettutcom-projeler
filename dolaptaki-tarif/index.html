@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dolaptakiyle Ne Pişirsem? — nejdettut.com</title>
+<meta name="description" content="Evdeki malzemeleri seç; süre, kişi sayısı, diyet ve alerjine göre yapay zekâ 3 ev yemeği tarifi önersin. Eksikleri alışveriş listene ekle.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/dolaptaki-tarif/style.css">
+<style>:root{--accent:#E11D48}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">🍲 Günlük hayat</span>
+    <h1>Dolaptakiyle Ne Pişirsem?</h1>
+    <p>Evde ne varsa seç, yapay zekâ sana 3 ev yemeği önersin. Eksik kalanları tek dokunuşla alışveriş listene ekle.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Bölümler">
+      <button type="button" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="true">Tarif bul</button>
+      <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1">Alışveriş listesi <span class="count" id="list-count">0</span></button>
+      <button type="button" role="tab" id="tab-fav" aria-controls="panel-fav" aria-selected="false" tabindex="-1">Favoriler <span class="count" id="fav-count">0</span></button>
+    </div>
+
+    <section id="panel-find" role="tabpanel" aria-labelledby="tab-find">
+      <form id="form" novalidate>
+        <div class="card step">
+          <h2><b>1</b> Evde neler var?</h2>
+          <label for="ingredient">Malzeme ekle (Enter veya virgülle)</label>
+          <div class="row nowrap">
+            <input id="ingredient" type="text" autocomplete="off" maxlength="200" placeholder="örn. patlıcan, kıyma, yoğurt" enterkeyhint="done">
+            <button type="button" class="btn ghost" id="add-ingredient">Ekle</button>
+          </div>
+          <ul id="chips" class="chips" aria-label="Seçilen malzemeler"></ul>
+          <div id="pantry"></div>
+          <label class="check"><input type="checkbox" id="basics" checked> Tuz, sıvı yağ, su ve karabiber evde var say</label>
+        </div>
+
+        <div class="card step">
+          <h2><b>2</b> Nasıl bir yemek?</h2>
+          <div class="grid grid-2 tight">
+            <div>
+              <label for="time">Ne kadar vaktin var?</label>
+              <select id="time">
+                <option value="15">15 dakika</option>
+                <option value="30" selected>30 dakika</option>
+                <option value="45">45 dakika</option>
+                <option value="60">1 saat</option>
+                <option value="120">2 saate kadar</option>
+              </select>
+            </div>
+            <div>
+              <label for="people">Kaç kişilik?</label>
+              <input id="people" type="number" min="1" max="20" value="4" inputmode="numeric">
+            </div>
+          </div>
+          <fieldset><legend>Beslenme tercihi</legend><div id="diets" class="toggles"></div></fieldset>
+          <fieldset><legend>Kaçınılacak alerjenler</legend><div id="allergens" class="toggles"></div></fieldset>
+          <label for="other-allergy">Başka alerjin veya yemediğin bir şey var mı? (virgülle ayır)</label>
+          <input id="other-allergy" type="text" maxlength="150" autocomplete="off" placeholder="örn. kivi, mantar">
+          <div id="conflict" class="alert info" role="status" hidden></div>
+        </div>
+
+        <div class="row actions">
+          <button type="submit" class="btn" id="submit">Tarif öner</button>
+          <button type="button" class="btn ghost" id="sample">Örnekle doldur</button>
+          <button type="button" class="btn ghost" id="reset">Temizle</button>
+        </div>
+        <p class="alert info">⚠️ Alerjin varsa her tarifi ve aldığın ürünlerin etiketini <strong>kendin kontrol et</strong>. Yapay zekâ hata yapabilir; alerjen içermediği garanti edilemez.</p>
+        <div id="error" role="alert"></div>
+      </form>
+      <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+      <div id="loading" class="grid cards" hidden aria-hidden="true">
+        <div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>
+      </div>
+      <div id="results" class="result"></div>
+    </section>
+
+    <section id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+      <div class="card">
+        <h2>Alışveriş listesi</h2>
+        <form id="manual-form">
+          <label for="manual">Listeye elle ekle</label>
+          <div class="row nowrap">
+            <input id="manual" type="text" maxlength="60" autocomplete="off" placeholder="örn. ekmek">
+            <button type="submit" class="btn ghost">Ekle</button>
+          </div>
+        </form>
+        <ul id="shopping" class="shopping"></ul>
+        <div class="row" id="list-actions">
+          <button type="button" class="btn ghost" id="list-copy">Kopyala</button>
+          <button type="button" class="btn ghost" id="list-download">.txt indir</button>
+          <button type="button" class="btn ghost" id="list-print">Yazdır</button>
+          <button type="button" class="btn ghost" id="list-remove-checked">Alınanları sil</button>
+          <button type="button" class="btn ghost" id="list-clear">Listeyi boşalt</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-fav" role="tabpanel" aria-labelledby="tab-fav" hidden>
+      <div id="favorites"></div>
+    </section>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/dolaptaki-tarif/app.js"></script>
+</body>
+</html>

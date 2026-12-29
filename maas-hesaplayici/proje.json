@@ -1,0 +1,13 @@
+{
+  "slug": "maas-hesaplayici",
+  "title": "Brütten Nete Maaş Hesaplayıcı (2026)",
+  "tagline": "Brütten nete, netten brüte 12 aylık bordro",
+  "description": "2026 parametreleriyle brütten nete ve netten brüte maaş hesabı yapar; 12 aylık tablo, grafik ve işveren maliyetini gösterir.",
+  "longDescription": "İş teklifi değerlendirirken ya da zam pazarlığı yaparken asıl soru şudur: elime ne geçecek? Bu araç brüt maaşı ay ay nete çevirir, hedeflediğin net için gereken brütü de bulur.\n\nHesap Python ile sunucuda yapılır. SGK işçi payı, işsizlik sigortası, kümülatif gelir vergisi dilimleri, damga vergisi ve asgari ücret istisnası dikkate alınır. Netten brüte hesap ikili arama ile her ay için ayrı ayrı yapılır.\n\nTüm oranlar ve vergi dilimleri Ayarlar panelinden değiştirilebilir; varsayılanlar 2026 değerleridir.",
+  "features": ["Brütten nete ve netten brüte", "12 aylık bordro tablosu ve aylık grafik", "Asgari ücret gelir ve damga vergisi istisnası", "İşveren maliyeti (0, 2 veya 5 puan indirim)", "Yıl içi zam ve devreden matrah", "Düzenlenebilir 2026 parametreleri", "CSV indirme, kopyalama ve yazdırma"],
+  "howItWorks": ["Hesaplama yönünü seç ve maaşı yaz", "İstersen zam, indirim ve parametreleri ayarla", "Ay ay tabloyu ve grafiği incele, CSV olarak indir"],
+  "techStack": ["Python (Vercel serverless, standart kütüphane)", "JavaScript", "SVG", "HTML/CSS"],
+  "category": "kariyer",
+  "emoji": "💼",
+  "disclaimer": "Sonuçlar tahminidir; resmî bordro, mali müşavirlik veya hukuki görüş yerine geçmez."
+}

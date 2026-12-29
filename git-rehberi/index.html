@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Komut Rehberi — nejdettut.com</title>
+<meta name="description" content="Durumunu Türkçe anlat; yapay zekâ doğru Git komutlarını, risk seviyesini ve geri alma yolunu göstersin. Kopya kâğıdı ve görsel commit grafiği.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/git-rehberi/style.css">
+<style>:root{--accent:#6366F1}</style>
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Yazılım</span>
+  <h1>🌿 Git Komut Rehberi</h1>
+  <p>Başına geleni Türkçe anlat, hangi komutu çalıştıracağını, ne kadar riskli olduğunu ve nasıl geri alacağını gör.</p>
+</section>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Bölümler">
+    <button role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true">Durumunu anlat</button>
+    <button role="tab" id="tab-sheet" aria-controls="panel-sheet" aria-selected="false" tabindex="-1">Kopya kâğıdı</button>
+    <button role="tab" id="tab-graph" aria-controls="panel-graph" aria-selected="false" tabindex="-1">Görsel anlatım</button>
+  </div>
+
+  <section id="panel-ask" role="tabpanel" aria-labelledby="tab-ask">
+    <form class="card" id="ask-form">
+      <label for="situation">Ne oldu, ne yapmak istiyorsun?</label>
+      <textarea id="situation" maxlength="1500" placeholder="Örn. Yanlışlıkla main dalına commit attım, henüz push etmedim."></textarea>
+      <div class="chips" id="examples" aria-label="Örnek durumlar"></div>
+      <div class="row">
+        <button class="btn" type="submit" id="ask-btn">Komutları bul</button>
+        <button class="ghost" type="button" id="sample-btn">Örnekle doldur</button>
+        <span class="muted small">Ctrl/⌘ + Enter ile de gönderebilirsin.</span>
+      </div>
+      <p class="muted small">Şifre, erişim anahtarı veya gizli adres yazma.</p>
+      <div id="ask-error" role="alert"></div>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+    <div class="card history" id="history-card" hidden>
+      <div class="row between">
+        <h2>Son sorduklarım</h2>
+        <button class="ghost small" type="button" id="history-clear">Geçmişi temizle</button>
+      </div>
+      <ul id="history-list"></ul>
+    </div>
+  </section>
+
+  <section id="panel-sheet" role="tabpanel" aria-labelledby="tab-sheet" hidden>
+    <div class="card">
+      <label for="search">Senaryo veya komut ara (internet gerektirmez)</label>
+      <input id="search" type="search" placeholder="Örn. geri al, stash, çakışma, push" autocomplete="off">
+      <div class="chips" id="groups" aria-label="Gruplar"></div>
+      <div class="row between">
+        <span class="muted small" id="count" aria-live="polite"></span>
+        <button class="ghost small" type="button" id="download-sheet">Tümünü indir (.md)</button>
+      </div>
+      <p class="muted small">Açılı parantez içindekileri (ör. <code>&lt;dal&gt;</code>) kendi değerinle değiştir.</p>
+    </div>
+    <div id="sheet"></div>
+  </section>
+
+  <section id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden>
+    <div class="card">
+      <div class="chips" id="scenarios" aria-label="Senaryolar"></div>
+      <div class="graph-box"><svg id="graph" viewBox="0 0 480 250" role="img" aria-label="Commit grafiği"></svg></div>
+      <p class="step-cmd"><code id="step-cmd"></code></p>
+      <p id="step-note" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn" type="button" id="next-step">Sonraki adım</button>
+        <button class="ghost" type="button" id="play">Oynat</button>
+        <button class="ghost" type="button" id="reset">Baştan</button>
+        <span class="muted small" id="step-count"></span>
+      </div>
+      <p class="muted small">Daire = commit · çizgi = önceki commit bağlantısı · etiket = dal · HEAD = şu an üzerinde olduğun yer · soluk daire = hiçbir dalın göstermediği eski commit.</p>
+    </div>
+  </section>
+</main>
+
+<script src="/shared/lab.js"></script>
+<script src="/git-rehberi/data.js"></script>
+<script src="/git-rehberi/app.js"></script>
+</body>
+</html>

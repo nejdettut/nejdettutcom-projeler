@@ -1,0 +1,26 @@
+{
+  "slug": "profil-kocu",
+  "title": "Profesyonel Profil Koçu",
+  "tagline": "Profilini puanla, öncesi ve sonrasıyla güçlendir",
+  "description": "LinkedIn gibi platformlar için profesyonel ağ profilini hedef rolüne göre değerlendirir. Puan, başlık önerileri, yeni hakkında metni, güçlü deneyim maddeleri ve anahtar kelimeler sunar.",
+  "longDescription": "İş arayan veya kariyerinde yön değiştiren birçok kişi ne yaptığını biliyor ama bunu profesyonel ağ profilinde etkili anlatmakta zorlanıyor. Profil Koçu mevcut başlığını, hakkında metnini ve deneyim maddelerini hedef rolünle birlikte inceler.\n\nSonuçta dört alt puandan oluşan 100 üzerinden bir profil puanı, üç alternatif başlık, yeniden yazılmış hakkında metni ve eylem fiiliyle başlayan deneyim maddeleri alırsın. Her bölüm öncesi ve sonrasıyla yan yana gösterilir.\n\nYapay zekâ rakam uydurmaması için yönlendirilir: bilmediği sonuçları köşeli parantezle boş bırakır, sen gerçek değerlerle doldurursun.",
+  "features": [
+    "100 üzerinden profil puanı ve dört alt puan",
+    "3 alternatif başlık önerisi",
+    "Yeniden yazılmış hakkında metni",
+    "Eylem fiili ve ölçülebilir sonuçla deneyim maddeleri",
+    "Profilde olan ve eksik olan anahtar kelimeler",
+    "İşaretlenebilir yapılacaklar listesi",
+    "Öncesi ve sonrası karşılaştırması, bölüm bazında kopyalama",
+    "Türkçe veya İngilizce profil metni, .md indirme ve yazdırma"
+  ],
+  "howItWorks": [
+    "Hedef rolünü yaz ve mevcut profil metinlerini yapıştır",
+    "Yapay zekâ profili hedef role göre değerlendirir",
+    "Puanı ve önerileri öncesi ve sonrasıyla karşılaştır",
+    "Köşeli parantezleri gerçek rakamlarla doldurup profiline kopyala"
+  ],
+  "techStack": ["JavaScript", "HTML", "CSS", "Yapay zekâ (Groq, sunucu tarafı)", "localStorage"],
+  "category": "kariyer",
+  "emoji": "🌟"
+}

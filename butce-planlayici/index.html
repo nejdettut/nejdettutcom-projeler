@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aylık Bütçe Planlayıcı · nejdettut.com</title>
+<meta name="description" content="Gelir ve giderlerini ay ay planla, gerçekleşenle karşılaştır, 50/30/20 kuralına göre tasarrufunu gör. Veriler yalnızca tarayıcında saklanır.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/butce-planlayici/style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">Finans</span>
+    <h1>📊 Aylık Bütçe Planlayıcı</h1>
+    <p>Gelirini ve giderlerini planla, ay sonunda gerçekleşenle karşılaştır. Paranın nereye gittiğini ve 50/30/20 kuralına ne kadar yakın olduğunu gör.</p>
+  </section>
+
+  <div class="wrap stack">
+    <div id="notice" role="status" aria-live="polite"></div>
+
+    <section class="card" aria-label="Ay seçimi ve araçlar">
+      <div class="monthbar">
+        <button type="button" class="btn ghost icon" id="prevMonth" aria-label="Önceki ay">‹</button>
+        <div class="monthfield">
+          <label for="monthInput" class="sr">Ay seç</label>
+          <input type="month" id="monthInput" min="2000-01" max="2100-12">
+          <strong id="monthTitle" aria-live="polite"></strong>
+        </div>
+        <button type="button" class="btn ghost icon" id="nextMonth" aria-label="Sonraki ay">›</button>
+      </div>
+      <div class="chips" id="savedMonths" aria-label="Kayıtlı aylar"></div>
+      <div class="row tools">
+        <button type="button" class="btn ghost" id="sampleBtn">Örnekle doldur</button>
+        <button type="button" class="btn ghost" id="exportBtn">CSV indir</button>
+        <button type="button" class="btn ghost" id="importBtn">CSV yükle</button>
+        <input type="file" id="importFile" accept=".csv,text/csv" hidden>
+        <button type="button" class="btn ghost" id="printBtn">Yazdır</button>
+        <button type="button" class="btn ghost danger" id="deleteMonth">Bu ayı sil</button>
+      </div>
+    </section>
+
+    <section class="card empty" id="emptyState" hidden>
+      <h2>Bu ay için henüz bütçe yok</h2>
+      <p class="muted">Hazır kategorilerle sıfırdan başlayabilir ya da son ayın planını kopyalayabilirsin.</p>
+      <div class="row center">
+        <button type="button" class="btn" id="startBtn">Hazır kategorilerle başla</button>
+        <button type="button" class="btn ghost" id="copyBtn">Önceki ayın planını kopyala</button>
+        <button type="button" class="btn ghost" id="emptySample">Örnekle doldur</button>
+      </div>
+    </section>
+
+    <div id="content" class="stack" hidden>
+      <fieldset class="basis">
+        <legend>Özet ve grafikler hangi tutarlara göre olsun?</legend>
+        <label><input type="radio" name="basis" value="actual"> Gerçekleşen</label>
+        <label><input type="radio" name="basis" value="planned"> Planlanan</label>
+      </fieldset>
+      <p class="muted small" id="basisNote"></p>
+
+      <section class="tiles" aria-label="Ay özeti">
+        <div class="card tile"><span>Toplam gelir</span><strong id="tIncome"></strong><small id="tIncomeSub"></small></div>
+        <div class="card tile"><span>Toplam harcama</span><strong id="tSpend"></strong><small id="tSpendSub"></small></div>
+        <div class="card tile"><span>Kalan para</span><strong id="tLeft"></strong><small id="tLeftSub"></small></div>
+        <div class="card tile"><span>Tasarruf oranı</span><strong id="tRate"></strong><small id="tRateSub"></small></div>
+      </section>
+
+      <section class="card">
+        <h2>Gelirler</h2>
+        <div class="rows-head income" aria-hidden="true"><span>Gelir kalemi</span><span>Planlanan (₺)</span><span>Gerçekleşen (₺)</span><span></span></div>
+        <div id="incomeRows"></div>
+        <button type="button" class="btn ghost add" id="addIncome">+ Gelir ekle</button>
+      </section>
+
+      <section class="card">
+        <h2>Giderler ve birikim</h2>
+        <p class="muted small">Her kalemi <b>İhtiyaç</b>, <b>İstek</b> ya da <b>Birikim / ek borç ödemesi</b> olarak işaretle. Birikime ayırdığın para harcama sayılmaz.</p>
+        <div class="rows-head expense" aria-hidden="true"><span>Kategori</span><span>Grup</span><span>Planlanan (₺)</span><span>Gerçekleşen (₺)</span><span></span></div>
+        <div id="expenseRows"></div>
+        <button type="button" class="btn ghost add" id="addExpense">+ Kategori ekle</button>
+      </section>
+
+      <section class="card">
+        <h2>50 / 30 / 20 karşılaştırması</h2>
+        <p class="muted small">Yaygın bir başlangıç kuralı: gelirin %50'si ihtiyaçlara, %30'u isteklere, %20'si birikime. Dikey çizgi hedefi gösterir.</p>
+        <div id="rule"></div>
+      </section>
+
+      <div class="grid grid-2 charts">
+        <section class="card">
+          <h2>Para nereye gidiyor?</h2>
+          <div class="chartbox"><canvas id="donut" role="img" aria-label="Gider kategorilerinin dağılımı; tutarlar alttaki listede"></canvas><p class="nodata" id="donutEmpty">Gösterilecek gider yok.</p></div>
+          <ul class="legend" id="donutLegend"></ul>
+        </section>
+        <section class="card">
+          <h2>Planlanan ve gerçekleşen</h2>
+          <div class="chartbox" id="barBox"><canvas id="bars" role="img" aria-label="Kategori bazında planlanan ve gerçekleşen tutarlar; değerler gider tablosunda"></canvas><p class="nodata" id="barsEmpty">Gösterilecek tutar yok.</p></div>
+        </section>
+      </div>
+
+      <section class="card" id="trendCard" hidden>
+        <h2>Aylara göre gelir ve harcama</h2>
+        <div class="chartbox"><canvas id="trend" role="img" aria-label="Aylara göre gelir ve harcama; değerler alttaki tabloda"></canvas></div>
+        <details><summary>Tablo olarak göster</summary><div class="tablewrap md" id="trendTable"></div></details>
+      </section>
+
+      <section class="card ai">
+        <h2>Yapay zekâdan 5 tasarruf önerisi</h2>
+        <p class="muted small">Yalnızca kategori toplamları gönderilir. İsimler, notlar ve kendi eklediğin kategori adları gönderilmez.</p>
+        <details><summary>Gönderilecek veriyi gör</summary><pre id="aiPreview"></pre></details>
+        <button type="button" class="btn" id="aiBtn">Bütçe önerisi al</button>
+        <div id="aiError" role="alert"></div>
+        <p class="alert info" id="aiStale" hidden>Rakamlar değişti. Güncel öneri için tekrar iste.</p>
+        <div class="result md" id="aiResult" aria-live="polite"></div>
+        <button type="button" class="btn ghost" id="copyAdvice" hidden>Öneriyi kopyala</button>
+      </section>
+    </div>
+
+    <p class="alert info">Bu araç bilgilendirme amaçlıdır, finansal danışmanlık değildir. Hesaplar girdiğin tutarlara dayanır ve tahminidir. Veriler yalnızca bu tarayıcıda saklanır; yedek için CSV indir.</p>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
+<script src="/butce-planlayici/app.js"></script>
+</body>
+</html>

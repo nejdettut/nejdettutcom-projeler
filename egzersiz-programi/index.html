@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kişisel Egzersiz Programı · nejdettut.com</title>
+<meta name="description" content="Hedefine, seviyene ve elindeki ekipmana göre yapay zekâ ile haftalık egzersiz planı oluştur; sesli sayaçla antrenman yap ve haftalık serini takip et.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/egzersiz-programi/style.css">
+<style>:root{--accent:#059669}@media (prefers-color-scheme:dark){:root{--accent:#34D399}}</style>
+</head>
+<body>
+<main>
+  <section class="hero no-print">
+    <span class="eyebrow">Sağlık</span>
+    <h1>Kişisel Egzersiz Programı 🏃</h1>
+    <p>Hedefini ve imkânlarını söyle, sana haftalık bir plan hazırlansın. Sesli sayaçla uygula, günleri işaretle, serini büyüt.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="alert info no-print" role="note">
+      <strong>Önemli:</strong> Bu plan genel bilgilendirme amaçlıdır, tıbbi öneri değildir. Bir sağlık sorunun, sakatlığın veya hamilelik durumun varsa başlamadan önce doktoruna danış. Ağrı, baş dönmesi, göğüste sıkışma veya nefes darlığı olursa hemen dur.
+    </div>
+
+    <form id="planForm" class="card no-print" novalidate>
+      <div class="grid grid-2 form-grid">
+        <div><label for="goal">Hedefin</label>
+          <select id="goal"><option>Genel sağlık</option><option>Kondisyon</option><option>Esneklik</option><option>Güç</option></select></div>
+        <div><label for="level">Seviyen</label>
+          <select id="level"><option value="Başlangıç">Başlangıç (yeni başlıyorum)</option><option value="Orta">Orta (ara sıra yapıyorum)</option><option value="İleri">İleri (düzenli yapıyorum)</option></select></div>
+        <div><label for="days">Haftada kaç gün?</label>
+          <select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div><label for="minutes">Günde kaç dakika?</label>
+          <select id="minutes"><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option></select></div>
+        <div><label for="equipment">Ekipman</label>
+          <select id="equipment"><option value="Yok">Yok (vücut ağırlığı)</option><option value="Dambıl">Dambıl</option><option value="Direnç bandı">Direnç bandı</option><option value="Dambıl ve direnç bandı">Dambıl ve direnç bandı</option></select></div>
+      </div>
+      <label for="limits">Kısıtların veya dikkat edilmesi gerekenler (isteğe bağlı)</label>
+      <textarea id="limits" maxlength="600" placeholder="Örn. dizim hassas, zıplamalı hareket istemiyorum; evde sessiz çalışmalıyım"></textarea>
+      <div class="row actions">
+        <button type="submit" class="btn" id="generateBtn">Planımı oluştur</button>
+        <button type="button" class="btn ghost" id="sampleBtn">Örnekle doldur</button>
+        <button type="button" class="btn ghost" id="demoBtn">Hazır örnek planı gör</button>
+      </div>
+      <div id="errorBox" aria-live="polite"></div>
+    </form>
+
+    <div id="loading" class="card loading" hidden role="status">Planın hazırlanıyor… Bu işlem yarım dakika kadar sürebilir.</div>
+
+    <section id="stats" class="stats" hidden aria-label="Haftalık ilerleme"></section>
+    <section id="plan" class="result" aria-live="polite"></section>
+  </div>
+</main>
+
+<dialog id="timer" aria-labelledby="timerName">
+  <div class="t-head"><span id="timerCount" class="small muted"></span>
+    <div class="row"><button type="button" class="btn ghost mini" id="soundBtn" aria-pressed="true">🔊 Ses açık</button>
+    <button type="button" class="btn ghost mini" id="closeBtn">Kapat</button></div></div>
+  <progress id="timerBar" max="1" value="0" aria-label="Antrenman ilerlemesi"></progress>
+  <p id="timerPhase" class="phase" aria-live="assertive"></p>
+  <h2 id="timerName"></h2>
+  <div id="timerClock" class="clock" role="timer"></div>
+  <p id="timerCue" class="muted"></p>
+  <p id="timerNext" class="small muted"></p>
+  <div class="row t-controls">
+    <button type="button" class="btn ghost" id="prevBtn">◀ Geri</button>
+    <button type="button" class="btn" id="mainBtn">Duraklat</button>
+    <button type="button" class="btn ghost" id="skipBtn">Atla ▶</button>
+  </div>
+  <p class="small muted">Ağrı hissedersen dur.</p>
+</dialog>
+
+<script src="/shared/lab.js"></script>
+<script src="/egzersiz-programi/app.js"></script>
+</body>
+</html>

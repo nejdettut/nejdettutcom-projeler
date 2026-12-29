@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ön Yazı (Cover Letter) Oluşturucu — nejdettut.com</title>
+<meta name="description" content="İş ilanını ve deneyimini yapıştır; yapay zekâ ilana özel ön yazını Türkçe veya İngilizce hazırlasın, karşılanan ve eksik kalan şartları göstersin.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/on-yazi-olusturucu/style.css">
+<style>:root{--accent:#7C3AED}</style>
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Kariyer</span>
+  <h1>✉️ Ön Yazı Oluşturucu</h1>
+  <p>İş ilanını ve kısa deneyim notlarını yapıştır. Yapay zekâ ilana özel bir ön yazı (cover letter) hazırlasın; hangi şartları karşıladığını da gör.</p>
+</section>
+
+<main class="wrap">
+  <form id="form" class="card" novalidate>
+    <div class="row between">
+      <h2>1. İlan ve deneyimin</h2>
+      <div class="row">
+        <button type="button" class="btn ghost sm" id="sampleBtn">Örnekle doldur</button>
+        <button type="button" class="btn ghost sm" id="clearBtn">Temizle</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2 fields">
+      <div>
+        <label for="fullName">Adın Soyadın <span class="muted">(isteğe bağlı)</span></label>
+        <input id="fullName" autocomplete="name" maxlength="80">
+      </div>
+      <div>
+        <label for="company">Şirket / kurum <span class="muted">(isteğe bağlı)</span></label>
+        <input id="company" maxlength="100">
+      </div>
+      <div>
+        <label for="position">Pozisyon <span class="muted">(isteğe bağlı)</span></label>
+        <input id="position" maxlength="100">
+      </div>
+    </div>
+
+    <label for="jobAd">İş ilanı metni *</label>
+    <textarea id="jobAd" rows="8" maxlength="4500" required aria-describedby="jobAdCount" placeholder="İlandaki görev tanımını ve aranan nitelikleri yapıştır…"></textarea>
+    <div class="count muted small" id="jobAdCount"></div>
+
+    <label for="cv">Özgeçmiş / deneyim notların *</label>
+    <textarea id="cv" rows="6" maxlength="3000" required aria-describedby="cvCount cvHint" placeholder="Kısa maddeler yeterli: eğitim, iş deneyimi, projeler, beceriler, sertifikalar…"></textarea>
+    <div class="count muted small" id="cvCount"></div>
+    <p class="muted small" id="cvHint">Yazdıkların metni üretmek için yapay zekâ servisine gönderilir. T.C. kimlik numarası, açık adres gibi bilgileri ekleme.</p>
+
+    <h2>2. Üslup</h2>
+    <div class="options">
+      <fieldset><legend>Ton</legend><div class="seg">
+        <label><input type="radio" name="tone" value="resmi" checked><span>Resmi</span></label>
+        <label><input type="radio" name="tone" value="samimi"><span>Samimi</span></label>
+        <label><input type="radio" name="tone" value="ozguvenli"><span>Özgüvenli</span></label>
+      </div></fieldset>
+      <fieldset><legend>Dil</legend><div class="seg">
+        <label><input type="radio" name="language" value="tr" checked><span>Türkçe</span></label>
+        <label><input type="radio" name="language" value="en"><span>İngilizce</span></label>
+      </div></fieldset>
+      <fieldset><legend>Uzunluk</legend><div class="seg">
+        <label><input type="radio" name="length" value="kisa"><span>Kısa</span></label>
+        <label><input type="radio" name="length" value="orta" checked><span>Orta</span></label>
+        <label><input type="radio" name="length" value="uzun"><span>Uzun</span></label>
+      </div></fieldset>
+    </div>
+
+    <button type="submit" class="btn wide" id="generateBtn">Ön yazımı oluştur</button>
+    <div id="formError" role="alert"></div>
+  </form>
+
+  <div id="status" class="sr-only" aria-live="polite"></div>
+
+  <div id="loading" class="card result-card" hidden>
+    <p class="muted">İlan inceleniyor ve ön yazın yazılıyor…</p>
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div><div class="skeleton"></div><div class="skeleton short"></div>
+  </div>
+
+  <div id="empty" class="card result-card empty">
+    <strong>Ön yazın burada görünecek</strong>
+    <p class="muted small">Düzenlenebilir metin, karşılanan ve eksik şartlar ile başvuru ipuçları.</p>
+  </div>
+
+  <section id="result" class="result-grid" hidden aria-labelledby="resultTitle">
+    <div class="card">
+      <div class="row between">
+        <h2 id="resultTitle" tabindex="-1">Ön yazın</h2>
+        <div class="row versions" id="versions" role="group" aria-label="Sürümler"></div>
+      </div>
+      <label for="letter" class="sr-only">Ön yazı metni (düzenlenebilir)</label>
+      <textarea id="letter" spellcheck="true"></textarea>
+      <div class="muted small" id="letterStats"></div>
+      <div class="row actions">
+        <button type="button" class="btn" id="copyBtn">Kopyala</button>
+        <button type="button" class="btn ghost" id="txtBtn">.txt indir</button>
+        <button type="button" class="btn ghost" id="htmlBtn">Word için .html indir</button>
+        <button type="button" class="btn ghost" id="printBtn">Yazdır / PDF</button>
+        <button type="button" class="btn ghost" id="saveBtn">Taslağı kaydet</button>
+        <button type="button" class="btn ghost" id="variantBtn">Başka sürüm üret</button>
+      </div>
+      <div id="resultError" role="alert"></div>
+    </div>
+
+    <aside class="card">
+      <h2>İlanla eşleşme</h2>
+      <div id="score"></div>
+      <h3>Karşılanan şartlar</h3>
+      <p class="muted small" id="matchHint">Bir şarta tıkla, mektupta karşılığı olan cümle seçilsin.</p>
+      <ul class="reqs" id="matched"></ul>
+      <h3>Eksik görünen şartlar</h3>
+      <ul class="reqs" id="missing"></ul>
+      <h3>İpuçları</h3>
+      <ul class="tips" id="tips"></ul>
+    </aside>
+  </section>
+
+  <section class="card drafts" aria-labelledby="draftsTitle">
+    <h2 id="draftsTitle">Kayıtlı taslaklar</h2>
+    <p class="muted small">Taslaklar yalnızca bu tarayıcıda saklanır.</p>
+    <ul id="drafts"></ul>
+  </section>
+</main>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="/shared/lab.js"></script>
+<script src="/on-yazi-olusturucu/app.js"></script>
+</body>
+</html>

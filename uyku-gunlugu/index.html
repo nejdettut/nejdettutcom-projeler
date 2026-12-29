@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uyku Günlüğü ve Analizi</title>
+<meta name="description" content="Uykunu kaydet; süre, düzen, kalite ve uyku borcunu grafiklerle izle. Veriler tarayıcında kalır.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/uyku-gunlugu/style.css">
+<style>:root{--accent:#047857}</style>
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Sağlık</span>
+  <h1>😴 Uyku Günlüğü ve Analizi</h1>
+  <p>Her sabah bir dakikada geceni kaydet; süreni, düzenini ve uyku borcunu grafiklerle gör. Kayıtların bu tarayıcıda saklanır.</p>
+</section>
+
+<main class="wrap">
+  <div class="alert info" role="note">Bu araç tıbbi tanı koymaz. Uykusuzluk haftalarca sürüyorsa, gündüz aşırı uykululuk yaşıyorsan ya da horlamaya nefes durmaları eşlik ediyorsa bir doktora başvur.</div>
+
+  <div class="grid grid-2 top">
+    <form class="card" id="entryForm" novalidate>
+      <h2 id="formTitle">Gece kaydı</h2>
+      <label for="date">Uyandığın gün</label>
+      <input type="date" id="date" required>
+      <div class="two">
+        <div><label for="bed">Yatış saati</label><input type="time" id="bed" required></div>
+        <div><label for="wake">Kalkış saati</label><input type="time" id="wake" required></div>
+      </div>
+      <div class="two">
+        <div><label for="latency">Uykuya dalma (dk)</label><input type="number" id="latency" min="0" max="600" step="1" value="15" inputmode="numeric"></div>
+        <div><label for="awakenings">Gece uyanma sayısı</label><input type="number" id="awakenings" min="0" max="30" step="1" value="0" inputmode="numeric"></div>
+      </div>
+      <div class="two">
+        <div><label for="caffeine">Kafein (son 6 saat, bardak)</label><input type="number" id="caffeine" min="0" max="20" step="1" value="0" inputmode="numeric"></div>
+        <div><label for="screen">Yatmadan önce ekran (dk)</label><input type="number" id="screen" min="0" max="600" step="5" value="30" inputmode="numeric"></div>
+      </div>
+      <fieldset class="quality">
+        <legend>Uyku kalitesi</legend>
+        <label><input type="radio" name="quality" value="1"><span>1<small>Çok kötü</small></span></label>
+        <label><input type="radio" name="quality" value="2"><span>2<small>Kötü</small></span></label>
+        <label><input type="radio" name="quality" value="3" checked><span>3<small>Orta</small></span></label>
+        <label><input type="radio" name="quality" value="4"><span>4<small>İyi</small></span></label>
+        <label><input type="radio" name="quality" value="5"><span>5<small>Harika</small></span></label>
+      </fieldset>
+      <label for="note">Not (isteğe bağlı, yapay zekâya gönderilmez)</label>
+      <input type="text" id="note" maxlength="200">
+      <div class="row actions">
+        <button class="btn" type="submit">Kaydet</button>
+        <button class="btn ghost" type="button" id="resetBtn">Temizle</button>
+      </div>
+      <div id="formMsg" aria-live="polite"></div>
+    </form>
+
+    <section class="card" aria-labelledby="sumTitle">
+      <h2 id="sumTitle">Özet</h2>
+      <label for="target">Hedef uyku süresi (saat)</label>
+      <input type="number" id="target" min="4" max="12" step="0.25" value="8" inputmode="decimal">
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <p class="muted small" id="statsNote"></p>
+      <div id="habits"></div>
+      <div class="row actions">
+        <button class="btn ghost" type="button" id="demoBtn">Örnekle doldur</button>
+        <button class="btn ghost" type="button" id="demoClearBtn" hidden>Örnek verileri sil</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card block" aria-labelledby="chartTitle">
+    <div class="row between">
+      <h2 id="chartTitle">Grafikler</h2>
+      <div class="range"><label for="range">Aralık</label>
+        <select id="range"><option value="7">Son 7 gün</option><option value="14" selected>Son 14 gün</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option></select></div>
+    </div>
+    <p class="muted" id="chartEmpty">Grafikler için en az bir gece kaydet ya da “Örnekle doldur” düğmesini kullan.</p>
+    <div id="charts" hidden>
+      <h3>Uyku süresi (saat)</h3>
+      <p class="muted small">Kesik çizgi hedef süreni gösterir.</p>
+      <div class="chart"><canvas id="durationChart" role="img" aria-label="Günlere göre uyku süresi grafiği; değerler aşağıdaki tabloda"></canvas></div>
+      <h3>Düzen: yatış ve kalkış saatleri</h3>
+      <p class="muted small">Çizgiler ne kadar düzse uyku saatlerin o kadar tutarlı.</p>
+      <div class="chart"><canvas id="timeChart" role="img" aria-label="Günlere göre yatış ve kalkış saati grafiği; değerler aşağıdaki tabloda"></canvas></div>
+      <h3>Uyku kalitesi (1–5)</h3>
+      <div class="chart short"><canvas id="qualityChart" role="img" aria-label="Günlere göre uyku kalitesi grafiği; değerler aşağıdaki tabloda"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card block" aria-labelledby="aiTitle">
+    <h2 id="aiTitle">Haftalık yorum</h2>
+    <p class="muted small">Son 14 günün yalnızca sayısal özeti (saat, süre, sayılar, puan) yapay zekâya gönderilir. Notların ve tarihler gönderilmez. En az 3 kayıt gerekir.</p>
+    <div class="row">
+      <button class="btn" type="button" id="aiBtn">Haftalık yorum</button>
+      <button class="btn ghost" type="button" id="copyBtn" hidden>Yorumu kopyala</button>
+    </div>
+    <details><summary>Gönderilecek veriyi gör</summary><pre id="preview"></pre></details>
+    <div id="aiErr" aria-live="assertive"></div>
+    <div class="result md" id="aiResult" aria-live="polite"></div>
+  </section>
+
+  <section class="card block" aria-labelledby="listTitle">
+    <div class="row between">
+      <h2 id="listTitle">Kayıtlar</h2>
+      <div class="row">
+        <button class="btn ghost" type="button" id="exportBtn">CSV indir</button>
+        <label class="btn ghost filebtn" for="importFile">CSV yükle</label>
+        <input type="file" id="importFile" class="sr-only" accept=".csv,text/csv">
+      </div>
+    </div>
+    <div id="dataMsg" aria-live="polite"></div>
+    <p class="muted" id="listEmpty">Henüz kayıt yok.</p>
+    <div class="scroll" id="tableWrap" tabindex="0" role="region" aria-label="Kayıt tablosu" hidden>
+      <table><thead><tr><th>Tarih</th><th>Yatış</th><th>Kalkış</th><th>Süre</th><th>Uyanma</th><th>Kafein</th><th>Ekran</th><th>Kalite</th><th>Not</th><th><span class="sr-only">İşlemler</span></th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="/shared/lab.js"></script>
+<script src="/uyku-gunlugu/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "slug": "git-rehberi",
+  "title": "Git Komut Rehberi",
+  "tagline": "Durumunu Türkçe anlat, doğru Git komutunu riskiyle birlikte gör.",
+  "description": "Git'te başına geleni Türkçe yazarsın; yapay zekâ sıralı komutları, risk seviyesini, uyarıları ve geri alma yolunu verir. Çevrimdışı kopya kâğıdı ve hareketli commit grafiği de içinde.",
+  "longDescription": "Git öğrenirken en zor an, bir şeyler ters gittiğinde hangi komutun güvenli olduğunu bilememektir. Git Komut Rehberi bu anı hedefler: \"yanlışlıkla main'e commit attım\" gibi bir cümle yeter.\n\nHer öneride komutlar açıklamalarıyla sıralanır, düşük, orta veya yüksek risk rozeti gösterilir ve nasıl geri alınacağı yazılır. Tarayıcıdaki ek bir kontrol, reset --hard veya zorla push gibi tehlikeli komutları yakalayıp riski yükseltir.\n\nKopya kâğıdı başlangıç, dal, geri alma, uzak depo ve çakışma gruplarındaki senaryoları yapay zekâ kullanmadan aratır. Görsel anlatım bölümünde commit, branch, merge, rebase, revert ve reset adım adım grafikte izlenir.",
+  "features": ["Türkçe durumdan sıralı Git komutları", "Düşük / orta / yüksek risk rozeti ve uyarılar", "Her komut için tek tıkla kopyalama, sonucu .md indirme", "40'tan fazla senaryoluk aranabilir çevrimdışı kopya kâğıdı", "Hareketli SVG commit grafiği: commit, branch, merge, rebase, revert, reset", "Son soruların tarayıcıda saklanması"],
+  "howItWorks": ["Durumunu bir iki cümleyle yaz veya örnek seç", "Yapay zekâ komutları, riski, uyarıları ve geri alma yolunu döndürür", "Açıklamaları oku, komutları tek tek kopyalayıp terminalde çalıştır", "Mantığını görmek için görsel anlatımı aç"],
+  "techStack": ["JavaScript", "SVG", "HTML/CSS", "Yapay zekâ (LLM)", "localStorage"],
+  "category": "yazilim",
+  "emoji": "🌿"
+}

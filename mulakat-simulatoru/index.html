@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İş Mülakatı Simülatörü — nejdettut.com</title>
+<meta name="description" content="Pozisyonunu yaz, yapay zekâ mülakatçı 6 soru sorsun. Yazarak veya sesle cevapla, anında geri bildirim ve puan karnesi al.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/mulakat-simulatoru/style.css">
+<style>:root{--accent:#7C3AED}</style>
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Kariyer · Yapay Zekâ</span>
+  <h1>🎤 İş Mülakatı Simülatörü</h1>
+  <p>Gerçek mülakattan önce prova yap: 6 soru, her cevaba kısa geri bildirim ve sonunda ayrıntılı puan karnesi.</p>
+</section>
+
+<main class="wrap">
+  <noscript><div class="alert err">Bu uygulama için JavaScript açık olmalı.</div></noscript>
+  <ol class="steps" aria-label="Aşamalar">
+    <li id="step-setup" aria-current="step">1. Hazırlık</li>
+    <li id="step-interview">2. Mülakat</li>
+    <li id="step-report">3. Karne</li>
+  </ol>
+
+  <section id="setup">
+    <form id="setup-form" class="card">
+      <div class="grid grid-2">
+        <div>
+          <label for="position">Pozisyon *</label>
+          <input id="position" required maxlength="100" placeholder="Örn. Ön yüz geliştirici">
+        </div>
+        <div>
+          <label for="seniority">Deneyim seviyesi</label>
+          <select id="seniority">
+            <option>Stajyer / Yeni mezun</option>
+            <option selected>Junior (0-2 yıl)</option>
+            <option>Orta seviye (3-5 yıl)</option>
+            <option>Kıdemli (6+ yıl)</option>
+            <option>Yönetici / Takım lideri</option>
+          </select>
+        </div>
+      </div>
+      <label for="sector">Sektör *</label>
+      <input id="sector" required maxlength="100" placeholder="Örn. E-ticaret, eğitim, sağlık">
+      <label for="job-ad">İş ilanı (isteğe bağlı)</label>
+      <textarea id="job-ad" maxlength="2500" placeholder="İlan metnini yapıştırırsan sorular ilana göre hazırlanır."></textarea>
+      <div class="row actions">
+        <button type="submit" class="btn" id="start-btn">Mülakatı başlat</button>
+        <button type="button" class="btn ghost" id="sample-btn">Örnekle doldur</button>
+      </div>
+      <div id="setup-error" role="alert"></div>
+      <p class="small muted">Cevapların yapay zekâya gönderilir; kimlik numarası, adres gibi kişisel bilgiler yazma.</p>
+    </form>
+    <div id="past" class="card past" hidden>
+      <h2>Önceki denemelerin</h2>
+      <ul id="past-list"></ul>
+      <button type="button" class="btn ghost" id="clear-past">Geçmişi sil</button>
+    </div>
+  </section>
+
+  <section id="interview" hidden>
+    <div class="progress-row">
+      <span class="small muted" id="progress-text"></span>
+      <div class="bar" id="progress" role="progressbar" aria-label="Mülakat ilerlemesi" aria-valuemin="0" aria-valuemax="6"><i></i></div>
+    </div>
+    <div id="log" class="log"></div>
+    <div id="pending" class="pending" role="status" hidden><span class="dots"><i></i><i></i><i></i></span> <span id="pending-text"></span></div>
+    <div id="interview-error" role="alert"></div>
+
+    <form id="answer-form" class="card" hidden>
+      <label for="answer">Cevabın</label>
+      <textarea id="answer" maxlength="2000" placeholder="Cevabını yaz veya mikrofona basıp konuş. Somut bir örnek ver: durum, görev, eylem, sonuç."></textarea>
+      <div class="row between small muted"><span id="mic-status" aria-live="polite"></span><span id="count">0 / 2000</span></div>
+      <div class="row actions">
+        <button type="submit" class="btn" id="send-btn">Cevabı gönder</button>
+        <button type="button" class="btn ghost" id="mic-btn" aria-pressed="false">🎙️ Sesle yaz</button>
+        <button type="button" class="btn ghost" id="skip-btn">Soruyu geç</button>
+      </div>
+      <p class="small muted hint">İpucu: Ctrl/⌘ + Enter ile gönderebilirsin.</p>
+    </form>
+
+    <div class="row actions">
+      <button type="button" class="btn" id="next-btn" hidden></button>
+      <button type="button" class="btn ghost" id="finish-btn" hidden>Erken bitir ve karne al</button>
+      <button type="button" class="btn ghost" id="quit-btn">Vazgeç</button>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div id="scorecard"></div>
+    <div class="row actions no-print">
+      <button type="button" class="btn" id="download-btn">Raporu indir (.md)</button>
+      <button type="button" class="btn ghost" id="copy-btn">Kopyala</button>
+      <button type="button" class="btn ghost" id="print-btn">Yazdır / PDF</button>
+      <button type="button" class="btn ghost" id="restart-btn">Yeni mülakat</button>
+    </div>
+  </section>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/mulakat-simulatoru/app.js"></script>
+</body>
+</html>

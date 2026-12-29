@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birikim Hedefi ve Enflasyon Hesaplayıcı</title>
+<meta name="description" content="Hedefine ulaşmak için ne kadar biriktirmen gerektiğini enflasyon ve getiri varsayımlarınla hesapla.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/birikim-hedefi/style.css">
+<style>:root{--accent:#B45309}@media (prefers-color-scheme:dark){:root{--accent:#D97706}}</style>
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Finans</span>
+  <h1>Birikim Hedefi ve Enflasyon Hesaplayıcı</h1>
+  <p>Bugünün parasıyla bir hedef belirle. Enflasyonla o tarihte kaç liraya çıkacağını ve ne kadar biriktirmen gerektiğini gör.</p>
+</section>
+
+<main class="wrap grid">
+  <section class="card" aria-labelledby="goalsTitle">
+    <div class="row between">
+      <h2 id="goalsTitle">Hedeflerim</h2>
+      <div class="row">
+        <button type="button" class="btn ghost sm" id="newGoal">Yeni hedef</button>
+        <button type="button" class="btn ghost sm" id="sample">Örnekle doldur</button>
+      </div>
+    </div>
+    <div id="goals" class="goals"></div>
+  </section>
+
+  <form class="card" id="form" novalidate>
+    <h2>Hedefin ve varsayımların</h2>
+    <div class="fields">
+      <div><label for="name">Hedefin adı</label><input id="name" maxlength="60" placeholder="Örn. Araba peşinatı"></div>
+      <div><label for="goal">Hedef tutar (bugünün parasıyla, TL)</label><input id="goal" inputmode="decimal" placeholder="500.000" data-money required></div>
+      <div><label for="targetDate">Hedef tarihi</label><input id="targetDate" type="date" required></div>
+      <div><label for="savings">Mevcut birikimin (TL)</label><input id="savings" inputmode="decimal" placeholder="0" data-money></div>
+      <div><label for="annualReturn">Beklenen yıllık getiri (%)</label><input id="annualReturn" inputmode="decimal" placeholder="Örn. 32" required></div>
+      <div><label for="inflation">Beklenen yıllık enflasyon (%)</label><input id="inflation" inputmode="decimal" placeholder="Örn. 25" required></div>
+      <div><label for="frequency">Katkı sıklığı</label>
+        <select id="frequency">
+          <option value="weekly">Haftalık</option>
+          <option value="monthly" selected>Aylık</option>
+          <option value="quarterly">3 ayda bir</option>
+          <option value="semiannual">6 ayda bir</option>
+          <option value="yearly">Yıllık</option>
+        </select></div>
+      <div><label for="yearlyIncrease">Katkıyı her yıl artır (%, isteğe bağlı)</label><input id="yearlyIncrease" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div class="alert info">
+      <strong>Oranlar senin varsayımındır; gelecek için garanti yoktur.</strong>
+      Referans: TÜİK’e göre Kasım 2026 yıllık tüketici enflasyonu (TÜFE) <strong>%30,08</strong> (aylık %1,11; 3 Aralık 2026’da açıklandı,
+      <a href="https://www.forbes.com.tr/ekonomi/kasim-ayi-enflasyonu-yuzde-1-11-yillik-enflasyon-yuzde-30-08-oldu" target="_blank" rel="noopener">haber kaynağı</a>).
+      Güncel veri için <a href="https://data.tuik.gov.tr" target="_blank" rel="noopener">data.tuik.gov.tr</a>.
+      <button type="button" class="linkbtn" id="useRef">Enflasyon alanına %30,08 yaz</button>
+    </div>
+    <div class="row actions">
+      <button class="btn" id="submit" type="submit">Hesapla</button>
+      <button class="btn ghost" type="button" id="save">Hedefi kaydet</button>
+      <span id="status" class="small muted" role="status"></span>
+    </div>
+    <div id="error" role="alert"></div>
+  </form>
+
+  <section id="empty" class="card empty">
+    <p><strong>Henüz hesaplama yok.</strong></p>
+    <p class="muted small">Alanları doldurup “Hesapla”ya bas ya da “Örnekle doldur” ile hemen dene.</p>
+  </section>
+
+  <section id="results" class="grid" hidden aria-live="polite">
+    <div class="card headline">
+      <p class="muted small" id="headLabel"></p>
+      <p class="big" id="payment"></p>
+      <p class="small" id="headNote"></p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+
+    <div class="card">
+      <h2>“Ya katkımı artırırsam?”</h2>
+      <label for="extraPct">Katkı artışı: <output id="extraOut">%10</output></label>
+      <input type="range" id="extraPct" min="0" max="100" step="5" value="10">
+      <p id="whatIf"></p>
+    </div>
+
+    <div class="card">
+      <div class="row between">
+        <h2>Ay ay birikim</h2>
+        <label class="check"><input type="checkbox" id="realToggle"> Bugünün parasıyla göster</label>
+      </div>
+      <div class="chart"><canvas id="lineChart" role="img" aria-label="Birikim, hedef ve yatırılan tutarın aylara göre çizgi grafiği"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2>Paranın kaynağı (yıl sonları)</h2>
+      <div class="chart"><canvas id="barChart" role="img" aria-label="Yatırılan tutar ve getirinin yıllara göre yığılmış sütun grafiği"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="row between">
+        <h2>Ay ay tablo</h2>
+        <div class="row">
+          <button type="button" class="btn ghost sm" id="copy">Özeti kopyala</button>
+          <button type="button" class="btn ghost sm" id="csv">CSV indir</button>
+          <button type="button" class="btn ghost sm" id="print">Yazdır</button>
+        </div>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Ay ay birikim tablosu">
+        <table>
+          <thead><tr><th>Ay</th><th>Katkı</th><th>Yatırılan</th><th>Birikim</th><th>Bugünün parasıyla</th><th>Enflasyonlu hedef</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <p class="alert info">Bu araç yatırım tavsiyesi değildir. Sonuçlar girdiğin varsayımlara dayalı tahminlerdir; vergi (stopaj), komisyon ve fiyat dalgalanmaları hesaba katılmaz. Kayıtlı hedeflerin yalnızca bu tarayıcıda tutulur.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/shared/lab.js"></script>
+<script src="/birikim-hedefi/app.js"></script>
+</body>
+</html>

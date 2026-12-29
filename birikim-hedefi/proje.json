@@ -1,0 +1,13 @@
+{
+  "slug": "birikim-hedefi",
+  "title": "Birikim Hedefi ve Enflasyon Hesaplayıcı",
+  "tagline": "Hedefin o gün kaç lira olacak, ayda ne kadar biriktirmelisin?",
+  "description": "Bugünün parasıyla yazdığın hedefi enflasyona göre ileri taşır ve gereken düzenli katkıyı hesaplar. Ay ay projeksiyon, grafikler ve “katkımı artırırsam” senaryosu sunar.",
+  "longDescription": "Yüksek enflasyonda “500 bin liram olsun” demek yetmez; aynı alım gücü birkaç yıl sonra çok daha büyük bir tutar eder. Bu araç hedefini bugünün parasıyla alır, senin enflasyon varsayımınla hedef tarihteki karşılığını bulur.\n\nBeklenen getiri, mevcut birikim, katkı sıklığı ve istersen katkının yıllık artışıyla gereken ilk katkıyı hesaplar. Sonuçlar hem gelecekteki lira hem de bugünün alım gücüyle gösterilir.\n\nBirden fazla hedefi tarayıcında saklayabilir, aylık toplam yükünü görebilir, planı CSV olarak indirebilirsin.",
+  "features": ["Enflasyona göre ayarlanmış hedef tutarı", "Haftalıktan yıllığa gereken katkı hesabı", "Yıllık katkı artışı seçeneği", "Ay ay nominal ve reel projeksiyon", "Katkıyı artırma senaryosu", "Birden fazla hedef kaydetme", "Grafikler, CSV indirme, kopyalama ve yazdırma"],
+  "howItWorks": ["Hedef tutarı, tarihi ve mevcut birikimini yaz", "Getiri ve enflasyon varsayımını gir", "Python sunucu fonksiyonu katkıyı ve ay ay projeksiyonu hesaplar", "Grafikleri incele, senaryoyu dene, hedefi kaydet"],
+  "techStack": ["Python (Vercel serverless, standart kütüphane)", "JavaScript", "Chart.js", "HTML/CSS", "localStorage"],
+  "category": "finans",
+  "emoji": "🎯",
+  "disclaimer": "Yatırım tavsiyesi değildir. Sonuçlar girilen varsayımlara dayalı tahminlerdir; vergi, komisyon ve fiyat dalgalanmaları hesaba katılmaz."
+}

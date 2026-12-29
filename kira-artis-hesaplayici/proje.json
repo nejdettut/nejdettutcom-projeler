@@ -1,0 +1,25 @@
+{
+  "slug": "kira-artis-hesaplayici",
+  "title": "Kira Artış Hesaplayıcı",
+  "tagline": "Kiranıza en fazla ne kadar zam yapılabilir, hemen öğrenin",
+  "description": "TÜİK 12 aylık ortalama TÜFE oranıyla konut ve çatılı iş yeri kiralarında en yüksek yasal artışı hesaplar ve 5 yıllık kira projeksiyonu çıkarır.",
+  "longDescription": "Sözleşme yenileme ayı geldiğinde hem kiracının hem ev sahibinin aynı sorusu var: Bu yıl kira en fazla ne kadar olabilir? Kira Artış Hesaplayıcı, Türk Borçlar Kanunu 344. maddedeki tavanı TÜİK verisiyle uygular.\n\nMevcut kiranızı ve yenileme ayını yazmanız yeterli. İsterseniz karşı tarafın istediği tutarı girip sınırı aşıp aşmadığını görebilir, sözleşmenizdeki oranı ve ilk sözleşme tarihini de hesaba katabilirsiniz.\n\nHesap Python ile sunucuda yapılır. TÜFE tablosu kaynak ve tarih bilgisiyle sayfada durur ve yeni veri açıklandığında elle güncellenebilir.",
+  "features": [
+    "Güncel 12 aylık ortalama TÜFE tablosu (düzenlenebilir)",
+    "En yüksek yeni kira, aylık ve yıllık artış tutarı",
+    "İstenen zam yasal sınırı aşıyor mu kontrolü",
+    "Kendi enflasyon varsayımınızla 5 yıllık projeksiyon",
+    "Konut, iş yeri, döviz kirası ve 5 yıl kuralı uyarıları",
+    "Özet kopyalama, CSV indirme, yazdırma ve bildirim taslağı"
+  ],
+  "howItWorks": [
+    "Mevcut kirayı, yenileme ayını ve taşınmaz türünü girin",
+    "Python fonksiyonu yenileme ayından önceki ayın TÜFE oranını seçer",
+    "Yeni tavan kirayı ve uyarıları görün",
+    "Enflasyon varsayımını değiştirip 5 yıllık tabloyu inceleyin"
+  ],
+  "techStack": ["Python", "Vercel Serverless Functions", "JavaScript", "HTML", "CSS"],
+  "category": "gunluk",
+  "emoji": "🏠",
+  "disclaimer": "Bilgilendirme amaçlıdır, hukuki danışmanlık değildir. Sonuçlar tahminidir; TÜİK resmî verisinden ve bir avukattan doğrulayın."
+}

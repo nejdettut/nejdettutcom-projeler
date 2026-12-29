@@ -1,0 +1,25 @@
+{
+  "slug": "ortak-harcama",
+  "title": "Ortak Harcama Bölüştürücü",
+  "tagline": "Kim kime ne kadar ödeyecek? En az transferle hesaplaşın.",
+  "description": "Ev arkadaşları, tatil ve aile harcamalarını eşit, paya göre ya da tutar girerek bölüştürür. Bakiyeleri hesaplar ve borçları kapatacak transferleri listeler.",
+  "longDescription": "Birlikte yaşayan ya da birlikte tatile çıkan herkesin aynı sorusu vardır: Kim kime ne kadar borçlu? Bu uygulamada grubu kurar, kişileri ekler ve harcamaları kimin ödediğiyle birlikte yazarsın.\n\nHer harcama seçtiğin kişiler arasında eşit, pay sayısına göre ya da tek tek tutar girilerek bölünebilir. Hesap kuruş düzeyinde yapılır; yuvarlama yüzünden para kaybolmaz.\n\nSonuçta herkesin alacağı ve borcu görünür, borçlar mümkün olan en az sayıda transfere indirilir. Özeti metin olarak paylaşabilir, grup kodu ile grubu arkadaşına aktarabilirsin. Veriler yalnızca tarayıcında saklanır.",
+  "features": [
+    "Birden fazla grup (ev, tatil, aile)",
+    "Eşit, paya göre ya da tutar girerek bölüştürme",
+    "En az transferle borç sadeleştirme",
+    "Ödenen borçları işaretleme",
+    "Özeti kopyalama, .txt ve .csv indirme",
+    "Grup kodu ile dışa ve içe aktarma"
+  ],
+  "howItWorks": [
+    "Grup oluştur ve kişileri ekle.",
+    "Harcamaları tutarı, ödeyeni ve paylaşım biçimiyle gir.",
+    "Kimin kime ne kadar ödeyeceğini gör.",
+    "Özeti gruba gönder, ödenen borçları işaretle."
+  ],
+  "techStack": ["JavaScript", "HTML", "CSS", "localStorage", "Node.js (birim testleri)"],
+  "category": "finans",
+  "emoji": "🤝",
+  "disclaimer": "Hesaplamalar girdiğiniz bilgilere dayanır; para göndermeden önce tutarları grubunuzla kontrol edin. Uygulama ödeme yapmaz, finansal ya da hukuki danışmanlık vermez."
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resmi Dilekçe Oluşturucu | nejdettut.com Projeler</title>
+<meta name="description" content="Okul, belediye, işyeri, tüketici ve apartman dilekçelerini kurallarına uygun biçimde yaz, A4 önizle, yazdır veya PDF kaydet.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/dilekce-olusturucu/style.css">
+<style>:root{--accent:#E11D48}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">Günlük hayat</span>
+    <h1>🏛️ Resmi Dilekçe Oluşturucu</h1>
+    <p>Türünü seç, bilgileri yaz; dilekçen A4 düzeninde anında hazır olsun. İstersen yapay zekâ metni resmi dille yazsın.</p>
+  </section>
+
+  <div class="layout">
+    <form id="form" class="card" autocomplete="on" novalidate>
+      <div class="row between">
+        <h2>1. Dilekçe türü</h2>
+        <button type="button" class="btn ghost mini" id="sampleBtn">Örnekle doldur</button>
+      </div>
+      <div class="types" id="types" role="radiogroup" aria-label="Dilekçe türü"></div>
+      <label for="scenario">Hazır şablon</label>
+      <select id="scenario"></select>
+
+      <h2>2. İçerik</h2>
+      <label for="kurum">Kurum / makam adı</label>
+      <input id="kurum" maxlength="160">
+      <p class="hint">Hitap satırı buradan otomatik oluşur.</p>
+      <label for="yer">İl / ilçe (isteğe bağlı)</label>
+      <input id="yer" maxlength="60" placeholder="Örn. Çankaya / ANKARA">
+      <label for="konu">Konu</label>
+      <input id="konu" maxlength="160">
+      <label for="aciklama">Açıklama (durumunu kendi cümlelerinle anlat)</label>
+      <textarea id="aciklama" maxlength="3000" placeholder="Ne oldu, ne zaman oldu, ne istiyorsun?"></textarea>
+
+      <h2>3. Kişisel bilgiler</h2>
+      <p class="hint">🔒 Bu bölümdeki alanlar yapay zekâya gönderilmez; yalnızca tarayıcında saklanır.</p>
+      <label for="ad">Ad soyad</label>
+      <input id="ad" maxlength="80" autocomplete="name">
+      <label for="adres">Adres</label>
+      <textarea id="adres" class="short" maxlength="250" autocomplete="street-address"></textarea>
+      <div class="pair">
+        <div><label for="telefon">Telefon (isteğe bağlı)</label><input id="telefon" type="tel" maxlength="30" autocomplete="tel"></div>
+        <div><label for="tarih">Tarih</label><input id="tarih" type="date"></div>
+      </div>
+      <label for="ekler">Ekler (her satıra bir ek)</label>
+      <textarea id="ekler" class="short" maxlength="600" placeholder="Örn. Sağlık raporu (1 adet)"></textarea>
+      <label for="kapanis">Kapanış cümlesi</label>
+      <select id="kapanis"></select>
+
+      <div class="row actions">
+        <button type="button" class="btn" id="aiBtn">✨ Yapay zekâ ile yaz</button>
+        <button type="button" class="btn ghost" id="templateBtn">Şablonla oluştur</button>
+      </div>
+      <p class="hint">Yapay zekâya yalnızca tür, şablon, kurum, konu, açıklama, ek adları ve tarih gönderilir. Bu metinlerdeki T.C. kimlik no, telefon, e-posta, IBAN ile yukarıda yazdığın ad ve adres (birebir geçiyorsa) gönderilmeden önce gizlenir; başka kişilerin bilgilerini yazma.</p>
+      <div id="error" role="alert"></div>
+      <button type="button" class="link" id="clearBtn">Tüm bilgileri sil</button>
+    </form>
+
+    <section class="preview" aria-label="Dilekçe önizleme">
+      <div class="toolbar">
+        <button type="button" class="btn" id="printBtn">🖨️ Yazdır / PDF</button>
+        <button type="button" class="btn ghost" id="copyBtn">Kopyala</button>
+        <button type="button" class="btn ghost" id="docBtn">Word (.doc)</button>
+        <button type="button" class="btn ghost" id="txtBtn">.txt</button>
+        <button type="button" class="btn ghost" id="zoomBtn" aria-pressed="false">🔍 Yakınlaştır</button>
+        <button type="button" class="btn ghost" id="undoBtn" hidden>↩ Geri al</button>
+      </div>
+      <p class="status small" id="status" role="status" aria-live="polite"></p>
+      <p class="hint">Kâğıdın üzerindeki yazılara tıklayıp doğrudan düzeltebilirsin. Sarı işaretli [köşeli parantez] alanlarını doldur.</p>
+      <div class="stage" id="stage"><article class="sheet" id="sheet" lang="tr"></article></div>
+      <div class="alert info" id="warn" hidden></div>
+      <div class="alert info">
+        <strong>Bilgi:</strong> Bu araç hukuki danışmanlık vermez. Dava, icra, iş akdi feshi, süreli itiraz gibi hukuki konularda bir avukata danış.
+        3071 sayılı Kanun'a göre makamlara verilen dilekçede ad soyad, imza ve adres bulunmalıdır; çıktıyı imzalamayı unutma.
+        PDF için yazdırma penceresinde "PDF olarak kaydet"i seç ve "Üstbilgi ve altbilgi" seçeneğini kapat.
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/dilekce-olusturucu/app.js"></script>
+</body>
+</html>

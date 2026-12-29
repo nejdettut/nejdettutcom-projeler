@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kira Artış Hesaplayıcı (TÜFE 12 aylık ortalama) — nejdettut.com</title>
+<meta name="description" content="Konut ve iş yeri kiranıza yapılabilecek en yüksek yasal zammı TÜİK 12 aylık ortalama TÜFE ile hesaplayın, 5 yıllık projeksiyon görün.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/kira-artis-hesaplayici/style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">Günlük hayat · TBK m.344</span>
+    <h1>🏠 Kira Artış Hesaplayıcı</h1>
+    <p>Sözleşmeniz yenilenirken kiraya en fazla ne kadar zam yapılabileceğini, TÜİK'in açıkladığı 12 aylık ortalama TÜFE ile hesaplayın.</p>
+  </section>
+
+  <div class="wrap">
+    <form id="form" class="card" novalidate>
+      <h2 class="step">1. Kira bilgileri</h2>
+      <div class="fields">
+        <div><label for="rent">Mevcut aylık kira</label><input id="rent" inputmode="decimal" placeholder="Örn. 20.000" required autocomplete="off"></div>
+        <div><label for="renewal">Sözleşme yenileme ayı</label><input id="renewal" type="month" placeholder="2026-12" required></div>
+        <div><label for="propertyType">Taşınmaz türü</label>
+          <select id="propertyType">
+            <option value="konut">Konut</option>
+            <option value="isyeri">Çatılı iş yeri (dükkân, ofis, depo)</option>
+            <option value="catisiz">Çatısız (arsa, açık otopark)</option>
+          </select></div>
+        <div><label for="currency">Kira para birimi</label>
+          <select id="currency"><option value="TRY">Türk lirası</option><option value="FX">Döviz (USD, EUR…)</option></select></div>
+      </div>
+      <details id="more">
+        <summary>İsteğe bağlı bilgiler</summary>
+        <div class="fields">
+          <div><label for="demand">Karşı tarafın istediği yeni kira</label><input id="demand" inputmode="decimal" placeholder="Örn. 28.000" autocomplete="off"></div>
+          <div><label for="contractRate">Sözleşmede yazan artış oranı (%)</label><input id="contractRate" inputmode="decimal" placeholder="Boş: TÜFE" autocomplete="off"></div>
+          <div><label for="startMonth">İlk sözleşmenin başladığı ay</label><input id="startMonth" type="month" placeholder="2021-03"></div>
+          <div><label for="manualRate">Oranı elle gir (%)</label><input id="manualRate" inputmode="decimal" placeholder="Boş: tablodan" autocomplete="off"></div>
+        </div>
+      </details>
+
+      <h2 class="step">2. Gelecek için enflasyon varsayımı</h2>
+      <div class="fields">
+        <div><label for="inflation">Sonraki yenilemelerde 12 aylık ortalama TÜFE: <output id="inflationOut" for="inflation"></output></label>
+          <input id="inflation" type="range" min="0" max="100" step="1" value="25"></div>
+        <div><label for="inflationStep">Her yıl oran kaç puan düşsün?</label><input id="inflationStep" type="number" min="0" max="50" step="1" value="0"></div>
+      </div>
+
+      <div class="row actions">
+        <button class="btn" id="submit" type="submit">Hesapla</button>
+        <button class="btn ghost" id="sample" type="button">Örnekle doldur</button>
+        <button class="btn ghost" id="clear" type="button">Temizle</button>
+      </div>
+      <div id="error" role="alert"></div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite"></section>
+
+    <section class="card block">
+      <h2>TÜFE tablosu (12 aylık ortalamalara göre değişim)</h2>
+      <p class="small muted">Yenileme ayında bir önceki ayın verisi kullanılır. Oranları düzenleyebilirsiniz; değişiklikler yalnızca bu tarayıcıda saklanır.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">TÜİK veri ayı</th><th scope="col">Uygulandığı yenileme</th><th scope="col">Oran (%)</th></tr></thead>
+        <tbody id="rates"></tbody>
+      </table></div>
+      <div class="row addrow">
+        <div><label for="newMonth">Yeni veri ayı</label><input id="newMonth" type="month" placeholder="2026-12"></div>
+        <div><label for="newRate">Oran (%)</label><input id="newRate" inputmode="decimal" autocomplete="off"></div>
+        <button class="btn ghost" id="addRate" type="button">Ekle</button>
+        <button class="btn ghost" id="resetRates" type="button">Tabloyu sıfırla</button>
+      </div>
+      <p class="small muted">Kaynak: TÜİK Tüketici Fiyat Endeksi bültenleri. Son satır (Kasım 2026, %31,13) 3 Aralık 2026 tarihli
+        <a href="https://veriportali.tuik.gov.tr/tr/press/58299" target="_blank" rel="noopener">TÜİK bülteninden</a>;
+        önceki aylar <a href="https://www.demiraydinhukuk.com/post/aralik-2026-kira-artis-orani" target="_blank" rel="noopener">hukuk bürosu derlemesinden</a> alınmıştır
+        (erişim: 29 Aralık 2026). Aralık 2026 verisi 4 Ocak 2027'de açıklanacaktır.</p>
+    </section>
+
+    <section class="card block">
+      <h2>Bilmeniz gerekenler</h2>
+      <details open><summary>Konut ve iş yeri farkı</summary>
+        <p>Konut ve <strong>çatılı</strong> iş yeri kiralarında yenileme zammının tavanı aynıdır: 12 aylık ortalama TÜFE. Kiracının tacir veya şirket olması bunu değiştirmez (erteleme 1 Temmuz 2020'de bitti). Arsa, açık otopark gibi çatısız yerler bu kapsamda değildir. İş yeri kiralarında ayrıca stopaj ve KDV gibi vergi konuları olabilir; hesaptaki tutarın brüt mü net mi olduğunu sözleşmenizden kontrol edin.</p></details>
+      <details><summary>%25 sınırı hâlâ geçerli mi?</summary>
+        <p>Hayır. Konuttaki geçici %25 sınırı 1 Temmuz 2024'te sona erdi. Bugün tavan TÜFE 12 aylık ortalamasıdır. Sözleşmede daha düşük bir oran varsa o uygulanır.</p></details>
+      <details><summary>5 yıl kuralı ve kira tespit davası</summary>
+        <p>5 yıldan uzun süren veya 5 yıl sonra yenilenen sözleşmelerde hâkim; TÜFE, taşınmazın durumu ve emsal kiralara göre yeni bedel belirleyebilir (TBK m.344/3, m.345). Basında yer alan Ekim 2026 tarihli bir Yargıtay 3. Hukuk Dairesi kararına göre, rayicin çok altında kalan kiralarda yenileme sözleşmesinden sonra 5 yıl geçmeden de, ilk sözleşme tarihi dikkate alınarak tespit istenebilir. Kira uyuşmazlıklarında dava açmadan önce arabulucuya başvurmak zorunludur.</p></details>
+    </section>
+
+    <div class="alert info"><strong>Uyarı:</strong> Bu araç bilgilendirme amaçlıdır, hukuki danışmanlık değildir. Sonuçlar tahminidir; oranı TÜİK'in resmî verisinden, durumunuzu bir avukattan doğrulayın.</div>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/kira-artis-hesaplayici/app.js"></script>
+</body>
+</html>

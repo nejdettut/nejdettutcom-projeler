@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Sorgu Asistanı ve Oyun Alanı | nejdettut.com</title>
+  <meta name="description" content="Türkçe soru sor, yapay zekâ SQL yazsın, tarayıcında çalıştır. Örnek veritabanları, kendi tabloların ve 10 alıştırma ile SQL öğren.">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/sql-asistani/style.css">
+  <style>:root{--accent:#6366F1}</style>
+</head>
+<body>
+  <section class="hero">
+    <span class="eyebrow">Yazılım</span>
+    <h1>SQL Sorgu Asistanı ve Oyun Alanı</h1>
+    <p>Sorunu Türkçe yaz, yapay zekâ SQL'e çevirsin; sorgu tarayıcındaki gerçek bir SQLite veritabanında çalışsın. Dilersen elle yaz, kendi tablolarını yükle ya da alıştırmalarla pratik yap.</p>
+  </section>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist" aria-label="Çalışma modu">
+      <button type="button" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="true">Sorgula</button>
+      <button type="button" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="false" tabindex="-1">Alıştırmalar <span class="pill" id="progress">0/10</span></button>
+    </div>
+    <div id="engine-status" class="alert info" role="status">Veritabanı motoru hazırlanıyor…</div>
+
+    <div class="layout">
+      <aside class="card side">
+        <label for="db-select">Veritabanı</label>
+        <select id="db-select">
+          <option value="okul">Okul (öğrenciler, dersler, notlar)</option>
+          <option value="eticaret">E-ticaret (müşteriler, ürünler, siparişler)</option>
+          <option value="custom">Kendi verim</option>
+        </select>
+        <button type="button" class="btn ghost full" id="reset-db">Veritabanını sıfırla</button>
+        <h2>Şema</h2>
+        <div id="schema"></div>
+      </aside>
+
+      <div class="main">
+        <section id="panel-play" role="tabpanel" aria-labelledby="tab-play">
+          <div class="card" id="custom-box" hidden>
+            <h2>Kendi verini yükle</h2>
+            <label for="custom-script">CREATE TABLE ve INSERT komutları (SQLite)</label>
+            <textarea id="custom-script" class="code" spellcheck="false" placeholder="CREATE TABLE ...;&#10;INSERT INTO ... VALUES ...;"></textarea>
+            <div class="row gap-top">
+              <button type="button" class="btn" id="load-custom">Tabloları oluştur</button>
+              <button type="button" class="btn ghost" id="fill-custom">Örnekle doldur</button>
+              <label class="btn ghost file">.sql dosyası seç<input type="file" id="custom-file" accept=".sql,.txt"></label>
+            </div>
+            <div id="custom-msg" aria-live="polite"></div>
+          </div>
+
+          <form class="card" id="ask-form">
+            <h2>Türkçe sor</h2>
+            <label for="question">Verilerle ilgili sorun</label>
+            <input id="question" maxlength="500" placeholder="Örn. en çok sipariş veren 5 müşteri" autocomplete="off">
+            <div class="chips" id="samples" aria-label="Örnek sorular"></div>
+            <label class="check"><input type="checkbox" id="send-rows" checked> Daha doğru sonuç için her tablodan 3 örnek satır da gönder</label>
+            <p class="muted small">Yapay zekâya sorun ve tablo yapısı gönderilir. Gerçek kişisel veri yükleme ya da bu kutunun işaretini kaldır.</p>
+            <button type="submit" class="btn" id="ask">SQL oluştur ve çalıştır</button>
+            <div id="ask-msg" aria-live="polite"></div>
+          </form>
+
+          <div class="card">
+            <h2>SQL düzenleyici</h2>
+            <div id="explain" class="explain" hidden></div>
+            <label for="sql">Sorgu (Ctrl/⌘ + Enter ile çalıştır)</label>
+            <textarea id="sql" class="code" spellcheck="false" placeholder="SELECT * FROM ...;"></textarea>
+            <div class="row gap-top">
+              <button type="button" class="btn" id="run">▶ Çalıştır</button>
+              <button type="button" class="btn ghost" id="copy-sql">SQL'i kopyala</button>
+            </div>
+            <div id="result" class="result" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="row spread">
+              <h2>Sorgu geçmişi</h2>
+              <div class="row">
+                <button type="button" class="btn ghost mini" id="download-history">.sql indir</button>
+                <button type="button" class="btn ghost mini" id="clear-history">Temizle</button>
+              </div>
+            </div>
+            <div id="history"></div>
+          </div>
+        </section>
+
+        <section id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
+          <div class="card">
+            <h2>10 başlangıç alıştırması</h2>
+            <div class="ex-list" id="ex-list"></div>
+          </div>
+          <div class="card">
+            <span class="pill" id="ex-db"></span>
+            <h2 id="ex-title"></h2>
+            <p id="ex-task"></p>
+            <label for="ex-sql">Sorgun</label>
+            <textarea id="ex-sql" class="code" spellcheck="false" placeholder="SELECT ..."></textarea>
+            <div class="row gap-top">
+              <button type="button" class="btn" id="ex-check">Kontrol et</button>
+              <button type="button" class="btn ghost" id="ex-hint">İpucu</button>
+              <button type="button" class="btn ghost" id="ex-solution">Çözümü göster</button>
+              <button type="button" class="btn ghost" id="ex-next">Sonraki →</button>
+            </div>
+            <div id="ex-help" aria-live="polite"></div>
+            <div id="ex-result" class="result" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/shared/lab.js"></script>
+  <script src="/sql-asistani/data.js"></script>
+  <script src="/sql-asistani/app.js"></script>
+</body>
+</html>

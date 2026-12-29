@@ -1,0 +1,12 @@
+{
+  "slug": "regex-asistani",
+  "title": "Regex Asistanı",
+  "tagline": "Aradığını Türkçe anlat, düzenli ifadeyi al, canlı test et",
+  "description": "Türkçe tariften regex üreten ya da verilen deseni parça parça açıklayan yapay zekâ destekli araç. Canlı test alanı, yakalama grupları, JavaScript ve Python kodu ve çevrimdışı çalışan 15 hazır desen içerir.",
+  "longDescription": "Düzenli ifadeler güçlüdür ama okuması ve yazması zordur. Regex Asistanı'nda ne aramak istediğini Türkçe yazman yeterli: desen, bayraklar, parça parça açıklama ve örnekler hazırlanır. Üretilen örnekler tarayıcıda desene karşı yeniden sınanır, böylece yapay zekânın hatasını hemen görürsün.\n\nElinde anlamadığın bir desen varsa yapıştır; her parçanın ne yaptığı sırayla anlatılsın. Canlı test alanında eşleşmeler vurgulanır, yakalama grupları tabloda listelenir.\n\nTC kimlik no, cep telefonu, IBAN, plaka, TL tutarı gibi Türkiye'ye özgü 15 hazır desen internet bağlantısı olmadan (sayfa yüklendikten sonra) çalışır. Kod JavaScript ya da Python olarak kopyalanabilir; iki dil arasındaki farklar ayrıca belirtilir.",
+  "features": ["Türkçe tariften regex üretimi", "Var olan deseni parça parça açıklama", "Canlı vurgulama ve yakalama grubu tablosu", "15 hazır Türkçe bağlamlı desen", "TC kimlik no ve IBAN sağlama denetimi", "JavaScript ve Python kod çıktısı", "JavaScript ve Python lehçe farkı notları", "Desen kaydetme ve Markdown rapor indirme"],
+  "howItWorks": ["Ne aradığını yaz, desen yapıştır ya da hazır desen seç", "Açıklamayı ve doğrulanan örnekleri incele", "Kendi metninle canlı test et", "JavaScript veya Python kodunu kopyala"],
+  "techStack": ["HTML", "CSS", "JavaScript", "Web Worker", "RegExp", "Yapay zekâ (sunucu tarafı ara katman)"],
+  "category": "yazilim",
+  "emoji": "🧩"
+}

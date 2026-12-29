@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resmî Belgeyi Sade Türkçeye Çevir</title>
+<meta name="description" content="Tebligat, sözleşme, resmî yazı veya fatura notunu yapıştır ya da fotoğrafını yükle; ne istediğini, son tarihi ve yapman gerekenleri sade Türkçeyle öğren.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/belge-sadelestirici/style.css">
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Günlük hayat</span>
+  <h1>Resmî belgeyi sade Türkçeye çevir</h1>
+  <p>Tebligat, sözleşme, kurum yazısı ya da fatura notu: metnini yapıştır veya fotoğrafını yükle. Ne istendiğini, son tarihi ve sırayla ne yapacağını gör.</p>
+</section>
+
+<main class="wrap">
+  <form class="card" id="form" novalidate>
+    <div class="tabs" role="tablist" aria-label="Belge ekleme yöntemi">
+      <button type="button" role="tab" id="tabText" aria-controls="panelText" aria-selected="true">Metin yapıştır</button>
+      <button type="button" role="tab" id="tabPhoto" aria-controls="panelPhoto" aria-selected="false" tabindex="-1">Fotoğraf yükle</button>
+    </div>
+
+    <div id="panelText" role="tabpanel" aria-labelledby="tabText">
+      <label for="docText">Belge metni</label>
+      <textarea id="docText" rows="10" maxlength="12000" placeholder="Belgedeki yazıyı buraya yapıştır…"></textarea>
+      <div class="row between small muted">
+        <span id="counter">0 / 12.000 karakter</span>
+        <button type="button" class="link" id="clearText">Temizle</button>
+      </div>
+      <div class="row samples">
+        <span class="small muted">Örnekle doldur:</span>
+        <button type="button" class="chip" data-sample="tebligat">İcra ödeme emri</button>
+        <button type="button" class="chip" data-sample="kira">Kira ihtarı</button>
+        <button type="button" class="chip" data-sample="fatura">Fatura notu</button>
+      </div>
+      <label class="check"><input type="checkbox" id="mask" checked> <span>Göndermeden önce T.C. kimlik no, IBAN, cep telefonu ve e-postayı gizle</span></label>
+    </div>
+
+    <div id="panelPhoto" role="tabpanel" aria-labelledby="tabPhoto" hidden>
+      <label class="drop" id="drop" for="photo">
+        <strong>Fotoğraf seç veya buraya sürükle</strong>
+        <span class="small muted">En fazla 3 sayfa. Yazılar net ve düz görünsün.</span>
+      </label>
+      <input type="file" id="photo" class="visually-hidden" accept="image/*" multiple>
+      <ul class="thumbs" id="thumbs" aria-label="Eklenen sayfalar"></ul>
+      <p class="alert info">Fotoğraftaki kişisel bilgiler otomatik gizlenmez. Gerekirse yüklemeden önce T.C. kimlik numarası gibi alanların üstünü kapat.</p>
+    </div>
+
+    <div class="row actions">
+      <button type="submit" class="btn" id="submit">Sadeleştir</button>
+      <span class="small muted">Belgen, yorumlanmak üzere yapay zekâ servisine gönderilir.</span>
+    </div>
+    <div id="error" role="alert"></div>
+  </form>
+
+  <p class="alert info disclaimer"><strong>Hukuki danışmanlık değildir.</strong> Yapay zekâ yanlış okuyabilir veya yorumlayabilir. Son tarihi belgenin aslından kontrol et; icra, dava, ceza veya sözleşme gibi konularda bir avukata, baronun adli yardım bürosuna ya da ilgili kuruma danış.</p>
+
+  <section id="result" class="result" aria-live="polite"></section>
+
+  <section class="card history" id="history" hidden>
+    <div class="row between">
+      <h2>Son çevirilerin</h2>
+      <button type="button" class="link" id="clearHistory">Tümünü sil</button>
+    </div>
+    <p class="small muted">Yalnızca sonuçlar bu tarayıcıda saklanır; belge metni ve fotoğraf saklanmaz. Ortak bilgisayarda işin bitince sil.</p>
+    <ul id="historyList"></ul>
+  </section>
+</main>
+
+<script src="/shared/lab.js"></script>
+<script src="/belge-sadelestirici/app.js"></script>
+</body>
+</html>

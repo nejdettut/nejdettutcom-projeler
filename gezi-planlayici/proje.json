@@ -1,0 +1,25 @@
+{
+  "slug": "gezi-planlayici",
+  "title": "Gezi Planlayıcı",
+  "tagline": "Gün gün gezi planı, bavul listesi ve tahmini bütçe tek ekranda",
+  "description": "Şehri, gün sayısını, bütçeni ve kimlerle gideceğini yaz; yapay zekâ sabah-öğle-akşam planı, mevsime uygun bavul listesi ve bütçe dökümü hazırlasın.",
+  "longDescription": "Gezi planlamak genellikle onlarca sekme arasında dolaşmak demek. Gezi Planlayıcı; yer, tarih, bütçe düzeyi, yolcu tipi, ilgi alanları ve tempo bilgilerinden gün gün okunabilir bir taslak çıkarır.\n\nHer günde sabah, öğle ve akşam için öneri, gezilecek bölge, maliyet düzeyi ve ulaşım ipucu bulunur. Güne özel notlar yazabilir, bavul listesini işaretleyebilir, bütçe kalemlerini kendi fiyatlarınla güncelleyebilirsin.\n\nPlan, notlar ve işaretler yalnızca tarayıcında saklanır. Planı Markdown dosyası olarak indirebilir ya da yazdırıp PDF yapabilirsin. Form bilgileri plan üretmek için yapay zekâ servisine gönderilir.",
+  "features": [
+    "Sekmeli gün gün plan (sabah, öğle, akşam)",
+    "Aile, çocuklu aile, arkadaş, çift ve tek gezgin seçenekleri",
+    "Mevsime uygun, işaretlenebilir ve eklenebilir bavul listesi",
+    "Düzenlenebilir bütçe dökümü ve kişi başı tutar",
+    "Güne özel notlar",
+    "Markdown indirme, kopyalama ve yazdırma / PDF"
+  ],
+  "howItWorks": [
+    "Gideceğin yeri, gün sayısını veya tarihleri gir",
+    "Bütçe, yolcu tipi, ilgi alanları ve tempoyu seç",
+    "Yapay zekâ planı, bavul listesini ve bütçe tahminini hazırlar",
+    "Notlarını ekle, eşyaları işaretle, planı indir veya yazdır"
+  ],
+  "techStack": ["JavaScript", "HTML", "CSS", "Yapay zekâ (LLM, JSON çıktı)", "localStorage"],
+  "category": "gunluk",
+  "emoji": "🧳",
+  "disclaimer": "Plan yapay zekâ tarafından üretilen bir taslaktır. Açılış saatlerini, fiyatları, seferleri ve seyahat koşullarını resmi kaynaklardan doğrulayın."
+}

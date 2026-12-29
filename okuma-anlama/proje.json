@@ -1,0 +1,13 @@
+{
+  "slug": "okuma-anlama",
+  "title": "Okuma Hızı ve Anlama Testi",
+  "tagline": "Dakikada kaç kelime okuyorsun, ne kadarını anlıyorsun?",
+  "description": "3-12. sınıflar için yaşa uygun okuma metni ve 5 anlama sorusu üretir, okuma hızını ölçer, gelişimi grafikle gösterir. Öğretmenler çalışma kâğıdı olarak yazdırabilir.",
+  "longDescription": "Okuma hızı tek başına yeterli bir ölçü değildir; önemli olan okunanın anlaşılmasıdır. Bu uygulama ikisini birlikte ölçer: metni okurken süre tutulur, ardından metin gizlenir ve 5 çoktan seçmeli soru gelir.\n\nSınıf düzeyi ve konu seçildiğinde yapay zekâ Türkçe bir okuma metni ve soruları hazırlar. İstenirse ders kitabından ya da başka bir kaynaktan alınan metin yapıştırılabilir; bu durumda yalnızca sorular üretilir.\n\nSonuç ekranında dakikadaki kelime sayısı, sınıf düzeyine göre yaklaşık tipik aralık, doğru sayısı ve her sorunun açıklaması yer alır. Geçmiş yalnızca kullanıcının tarayıcısında saklanır.\n\nÖğretmenler aynı metni cevap anahtarlı ya da anahtarsız çalışma kâğıdı olarak yazdırabilir veya PDF kaydedebilir.",
+  "features": ["3-12. sınıf düzeyine uygun metin", "Kendi metnini yapıştırma", "Süre tutma ve kelime/dakika hesabı", "5 anlama sorusu ve açıklamalar", "Gelişim grafiği ve CSV dışa aktarma", "Yazdırılabilir çalışma kâğıdı", "Yapay zekâ olmadan denenebilen örnek test"],
+  "howItWorks": ["Sınıf düzeyini ve konuyu seç ya da metnini yapıştır", "Okumaya başla, bitirince süreyi durdur", "5 soruyu yanıtla", "Hızını, anlama puanını ve açıklamaları incele"],
+  "techStack": ["JavaScript", "Yapay zekâ", "Chart.js", "localStorage", "HTML/CSS"],
+  "category": "egitim",
+  "emoji": "📖",
+  "disclaimer": "Okuma hızı aralıkları yaklaşıktır; resmî norm veya tanı ölçütü değildir. Yapay zekâ metin ve sorularda hata yapabilir."
+}

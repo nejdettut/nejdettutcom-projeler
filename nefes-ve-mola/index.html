@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nefes ve Mola Asistanı — nejdettut.com</title>
+<meta name="description" content="Masa başında çalışanlar ve öğrenciler için rehberli nefes egzersizleri, çalışma/mola zamanlayıcısı ve 1 dakikalık mikro molalar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%AC%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/nefes-ve-mola/style.css">
+<style>:root{--accent:#059669}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">🌬️ Sağlık</span>
+    <h1>Nefes ve Mola Asistanı</h1>
+    <p>Ders çalışırken ya da masa başında: sakin bir nefes egzersizi yap, çalışma süreni takip et, gözlerine ve boynuna 1 dakikalık mola ver.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Bölümler">
+      <button role="tab" id="tab-nefes" aria-controls="panel-nefes" data-tab="nefes">Nefes</button>
+      <button role="tab" id="tab-zamanlayici" aria-controls="panel-zamanlayici" data-tab="zamanlayici">Çalış &amp; Mola <span id="tabClock" class="tab-clock"></span></button>
+      <button role="tab" id="tab-molalar" aria-controls="panel-molalar" data-tab="molalar">Mikro molalar</button>
+      <button role="tab" id="tab-istatistik" aria-controls="panel-istatistik" data-tab="istatistik">İstatistik</button>
+    </div>
+
+    <div id="notice" class="notice" role="status" hidden>
+      <span id="noticeText"></span>
+      <span class="row">
+        <button type="button" class="btn small-btn" id="noticeAction"></button>
+        <button type="button" class="btn ghost small-btn" id="noticeClose">Kapat</button>
+      </span>
+    </div>
+
+    <!-- Breathing -->
+    <section role="tabpanel" id="panel-nefes" aria-labelledby="tab-nefes">
+      <div class="card breath-card">
+        <div class="breath-settings">
+          <fieldset>
+            <legend>Nefes düzeni</legend>
+            <div id="patternList" class="pattern-list"></div>
+          </fieldset>
+          <div id="customFields" class="custom-fields" hidden>
+            <div><label for="cIn">Al (sn)</label><input id="cIn" type="number" min="2" max="12" value="4"></div>
+            <div><label for="cHold1">Tut (sn)</label><input id="cHold1" type="number" min="0" max="12" value="0"></div>
+            <div><label for="cOut">Ver (sn)</label><input id="cOut" type="number" min="2" max="15" value="6"></div>
+            <div><label for="cHold2">Bekle (sn)</label><input id="cHold2" type="number" min="0" max="12" value="0"></div>
+          </div>
+          <label for="breathLength">Süre</label>
+          <select id="breathLength">
+            <option value="c4">4 tur (başlangıç)</option>
+            <option value="m1">1 dakika</option>
+            <option value="m3">3 dakika</option>
+            <option value="m5">5 dakika</option>
+            <option value="m10">10 dakika</option>
+          </select>
+          <label class="check"><input type="checkbox" id="soundToggle"> Yumuşak sesler</label>
+          <label class="check"><input type="checkbox" id="calmToggle"> Hareketi azalt (daire büyüyüp küçülmesin)</label>
+        </div>
+
+        <div class="stage">
+          <div class="orb-area" aria-hidden="true">
+            <div class="orb-guide"></div>
+            <div class="orb" id="orb"></div>
+            <div class="orb-label"><strong id="phaseName">Hazır</strong><span id="phaseCount"></span></div>
+          </div>
+          <p class="sr-only" id="phaseLive" aria-live="assertive"></p>
+          <p class="muted small" id="breathInfo"></p>
+          <div class="row center">
+            <button type="button" class="btn" id="breathStart">Başla</button>
+            <button type="button" class="btn ghost" id="breathStop" disabled>Bitir</button>
+          </div>
+        </div>
+      </div>
+      <div class="alert info">Rahat bir şekilde otur. Baş dönmesi ya da rahatsızlık hissedersen bırak ve normal nefes al. Araç kullanırken veya suda nefes egzersizi yapma. Solunum ya da kalp rahatsızlığın varsa nefes tutmadan önce doktoruna danış.</div>
+    </section>
+
+    <!-- Timer -->
+    <section role="tabpanel" id="panel-zamanlayici" aria-labelledby="tab-zamanlayici" hidden>
+      <div class="grid grid-2">
+        <div class="card center-text">
+          <span class="pill" id="modePill">Çalışma</span>
+          <div class="clock" id="clock" role="timer" aria-label="Kalan süre">25:00</div>
+          <div class="bar"><div id="timerBar"></div></div>
+          <p class="muted small" id="roundInfo"></p>
+          <div class="row center">
+            <button type="button" class="btn" id="timerStart">Başlat</button>
+            <button type="button" class="btn ghost" id="timerSkip">Atla</button>
+            <button type="button" class="btn ghost" id="timerReset">Sıfırla</button>
+          </div>
+          <label for="taskInput">Şu an ne üzerinde çalışıyorsun?</label>
+          <input id="taskInput" type="text" maxlength="80" placeholder="Örn. matematik tekrarı, rapor yazımı">
+        </div>
+
+        <div class="card">
+          <h2>Ayarlar</h2>
+          <div class="row presets">
+            <button type="button" class="btn ghost small-btn" data-preset="25,5,15,4">25 / 5</button>
+            <button type="button" class="btn ghost small-btn" data-preset="50,10,20,3">50 / 10</button>
+            <button type="button" class="btn ghost small-btn" data-preset="40,10,20,3">Ders: 40 / 10</button>
+          </div>
+          <div class="fields">
+            <div><label for="sWork">Çalışma (dk)</label><input id="sWork" type="number" min="1" max="180"></div>
+            <div><label for="sShort">Kısa mola (dk)</label><input id="sShort" type="number" min="1" max="60"></div>
+            <div><label for="sLong">Uzun mola (dk)</label><input id="sLong" type="number" min="1" max="90"></div>
+            <div><label for="sEvery">Uzun mola (kaç turda bir)</label><input id="sEvery" type="number" min="2" max="12"></div>
+          </div>
+          <label for="sMicro">Çalışırken mikro mola hatırlat</label>
+          <select id="sMicro">
+            <option value="0">Kapalı</option>
+            <option value="10">10 dakikada bir</option>
+            <option value="20">20 dakikada bir (20-20-20)</option>
+            <option value="30">30 dakikada bir</option>
+          </select>
+          <label class="check"><input type="checkbox" id="sAuto"> Sonraki aşamayı kendiliğinden başlat</label>
+          <p class="muted small" id="notifyStatus"></p>
+          <div class="row">
+            <button type="button" class="btn ghost small-btn" id="notifyBtn">Bildirimleri aç</button>
+            <button type="button" class="btn ghost small-btn" id="notifyTest">Sesi ve bildirimi dene</button>
+          </div>
+          <p class="muted small">Zamanlayıcının uyarabilmesi için bu sekme açık kalmalı. Ayar değişiklikleri çalışan turu bozmaz, sonraki aşamadan itibaren geçerli olur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Micro breaks -->
+    <section role="tabpanel" id="panel-molalar" aria-labelledby="tab-molalar" hidden>
+      <p class="muted">Her biri yaklaşık 1 dakika. Hareketleri yavaş yap, ağrı hissettiğin noktaya zorlama.</p>
+      <div class="grid grid-3" id="exerciseList"></div>
+    </section>
+
+    <!-- Stats -->
+    <section role="tabpanel" id="panel-istatistik" aria-labelledby="tab-istatistik" hidden>
+      <div class="alert info" id="demoBanner" hidden>Örnek veri gösteriliyor. Kendi kayıtların değişmedi. <button type="button" class="btn ghost small-btn" id="demoExit">Kendi verime dön</button></div>
+      <div class="stat-grid" id="todayStats"></div>
+      <div class="card">
+        <h2>Son 7 gün: odak süresi</h2>
+        <div class="chart" id="chart"></div>
+        <div class="table-wrap"><table id="statTable"></table></div>
+        <p class="muted small" id="emptyStats" hidden>Henüz kayıt yok. Bir nefes egzersizi ya da çalışma turu tamamlayınca burada görünür.</p>
+        <div class="row">
+          <button type="button" class="btn ghost small-btn" id="demoBtn">Örnekle doldur</button>
+          <button type="button" class="btn ghost small-btn" id="copyStats">Özeti kopyala</button>
+          <button type="button" class="btn ghost small-btn" id="csvStats">CSV indir</button>
+          <button type="button" class="btn ghost small-btn" id="clearStats">Kayıtları sil</button>
+        </div>
+        <p class="muted small" id="statMsg" role="status"></p>
+        <p class="muted small">Kayıtlar yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</p>
+      </div>
+    </section>
+
+    <aside class="alert info care"><strong>Not:</strong> Bu uygulama tıbbi bir araç değildir; tanı koymaz, tedavi etmez. Kaygı, sıkıntı ya da uyku sorunun sürüyorsa bir uzmana (psikolog, psikiyatrist veya aile hekimi) danış. Acil bir durumda 112'yi ara.</aside>
+  </div>
+</main>
+
+<dialog id="exDialog" aria-labelledby="exTitle">
+  <h2 id="exTitle"></h2>
+  <div id="exArt" class="ex-art"></div>
+  <ol id="exSteps"></ol>
+  <div class="clock small-clock" id="exClock">1:00</div>
+  <div class="bar"><div id="exBar"></div></div>
+  <p class="muted small" id="exStatus" role="status"></p>
+  <div class="row center">
+    <button type="button" class="btn" id="exStart">Başla</button>
+    <button type="button" class="btn ghost" id="exClose">Kapat</button>
+  </div>
+</dialog>
+
+<script src="/shared/lab.js"></script>
+<script src="/nefes-ve-mola/app.js"></script>
+</body>
+</html>

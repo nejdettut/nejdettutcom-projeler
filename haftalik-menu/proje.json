@@ -1,0 +1,13 @@
+{
+  "slug": "haftalik-menu",
+  "title": "Haftalık Yemek Planı ve Alışveriş Listesi",
+  "tagline": "Bu hafta ne pişecek, marketten ne alınacak: ikisi de hazır.",
+  "description": "Aile büyüklüğü, bütçe, süre ve sevmediklerine göre yapay zekâ 7 günlük Türk ev yemeği menüsü hazırlar. Alışveriş listesi reyonlara ayrılır, miktarlar toplanır ve telefonda işaretlenir.",
+  "longDescription": "Her gün aynı soru: Bu akşam ne pişirsem? Bu uygulama evindeki kişi sayısını, bütçeni, mutfakta ayırabileceğin süreyi ve yemediklerini dikkate alarak haftanın menüsünü hazırlar. Kahvaltı, öğle ve akşam öğünlerinden istediklerini seçebilirsin.\n\nYemekleri sürükleyip günlerini değiştirebilir, beğenmediğin bir öğün için yalnızca o yemeğe yeni öneri isteyebilirsin. Aynı malzemeler tek satırda toplanır ve alışveriş listesi her değişiklikte güncellenir.\n\nPlanın ve işaretlerin tarayıcında saklanır. Listeyi markette telefondan işaretleyebilir, metin olarak ailenle paylaşabilir ya da yazdırıp buzdolabına asabilirsin.",
+  "features": ["7 günlük Türk ev yemeği menüsü", "Reyonlara ayrılmış, miktarları toplanmış alışveriş listesi", "Tek yemeği yapay zekâ ile yenileme", "Sürükle bırak ya da listeden güne taşıma", "İşaretlenebilir ve tarayıcıda saklanan liste", "Paylaşma, kopyalama, .txt indirme ve yazdırma", "Yapay zekâ olmadan denenebilen örnek hafta"],
+  "howItWorks": ["Kişi sayısı, bütçe, süre, öğünler ve sevmediklerini gir.", "Yapay zekâ menüyü ve her yemeğin malzemelerini hazırlar.", "Uygulama aynı malzemeleri toplayıp reyonlara ayırır.", "Yemekleri taşı ya da yenile, listeyi işaretle ve paylaş."],
+  "techStack": ["HTML", "CSS", "JavaScript", "Yapay zekâ (LLM)", "localStorage", "Web Share API", "Sürükle ve bırak API"],
+  "category": "gunluk",
+  "emoji": "🗓️",
+  "disclaimer": "Bu uygulama tıbbi veya diyet tavsiyesi vermez. Alerji, hastalık veya özel beslenme ihtiyacında malzemeleri kontrol edin ve uzmana danışın."
+}

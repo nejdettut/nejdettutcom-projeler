@@ -1,0 +1,13 @@
+{
+  "slug": "belge-sadelestirici",
+  "title": "Resmî Belgeyi Sade Türkçeye Çevir",
+  "tagline": "Tebligatı, sözleşmeyi, kurum yazısını anlayacağın dile çevir.",
+  "description": "Resmî bir yazının metnini yapıştır ya da fotoğrafını yükle; ne istendiğini, son tarihi ve yapman gerekenleri sade Türkçeyle öğren.",
+  "longDescription": "Tebligat, ihtarname, sözleşme maddesi ya da fatura notu çoğu zaman ağır bir hukuk ve bürokrasi diliyle yazılır. Asıl soru ise basittir: Benden ne isteniyor ve ne zamana kadar?\n\nBu uygulama belgeyi okuyup kısa bir özet, son tarih, işaretlenebilir bir yapılacaklar listesi, dikkat edilmesi gereken noktalar ve terimler sözlüğü çıkarır. Metin yapıştırabilir veya en fazla 3 sayfalık fotoğraf yükleyebilirsin.\n\nSon tarihi takvimine ekleyebilir, sonucu kopyalayabilir, indirebilir veya yazdırabilirsin. Sonuçlar yalnızca kendi tarayıcında saklanır.",
+  "features": ["Metin veya fotoğrafla belge okuma", "Üç cümlelik sade özet", "Vurgulu son tarih, gün sayacı ve takvim dosyası", "İşaretlenebilir yapılacaklar listesi", "Zor terimlerin sözlüğü", "Metinde kimlik no, IBAN, cep telefonu ve e-posta gizleme", "Kopyalama, indirme ve yazdırma"],
+  "howItWorks": ["Belgenin metnini yapıştır veya fotoğrafını yükle", "Fotoğraflar tarayıcında küçültülür, ardından yapay zekâya gönderilir", "Yapay zekâ belgeyi yapılandırılmış bir özete dönüştürür", "Son tarihi belgenin aslından kontrol et ve listedeki adımları işaretle"],
+  "techStack": ["JavaScript", "HTML/CSS", "Gemini (görsel ve metin okuma)", "Canvas API", "localStorage"],
+  "category": "gunluk",
+  "emoji": "🧠",
+  "disclaimer": "Hukuki danışmanlık değildir. Yapay zekâ hata yapabilir; son tarihi belgenin aslından kontrol et ve önemli konularda avukata, baronun adli yardım bürosuna veya ilgili kuruma danış."
+}

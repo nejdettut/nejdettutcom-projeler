@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON · CSV · YAML Dönüştürücü ve Doğrulayıcı</title>
+<meta name="description" content="JSON, CSV ve YAML dosyalarını tarayıcında doğrula, biçimlendir ve birbirine dönüştür. Türkçe hata mesajları, Excel uyumlu CSV. Veriler cihazından çıkmaz.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/veri-donusturucu/style.css">
+<style>:root{--accent:#6366F1}</style>
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Yazılım aracı</span>
+  <h1>JSON · CSV · YAML Dönüştürücü ve Doğrulayıcı</h1>
+  <p>Dosyanı bırak veya metni yapıştır: biçim otomatik tanınsın, hatanın satırı ve sütunu gösterilsin, istediğin biçime dönüştür.</p>
+  <p class="privacy"><span class="pill">🔒 Verilerin tarayıcından çıkmaz</span></p>
+</section>
+
+<main class="wrap">
+  <section class="card" id="dropZone" aria-labelledby="inputTitle">
+    <div class="head">
+      <h2 id="inputTitle">1. Verini ekle</h2>
+      <div class="row">
+        <button type="button" class="btn small-btn" id="openFile">📂 Dosya seç</button>
+        <input type="file" id="fileInput" accept=".json,.csv,.tsv,.yaml,.yml,.txt,application/json,text/csv" hidden>
+        <button type="button" class="btn ghost small-btn" id="clearBtn">Temizle</button>
+      </div>
+    </div>
+    <div class="row samples">
+      <span class="muted small">Örnekle doldur:</span>
+      <button type="button" class="chip" data-sample="json">JSON</button>
+      <button type="button" class="chip" data-sample="csv">CSV</button>
+      <button type="button" class="chip" data-sample="yaml">YAML</button>
+      <button type="button" class="chip" data-sample="broken">Hatalı JSON</button>
+    </div>
+    <div class="options">
+      <div><label for="inFormat">Giriş biçimi</label>
+        <select id="inFormat"><option value="auto">Otomatik tanı</option><option value="json">JSON</option><option value="csv">CSV</option><option value="yaml">YAML</option></select></div>
+      <div class="csv-in" hidden><label for="inDelimiter">CSV ayırıcısı</label>
+        <select id="inDelimiter"><option value="">Otomatik</option><option value=";">Noktalı virgül (;)</option><option value=",">Virgül (,)</option><option value="&#9;">Sekme (Tab)</option><option value="|">Dikey çizgi (|)</option></select></div>
+    </div>
+    <div class="csv-in checks" hidden>
+      <label class="check"><input type="checkbox" id="typeValues" checked> Sayı ve true/false değerlerini tanı</label>
+      <label class="check"><input type="checkbox" id="turkishDecimal"> Türkçe sayı biçimi (1.250,75)</label>
+      <label class="check"><input type="checkbox" id="nestKeys" checked> Noktalı başlıkları iç içe yap (adres.il)</label>
+    </div>
+    <label for="input">Veri <span class="muted">(dosyayı bu kartın üzerine sürükleyebilirsin)</span></label>
+    <div class="editor">
+      <pre id="gutter" aria-hidden="true">1</pre>
+      <textarea id="input" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"ad": "Ayşe", "not": 95}'></textarea>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="outputTitle">
+    <h2 id="outputTitle">2. Sonuç</h2>
+    <div class="tabs" role="tablist" aria-label="Sonuç görünümü">
+      <button type="button" role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="true">Dönüştür</button>
+      <button type="button" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="false" tabindex="-1">Tablo</button>
+      <button type="button" role="tab" id="tab-query" aria-controls="panel-query" aria-selected="false" tabindex="-1">JSON yolu</button>
+    </div>
+    <p class="empty muted" id="emptyState">Geçerli bir veri ekleyince sonuç burada görünür.</p>
+    <div id="results" hidden>
+      <div id="sourceRow" hidden><label for="source">Tablo ve CSV için kullanılacak liste</label><select id="source"></select></div>
+
+      <div id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
+        <div class="options">
+          <div><label for="outFormat">Hedef biçim</label>
+            <select id="outFormat"><option value="json">JSON</option><option value="csv">CSV</option><option value="yaml">YAML</option></select></div>
+          <div class="json-out"><label for="jsonStyle">JSON görünümü</label>
+            <select id="jsonStyle"><option value="2">Güzelleştir (2 boşluk)</option><option value="4">Güzelleştir (4 boşluk)</option><option value="tab">Güzelleştir (Tab)</option><option value="min">Sıkıştır (tek satır)</option></select></div>
+          <div class="yaml-out" hidden><label for="yamlIndent">YAML girintisi</label>
+            <select id="yamlIndent"><option value="2">2 boşluk</option><option value="4">4 boşluk</option></select></div>
+          <div class="csv-out" hidden><label for="outDelimiter">CSV ayırıcısı</label>
+            <select id="outDelimiter"><option value=";">Noktalı virgül (;) — Türkçe Excel</option><option value=",">Virgül (,)</option><option value="&#9;">Sekme (Tab)</option></select></div>
+          <div class="csv-out" hidden><label for="arrayMode">İç listeler</label>
+            <select id="arrayMode"><option value="columns">Ayrı sütunlar (ders.0, ders.1)</option><option value="json">Tek hücrede JSON metni</option></select></div>
+        </div>
+        <div class="csv-out checks" hidden>
+          <label class="check"><input type="checkbox" id="decimalComma" checked> Ondalıklarda virgül (12,5)</label>
+          <label class="check"><input type="checkbox" id="bom" checked> İndirirken Excel için UTF-8 BOM ekle</label>
+          <label class="check"><input type="checkbox" id="guardFormulas"> Formül gibi başlayan metinleri etkisizleştir (')</label>
+        </div>
+        <div id="outNote"></div>
+        <label for="output">Çıktı</label>
+        <textarea id="output" class="code" readonly wrap="off" spellcheck="false"></textarea>
+        <div class="row actions">
+          <button type="button" class="btn" id="downloadBtn">⬇️ İndir</button>
+          <button type="button" class="btn ghost" id="copyBtn">Kopyala</button>
+          <button type="button" class="btn ghost" id="reuseBtn">Girişe aktar</button>
+          <span class="muted small" id="outInfo" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="panel-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+        <label for="filter">Tabloda ara</label>
+        <input id="filter" type="search" placeholder="Örn. ankara">
+        <p class="muted small" id="tableInfo" aria-live="polite"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Veri tablosu"><table id="table"></table></div>
+        <div class="row actions"><button type="button" class="btn ghost" id="exportView">⬇️ Görünen satırları CSV indir</button></div>
+      </div>
+
+      <div id="panel-query" role="tabpanel" aria-labelledby="tab-query" hidden>
+        <label for="path">Yol</label>
+        <input id="path" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="ogrenciler.0.ad  veya  ogrenciler.*.ad">
+        <p class="muted small">Alanları nokta ile ayır. Sıra numarası: <code>.0</code> ya da <code>[0]</code>. Tüm elemanlar: <code>*</code>. Eleman sayısı: <code>length</code>.</p>
+        <div class="row" id="pathHints"></div>
+        <div id="queryError" aria-live="polite"></div>
+        <label for="queryOutput">Bulunan değer <span class="muted" id="queryCount"></span></label>
+        <textarea id="queryOutput" class="code" readonly wrap="off"></textarea>
+        <div class="row actions">
+          <button type="button" class="btn ghost" id="queryCopy">Kopyala</button>
+          <button type="button" class="btn ghost" id="queryDownload">⬇️ JSON indir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <noscript><p class="alert err">Bu araç için JavaScript açık olmalıdır.</p></noscript>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.1/dist/js-yaml.min.js" integrity="sha384-ZeqCzuWczURac3RacSufGD7oSbzeaX7xxnnOr3PTcYTLx4Av0qBj0kBq7AeCtHLA" crossorigin="anonymous"></script>
+<script src="/shared/lab.js"></script>
+<script src="/veri-donusturucu/core.js"></script>
+<script src="/veri-donusturucu/app.js"></script>
+</body>
+</html>

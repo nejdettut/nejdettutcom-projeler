@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İş İlanı Analizi ve Uygunluk Puanı — nejdettut.com</title>
+<meta name="description" content="İş ilanını yapıştır, becerilerini yaz: uygunluk puanı, eksiklerin, uyarı işaretleri ve mülakat soruları.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/is-ilani-analizi/style.css">
+<style>:root{--accent:#7C3AED}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">Kariyer</span>
+    <h1>🔎 İş İlanı Analizi ve Uygunluk Puanı</h1>
+    <p>Başvurmadan önce ilanı çözümle: senden gerçekte ne isteniyor, ne kadar uygunsun, neyi geliştirmelisin ve görüşmede ne sormalısın?</p>
+  </section>
+
+  <div class="wrap">
+    <form id="form" class="card no-print" novalidate>
+      <div class="row between">
+        <h2>1. İlanı ve kendini anlat</h2>
+        <div class="row">
+          <button type="button" class="btn ghost sm" id="sampleBtn">Örnekle doldur</button>
+          <button type="button" class="btn ghost sm" id="clearBtn">Temizle</button>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <label for="title">Pozisyon (isteğe bağlı)</label>
+          <input id="title" maxlength="100" placeholder="Örn. Junior Front-End Geliştirici">
+        </div>
+        <div>
+          <label for="company">Şirket (isteğe bağlı)</label>
+          <input id="company" maxlength="100" placeholder="Örn. ABC Yazılım">
+        </div>
+      </div>
+      <label for="ad">İş ilanı metni <span class="count muted" id="adCount"></span></label>
+      <textarea id="ad" rows="10" maxlength="7000" placeholder="İlanın tamamını buraya yapıştır (görevler, aranan nitelikler, yan haklar, çalışma şekli…)" required></textarea>
+      <label for="skills">Becerilerin <span class="count muted" id="skillsCount"></span></label>
+      <textarea id="skills" rows="4" maxlength="2000" placeholder="Örn. HTML, CSS, JavaScript (1 yıl), Git, İngilizce B1, ekip çalışması" required></textarea>
+      <label for="experience">Deneyim, eğitim ve projelerin <span class="count muted" id="experienceCount"></span></label>
+      <textarea id="experience" rows="4" maxlength="2000" placeholder="Örn. Bilgisayar programcılığı mezunu, 6 ay staj, 2 kişisel proje"></textarea>
+      <p class="small muted">Metin, analiz için yapay zekâ hizmetine gönderilir. Ad, telefon, T.C. kimlik no gibi kişisel bilgilerini yazma.</p>
+      <div class="row">
+        <button type="submit" class="btn" id="analyzeBtn">İlanı analiz et</button>
+        <span class="small muted">Kısayol: Ctrl + Enter</span>
+      </div>
+      <div id="error" role="alert"></div>
+    </form>
+
+    <p id="status" class="sr-only" aria-live="polite"></p>
+    <section id="loading" class="card result loading" hidden aria-hidden="true">
+      <div class="sk w40"></div><div class="sk"></div><div class="sk w70"></div><div class="sk tall"></div>
+      <p class="muted small">İlan okunuyor, beceriler eşleştiriliyor… Bu işlem yarım dakikayı bulabilir.</p>
+    </section>
+
+    <section id="result" class="result" aria-label="Analiz sonucu" tabindex="-1"></section>
+
+    <section class="card saved no-print" aria-labelledby="savedTitle">
+      <div class="row between">
+        <h2 id="savedTitle">Kayıtlı ilanların</h2>
+        <button type="button" class="btn ghost sm" id="compareBtn" disabled>Karşılaştır</button>
+      </div>
+      <p class="small muted">Analizler yalnızca bu tarayıcıda saklanır. Karşılaştırmak için 2–4 ilan seç.</p>
+      <ul id="savedList" class="saved-list"></ul>
+      <div id="compare"></div>
+    </section>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/is-ilani-analizi/app.js"></script>
+</body>
+</html>

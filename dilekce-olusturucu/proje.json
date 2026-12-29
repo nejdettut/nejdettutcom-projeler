@@ -1,0 +1,13 @@
+{
+  "slug": "dilekce-olusturucu",
+  "title": "Resmi Dilekçe Oluşturucu",
+  "tagline": "Kurallarına uygun dilekçeni dakikalar içinde hazırla",
+  "description": "Okul, belediye, işyeri, tüketici, apartman ve genel başvurular için resmi dilekçe hazırlar. A4 önizleme üzerinde düzenle, yazdır veya PDF olarak kaydet.",
+  "longDescription": "Dilekçe yazmak çoğu kişi için nereden başlayacağını bilememekle başlar: hitap nasıl yazılır, tarih ve imza nereye konur, ekler nasıl belirtilir? Bu araç standart dilekçe düzenini senin yerine kurar.\n\nAltı farklı tür ve her türe ait hazır şablonlar yapay zekâ olmadan da çalışır. İstersen durumunu kendi cümlelerinle anlat; yapay zekâ metni açık, saygılı ve resmi bir Türkçeyle yeniden yazsın.\n\nAd soyad, adres ve telefon alanları yapay zekâya gönderilmez, yalnızca tarayıcında saklanır. Yapay zekâ kullanıldığında tür, şablon, kurum, konu, açıklama, ek adları ve tarih gönderilir; bilinen kişisel numaralar önceden gizlenir.",
+  "features": ["6 dilekçe türü ve 21 hazır şablon", "Kurum adından otomatik hitap satırı", "Times benzeri yazı tipiyle A4 önizleme ve yerinde düzenleme", "Yapay zekâ ile resmi metin yazımı", "Yazdır / PDF, Word, .txt ve kopyalama", "Kişisel numaraları gizleme ve tek tıkla tüm veriyi silme"],
+  "howItWorks": ["Dilekçe türünü ve şablonu seç", "Kurum, konu, açıklama ve kişisel bilgilerini yaz", "İstersen metni yapay zekâya yazdır", "Önizlemede düzelt, yazdır ve imzala"],
+  "techStack": ["JavaScript", "HTML", "CSS", "Yapay zekâ (LLM)", "localStorage", "Yazdırma CSS'i"],
+  "category": "gunluk",
+  "emoji": "🏛️",
+  "disclaimer": "Bu araç hukuki danışmanlık vermez. Hukuki sonuç doğurabilecek konularda bir avukata danışın; göndermeden önce metni kontrol edin."
+}

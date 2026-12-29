@@ -1,0 +1,27 @@
+{
+  "slug": "aliskanlik-takipcisi",
+  "title": "Sağlıklı Alışkanlık Takipçisi",
+  "tagline": "Gününü işaretle, serini koru, haftanı gör.",
+  "description": "Su, yürüyüş, sebze-meyve, ekran molası, uyku ve okuma alışkanlıklarını günlük takip et; seriler, ısı haritası, haftalık grafik ve isteğe bağlı yapay zekâ notu ile ilerlemeni gör.",
+  "longDescription": "Sağlıklı alışkanlıklar büyük kararlarla değil, küçük tekrarlarla yerleşir. Sağlıklı Alışkanlık Takipçisi, günlük hedeflerini birkaç dokunuşla işaretlemeni sağlar. Hazır altı alışkanlığın hedeflerini kendine göre değiştirebilir, yenilerini ekleyebilirsin.\n\nHer alışkanlık için güncel ve en uzun serini, son 26 haftanın ısı haritasını ve son 7 günün grafiğini görürsün. Takvime her gün tekrar eden hatırlatıcılar ekleyebilir, verilerini JSON veya CSV olarak indirebilirsin.\n\nVerilerin tarayıcında kalır, üyelik gerekmez. Haftalık değerlendirmeyi istediğinde yapay zekâya yalnızca tamamlanma yüzdeleri gönderilir ve kısa, teşvik edici, uygulanabilir bir not alırsın.",
+  "features": [
+    "Hazır ve özel alışkanlıklar, kişisel günlük hedefler",
+    "Geçmiş günleri sonradan işaretleme",
+    "Güncel ve en uzun seri takibi",
+    "Alışkanlık başına GitHub tarzı ısı haritası",
+    "Haftalık tamamlanma grafiği ve önceki haftayla karşılaştırma",
+    "Takvim hatırlatıcısı (.ics)",
+    "JSON yedekleme, geri yükleme ve CSV dışa aktarma",
+    "Yalnızca yüzdelerle çalışan yapay zekâ haftalık notu"
+  ],
+  "howItWorks": [
+    "Alışkanlıklarını ve hedeflerini belirle",
+    "Her gün + / − veya ✓ ile ilerlemeni işaretle",
+    "Serilerini, ısı haritanı ve haftalık grafiğini incele",
+    "İstersen haftalık değerlendirme al ve hatırlatıcı kur"
+  ],
+  "techStack": ["JavaScript", "Chart.js", "localStorage", "iCalendar (.ics)", "Yapay zekâ (sunucu tarafı vekil)"],
+  "category": "saglik",
+  "emoji": "✅",
+  "disclaimer": "Genel sağlıklı yaşam takibi içindir; tıbbi tavsiye, tanı veya tedavi yerine geçmez. Şikâyetin veya sağlık sorunun varsa bir sağlık uzmanına danış."
+}

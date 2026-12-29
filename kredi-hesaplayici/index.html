@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kredi Hesaplayıcı: İhtiyaç, Taşıt, Konut | KKDF ve BSMV dahil</title>
+<meta name="description" content="İhtiyaç, taşıt ve konut kredisinde KKDF ve BSMV dahil taksit, ödeme planı, teklif karşılaştırma ve erken kapama hesabı.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/kredi-hesaplayici/style.css">
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Finans</span>
+  <h1>🏦 Kredi Hesaplayıcı</h1>
+  <p>İhtiyaç, taşıt ve konut kredisinde KKDF ve BSMV dahil gerçek taksiti gör, üç teklifi yan yana karşılaştır, erken ödemenin kazancını hesapla.</p>
+</section>
+
+<main class="wrap">
+  <form id="loanForm" class="card" novalidate>
+    <h2>1. Kredi bilgileri</h2>
+    <fieldset class="types">
+      <legend>Kredi türü</legend>
+      <label><input type="radio" name="loanType" value="ihtiyac" checked><span>İhtiyaç</span></label>
+      <label><input type="radio" name="loanType" value="tasit"><span>Taşıt</span></label>
+      <label><input type="radio" name="loanType" value="konut"><span>Konut</span></label>
+    </fieldset>
+    <div id="ownsHomeBox" class="check" hidden>
+      <label><input type="checkbox" id="ownsHome"> Kredi tarihinde adıma kayıtlı bir konut var (BSMV istisnası uygulanmaz)</label>
+    </div>
+    <label for="amount">Kredi tutarı (TL)</label>
+    <input id="amount" inputmode="decimal" autocomplete="off" placeholder="Örn. 150.000">
+    <details>
+      <summary>Vergi oranları <span id="taxSummary" class="muted small"></span></summary>
+      <div class="fields">
+        <div><label for="kkdfRate">KKDF (%)</label><input id="kkdfRate" inputmode="decimal"></div>
+        <div><label for="bsmvRate">BSMV (%)</label><input id="bsmvRate" inputmode="decimal"></div>
+      </div>
+      <p class="muted small">Oranlar faiz tutarı üzerinden alınır. Kredi türünü değiştirince güncel varsayılanlar yeniden yüklenir; istersen elle değiştirebilirsin.</p>
+    </details>
+
+    <h2>2. Teklifler</h2>
+    <div id="offers" class="offers"></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="addOffer">+ Teklif ekle</button>
+      <button type="button" class="btn ghost" id="sample">Örnekle doldur</button>
+      <button type="button" class="btn ghost" id="clear">Temizle</button>
+    </div>
+    <div class="row submit"><button type="submit" class="btn" id="calculate">Hesapla</button></div>
+    <div id="formError" role="alert"></div>
+  </form>
+
+  <p id="empty" class="muted empty">Bilgileri girip <strong>Hesapla</strong> düğmesine bas ya da örnek verilerle dene.</p>
+
+  <div id="results" hidden aria-live="polite">
+    <div id="stale" class="alert info" hidden>Bilgileri değiştirdin. Güncel sonuç için yeniden <strong>Hesapla</strong>.</div>
+    <div id="warnings"></div>
+
+    <section class="card">
+      <h2>Karşılaştırma</h2>
+      <div class="scroll"><table id="compare"></table></div>
+      <p class="muted small">Vadeler farklıysa yalnızca toplam maliyete bakma: kısa vade daha az faiz ama daha yüksek taksit demektir.</p>
+      <button type="button" class="btn ghost" id="copySummary">Özeti kopyala</button>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Ayrıntı</h2>
+        <div><label for="detailOffer">Gösterilen teklif</label><select id="detailOffer"></select></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <h3 id="chartTitle">Anapara, faiz ve vergi dağılımı</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Taksitlerin anapara, faiz ve vergi dağılımı. Değerler ödeme planı tablosunda."></canvas></div>
+      <p id="chartError" class="muted small" hidden>Grafik kütüphanesi yüklenemedi; değerleri aşağıdaki tabloda görebilirsin.</p>
+    </section>
+
+    <section class="card">
+      <h2>Erken ödeme simülasyonu</h2>
+      <p class="muted small">Seçili teklifte, belirttiğin taksiti ödedikten hemen sonra yapılan ödeme.</p>
+      <form id="earlyForm" novalidate>
+        <div class="fields">
+          <div><label for="earlyMonth">Kaçıncı taksitten sonra?</label><input id="earlyMonth" inputmode="numeric"></div>
+          <div><label for="earlyType">Ödeme</label><select id="earlyType"><option value="full">Kredinin tamamını kapat</option><option value="term">Ara ödeme: vade kısalsın</option><option value="installment">Ara ödeme: taksit düşsün</option></select></div>
+          <div id="earlyAmountBox" hidden><label for="earlyAmount">Ara ödeme tutarı (TL)</label><input id="earlyAmount" inputmode="decimal"></div>
+          <div><label for="earlyPenalty">Erken ödeme tazminatı (%)</label><input id="earlyPenalty" inputmode="decimal" placeholder="Otomatik"></div>
+        </div>
+        <button type="submit" class="btn" id="earlyButton">Simüle et</button>
+      </form>
+      <div id="earlyError" role="alert"></div>
+      <div id="earlyResult" class="result"></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Ödeme planı</h2>
+        <div class="row">
+          <button type="button" class="btn ghost" id="csv">CSV indir</button>
+          <button type="button" class="btn ghost" id="print">Yazdır / PDF</button>
+        </div>
+      </div>
+      <div class="scroll tall" tabindex="0" role="region" aria-label="Ödeme planı tablosu"><table id="schedule"></table></div>
+    </section>
+  </div>
+
+  <section class="card sources">
+    <h2>Oranlar ve kaynaklar</h2>
+    <p class="small muted">Erişim tarihi: 29 Aralık 2026. Mevzuat değişebilir.</p>
+    <ul class="small">
+      <li>İhtiyaç ve taşıt (tüketici) kredisinde KKDF %15: <a href="https://www.parasut.com/blog/kkdf-nedir-nasil-hesaplanir" target="_blank" rel="noopener">Paraşüt, KKDF oranları</a></li>
+      <li>Tüketici kredisinde BSMV %15 (7345 sayılı Cumhurbaşkanı Kararı, RG 07.07.2023): <a href="https://www.gureli.com.tr/sirkuler/vergi-sirkuleri-58-tuketici-kredi-faizlerinden-alinan-bsmv-orani-yuzde-15e-cikarilmistir/" target="_blank" rel="noopener">Güreli YMM sirküleri</a></li>
+      <li>Konut kredisinde KKDF yok; BSMV istisnası, kredi tarihinde adına kayıtlı konutu olmayanlar için (7491 sayılı Kanun): <a href="https://www.emlakhaberajansi.com/ikinci-konut-kredisinde-yuzde-15-bsmv-taksit-ne-kadar-artiyor.html" target="_blank" rel="noopener">Emlak Haber Ajansı</a></li>
+      <li>Sabit faizli konut kredisinde erken ödeme tazminatı en fazla %1 (kalan vade 36 aya kadar) veya %2 (6502 sayılı Kanun m. 37): <a href="https://emrahkaratay.av.tr/konut-kredisi-erken-odeme-tazminati/" target="_blank" rel="noopener">hukuki açıklama</a></li>
+      <li>Tahsis ücreti en fazla binde 5, üzerine BSMV: <a href="https://www.hesapkurdu.com/ihtiyac-kredisi/rehber/kredi-tahsis-ucreti-nedir" target="_blank" rel="noopener">Hesapkurdu</a></li>
+      <li>Tüketici kredisi vade sınırı: 250.000 TL'ye kadar 36 ay, üzerinde 24 ay (BDDK, 17.12.2026, 11620 sayılı karar): <a href="https://www.alomaliye.com/2026/12/18/tuketici-kredilerinde-yeni-vade-sinirlari/" target="_blank" rel="noopener">Alomaliye</a></li>
+    </ul>
+    <p class="alert info small"><strong>Uyarı:</strong> Sonuçlar tahmindir, teklif veya finansal danışmanlık değildir. Bankanın yuvarlama, gün hesabı, sigorta, ekspertiz ve diğer masrafları farklı olabilir. İmzalamadan önce bankanın sözleşme öncesi bilgi formunu ve ödeme planını esas al.</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/shared/lab.js"></script>
+<script src="/kredi-hesaplayici/app.js"></script>
+</body>
+</html>

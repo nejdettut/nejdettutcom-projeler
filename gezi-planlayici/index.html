@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gezi Planlayıcı · nejdettut.com Projeler</title>
+<meta name="description" content="Yapay zekâ ile gün gün gezi planı, mevsime uygun bavul listesi ve tahmini bütçe dökümü.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/gezi-planlayici/style.css">
+<style>:root{--accent:#E11D48}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">🧳 Günlük yaşam</span>
+    <h1>Gezi Planlayıcı</h1>
+    <p>Gideceğin yeri ve nasıl gezmek istediğini yaz. Gün gün plan, bavul listesi ve tahmini bütçe hazırlansın.</p>
+  </section>
+
+  <div class="wrap">
+    <form id="trip-form" class="card" novalidate>
+      <label for="destination">Nereye? (şehir veya bölge)</label>
+      <input id="destination" name="destination" maxlength="80" placeholder="Örn. Eskişehir, Kapadokya, Doğu Karadeniz" required autocomplete="off">
+
+      <div class="fields">
+        <div><label for="start">Gidiş tarihi (isteğe bağlı)</label><input id="start" name="start" type="date"></div>
+        <div><label for="end">Dönüş tarihi (isteğe bağlı)</label><input id="end" name="end" type="date"></div>
+        <div><label for="days">Gün sayısı (1–7)</label><input id="days" name="days" type="number" min="1" max="7" value="3" inputmode="numeric"></div>
+        <div><label for="season">Mevsim (tarih yoksa)</label>
+          <select id="season" name="season"><option value="">Farketmez</option><option>İlkbahar</option><option>Yaz</option><option>Sonbahar</option><option>Kış</option></select></div>
+        <div><label for="travelers">Kimlerle?</label>
+          <select id="travelers" name="travelers"><option>Çocuklu aile</option><option>Aile</option><option>Arkadaş grubu</option><option>Çift</option><option>Tek başına</option></select></div>
+        <div><label for="people">Kişi sayısı</label><input id="people" name="people" type="number" min="1" max="20" value="3" inputmode="numeric"></div>
+        <div><label for="budget">Bütçe düzeyi</label>
+          <select id="budget" name="budget"><option>Ekonomik</option><option selected>Orta</option><option>Rahat</option></select></div>
+        <div><label for="pace">Tempo</label>
+          <select id="pace" name="pace"><option>Sakin</option><option selected>Dengeli</option><option>Yoğun</option></select></div>
+      </div>
+
+      <fieldset>
+        <legend>İlgi alanları</legend>
+        <div class="chips" id="interests">
+          <label><input type="checkbox" value="Tarih ve müze"><span>Tarih ve müze</span></label>
+          <label><input type="checkbox" value="Doğa ve yürüyüş"><span>Doğa ve yürüyüş</span></label>
+          <label><input type="checkbox" value="Yeme içme"><span>Yeme içme</span></label>
+          <label><input type="checkbox" value="Deniz"><span>Deniz</span></label>
+          <label><input type="checkbox" value="Çocuk etkinlikleri"><span>Çocuk etkinlikleri</span></label>
+          <label><input type="checkbox" value="Bilim ve teknoloji"><span>Bilim ve teknoloji</span></label>
+          <label><input type="checkbox" value="Sanat"><span>Sanat</span></label>
+          <label><input type="checkbox" value="Alışveriş"><span>Alışveriş</span></label>
+          <label><input type="checkbox" value="Fotoğraf"><span>Fotoğraf</span></label>
+        </div>
+      </fieldset>
+
+      <label for="extra">Eklemek istediklerin (isteğe bağlı)</label>
+      <textarea id="extra" name="extra" maxlength="500" rows="3" placeholder="Örn. Bebek arabasıyla gezeceğiz, araç yok, vejetaryen seçenek olsun."></textarea>
+
+      <div class="row actions">
+        <button class="btn" id="submit" type="submit">✨ Planımı hazırla</button>
+        <button class="btn ghost" id="sample" type="button">Örnekle doldur</button>
+      </div>
+      <div id="error" role="alert"></div>
+    </form>
+
+    <div class="alert info">Plan yapay zekâ tarafından hazırlanır. <strong>Açılış saatlerini, bilet ve konaklama fiyatlarını, ulaşım seferlerini gitmeden önce resmi kaynaklardan doğrula.</strong></div>
+
+    <div id="status" class="sr-only" aria-live="polite"></div>
+    <section id="result" class="result" aria-label="Gezi planı"></section>
+    <noscript><div class="alert err">Bu uygulama için JavaScript gerekli.</div></noscript>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/gezi-planlayici/app.js"></script>
+</body>
+</html>

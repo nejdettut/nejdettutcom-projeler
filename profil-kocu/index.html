@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profesyonel Profil Koçu | nejdettut.com Projeler</title>
+  <meta name="description" content="Profesyonel ağ profilini yapay zekâ ile değerlendir: puan, başlık önerileri, yeni hakkında metni, güçlü deneyim maddeleri ve anahtar kelimeler.">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/profil-kocu/style.css">
+  <style>:root{--accent:#7C3AED}</style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Kariyer · Yapay zekâ</span>
+      <h1>🌟 Profesyonel Profil Koçu</h1>
+      <p>Profesyonel ağ profilini yapıştır, hedef rolünü yaz. Puanını gör, önerileri öncesi ve sonrasıyla karşılaştır, beğendiğini kopyala.</p>
+    </section>
+
+    <div class="wrap">
+      <form id="form" class="card" novalidate>
+        <div class="row form-head">
+          <h2>1. Mevcut profilin</h2>
+          <div class="row">
+            <button type="button" class="btn ghost small-btn" id="sampleBtn">Örnekle doldur</button>
+            <button type="button" class="btn ghost small-btn" id="clearBtn">Temizle</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <label for="role">Hedef rol (zorunlu)</label>
+            <input id="role" maxlength="120" placeholder="Örn. Dijital Pazarlama Uzmanı" autocomplete="off" required>
+          </div>
+          <div>
+            <label for="lang">Yeni metinlerin dili</label>
+            <select id="lang">
+              <option value="Türkçe">Türkçe</option>
+              <option value="İngilizce">İngilizce</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="headline">Mevcut başlık</label>
+        <input id="headline" maxlength="220" placeholder="Adının altında görünen tek satır" aria-describedby="headlineCount">
+        <div class="count" id="headlineCount"></div>
+
+        <label for="about">Hakkında bölümü</label>
+        <textarea id="about" maxlength="2600" rows="6" placeholder="Kendini anlattığın metni buraya yapıştır" aria-describedby="aboutCount"></textarea>
+        <div class="count" id="aboutCount"></div>
+
+        <label for="experience">Deneyim maddeleri (her satıra bir madde)</label>
+        <textarea id="experience" maxlength="3500" rows="6" placeholder="Sosyal medya hesaplarını yönettim&#10;Kampanya raporları hazırladım" aria-describedby="experienceCount"></textarea>
+        <div class="count" id="experienceCount"></div>
+
+        <p class="small muted">Telefon, adres veya kimlik numarası gibi kişisel bilgileri yazma. Metin, analiz için yapay zekâ hizmetine gönderilir; taslağın bu tarayıcıda saklanır.</p>
+        <button type="submit" class="btn wide" id="submitBtn">Profilimi analiz et</button>
+        <div id="error" role="alert"></div>
+      </form>
+
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+      <div id="empty" class="card empty">
+        <h2>Neler alacaksın?</h2>
+        <ul>
+          <li>100 üzerinden profil puanı ve dört alt puan</li>
+          <li>3 farklı başlık önerisi ve yeniden yazılmış hakkında metni</li>
+          <li>Eylem fiili ve ölçülebilir sonuçla güçlendirilmiş deneyim maddeleri</li>
+          <li>Hedef rolün için anahtar kelimeler ve yapılacaklar listesi</li>
+        </ul>
+      </div>
+
+      <div id="loading" class="card" hidden aria-hidden="true">
+        <p><strong>Profilin inceleniyor…</strong> <span class="muted">Bu işlem yarım dakikayı bulabilir.</span></p>
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div>
+      </div>
+
+      <div id="result" class="result"></div>
+    </div>
+  </main>
+  <script src="/shared/lab.js"></script>
+  <script src="/profil-kocu/app.js"></script>
+</body>
+</html>

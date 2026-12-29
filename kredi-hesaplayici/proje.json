@@ -1,0 +1,25 @@
+{
+  "slug": "kredi-hesaplayici",
+  "title": "Kredi Hesaplayıcı (İhtiyaç, Taşıt, Konut)",
+  "tagline": "KKDF ve BSMV dahil gerçek taksiti gör, teklifleri karşılaştır.",
+  "description": "İhtiyaç, taşıt ve konut kredisi için vergiler dahil aylık taksit, ödeme planı ve yıllık efektif maliyet hesaplar. Üç teklifi yan yana karşılaştırır ve erken ödemenin kazancını gösterir.",
+  "longDescription": "Bankaların ilan ettiği aylık faiz, ödeyeceğin tutarın tamamını göstermez. İhtiyaç ve taşıt kredisinde faizin üzerine KKDF ve BSMV eklenir; tahsis ücreti ve diğer masraflar da maliyeti yükseltir.\n\nKredi Hesaplayıcı tutarı, aylık faizi ve vadeyi alır; taksiti, her ayın anapara, faiz, KKDF, BSMV ve kalan borç dökümünü, toplam maliyeti ve yıllık efektif maliyeti Python ile hesaplar.\n\nEn fazla üç teklifi yan yana koyabilir, kredinin tamamını kapatmayı veya ara ödeme yapmayı deneyebilir, ödeme planını CSV olarak indirebilirsin.",
+  "features": [
+    "İhtiyaç, taşıt ve konut kredisi (konut için vergi istisnası seçeneği)",
+    "Düzenlenebilir KKDF ve BSMV oranları",
+    "Üç teklife kadar yan yana karşılaştırma",
+    "Ay ay ödeme planı ve CSV indirme",
+    "Erken kapama ve ara ödeme simülasyonu",
+    "Anapara, faiz ve vergi grafiği"
+  ],
+  "howItWorks": [
+    "Kredi türünü ve tutarı gir.",
+    "Bankalardan aldığın teklifleri (faiz, vade, masraf) ekle.",
+    "Hesapla düğmesiyle karşılaştırma tablosunu ve ödeme planını gör.",
+    "İstersen erken ödeme senaryosu dene."
+  ],
+  "techStack": ["Python (Vercel serverless)", "JavaScript", "Chart.js", "HTML/CSS"],
+  "category": "finans",
+  "emoji": "🏦",
+  "disclaimer": "Sonuçlar tahmindir; teklif veya finansal danışmanlık değildir. Kesin tutarlar için bankanın ödeme planını esas al."
+}

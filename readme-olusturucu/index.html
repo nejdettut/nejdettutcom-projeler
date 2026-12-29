@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README Oluşturucu — GitHub projen için hazır README.md</title>
+<meta name="description" content="Formu doldur, yapay zekâ veya hazır şablonla projen için düzenli bir README.md oluştur; canlı önizle, düzenle, indir.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/readme-olusturucu/style.css">
+<style>:root{--accent:#6366F1}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">Yazılım</span>
+    <h1>📝 README Oluşturucu</h1>
+    <p>Projeni birkaç alanda anlat; düzenli bir <strong>README.md</strong> hazırlansın. Yapay zekâ ile yazdır ya da internetsiz de çalışan hazır şablonu kullan.</p>
+  </section>
+
+  <div class="wrap">
+    <form id="form" class="card" novalidate>
+      <div class="row between">
+        <h2>1. Projeni anlat</h2>
+        <div class="row">
+          <button type="button" class="btn ghost sm" id="sampleBtn">Örnekle doldur</button>
+          <button type="button" class="btn ghost sm" id="clearBtn">Formu temizle</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div>
+          <label for="name">Proje adı *</label>
+          <input id="name" maxlength="80" placeholder="Ör. Ödev Takip" autocomplete="off">
+          <label for="tagline">Tek cümlelik tanım *</label>
+          <input id="tagline" maxlength="200" placeholder="Ör. Öğrenciler için basit bir ödev takip uygulaması">
+          <label for="features">Özellikler <span class="muted">(her satıra bir tane)</span></label>
+          <textarea id="features" maxlength="1500" placeholder="Ödev ekleme ve silme&#10;Teslim tarihi hatırlatma"></textarea>
+          <label for="techInput">Kullanılan teknolojiler <span class="muted">(yazıp Enter'a veya virgüle bas)</span></label>
+          <div class="row nowrap">
+            <input id="techInput" maxlength="40" placeholder="Ör. Python">
+            <button type="button" class="btn ghost" id="addTech">Ekle</button>
+          </div>
+          <ul id="chips" class="chips" aria-label="Eklenen teknolojiler"></ul>
+          <div id="suggest" class="suggest" aria-label="Hızlı ekle"></div>
+          <label for="repo">Depo adresi <span class="muted">(isteğe bağlı)</span></label>
+          <input id="repo" type="url" maxlength="200" placeholder="https://github.com/kullanici/proje">
+        </div>
+        <div>
+          <label for="install">Kurulum komutları</label>
+          <textarea id="install" class="mono" maxlength="800" spellcheck="false" placeholder="pip install -r requirements.txt"></textarea>
+          <label for="run">Çalıştırma komutları</label>
+          <textarea id="run" class="mono short" maxlength="500" spellcheck="false" placeholder="python app.py"></textarea>
+          <label for="usage">Kullanım <span class="muted">(nasıl kullanılır, örnek)</span></label>
+          <textarea id="usage" maxlength="1200" placeholder="Uygulama açılınca “Yeni ödev” düğmesine bas…"></textarea>
+          <label for="author">Geliştiren <span class="muted">(isteğe bağlı)</span></label>
+          <input id="author" maxlength="80" placeholder="Adın veya GitHub kullanıcı adın">
+          <div class="grid cols-2">
+            <div>
+              <label for="license">Lisans</label>
+              <select id="license">
+                <option value="MIT">MIT</option>
+                <option value="Apache-2.0">Apache 2.0</option>
+                <option value="GPL-3.0">GPL 3.0</option>
+                <option value="BSD-3-Clause">BSD 3-Clause</option>
+                <option value="proprietary">Tüm hakları saklıdır</option>
+                <option value="none">Lisans bölümü olmasın</option>
+              </select>
+            </div>
+            <div>
+              <label for="lang">README dili</label>
+              <select id="lang"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Eklenecek bölümler</legend>
+        <label class="check"><input type="checkbox" id="badges" checked> Rozetler</label>
+        <label class="check"><input type="checkbox" id="toc" checked> İçindekiler</label>
+        <label class="check"><input type="checkbox" id="screenshots"> Ekran görüntüsü alanı</label>
+        <label class="check"><input type="checkbox" id="contributing"> Katkıda bulunma</label>
+        <label class="check"><input type="checkbox" id="roadmap"> Yol haritası</label>
+      </fieldset>
+      <div id="roadmapBox" hidden>
+        <label for="roadmapItems">Yol haritası maddeleri <span class="muted">(her satıra bir tane)</span></label>
+        <textarea id="roadmapItems" maxlength="600" placeholder="Karanlık mod&#10;Mobil uygulama"></textarea>
+      </div>
+
+      <h2>2. Oluştur</h2>
+      <div class="row">
+        <button type="submit" class="btn" id="aiBtn">✨ Yapay zekâ ile yaz</button>
+        <button type="button" class="btn ghost" id="tplBtn">Şablondan üret (yapay zekâsız)</button>
+      </div>
+      <p class="muted small">Yapay zekâ seçeneğinde form bilgileri sunucuya gönderilir; şifre, anahtar veya kişisel bilgi yazma. Şablon seçeneği tamamen tarayıcında çalışır.</p>
+      <div id="error" role="alert"></div>
+    </form>
+
+    <section id="output" class="output" aria-labelledby="outTitle">
+      <div class="row between">
+        <h2 id="outTitle">3. Düzenle ve indir</h2>
+        <div class="row">
+          <button type="button" class="btn ghost sm" id="undoBtn" hidden>Önceki sürüme dön</button>
+          <button type="button" class="btn ghost sm" id="copyBtn" disabled>Kopyala</button>
+          <button type="button" class="btn sm" id="downloadBtn" disabled>README.md indir</button>
+        </div>
+      </div>
+      <p id="status" class="muted small" role="status" aria-live="polite"></p>
+      <div class="tabs" role="group" aria-label="Görünüm">
+        <button type="button" data-view="edit" aria-pressed="false">Düzenle</button>
+        <button type="button" data-view="preview" aria-pressed="true">Önizleme</button>
+      </div>
+      <div class="panes" data-view="preview">
+        <div class="card pane pane-edit">
+          <label for="editor">Markdown <span class="muted">(değiştirdikçe önizleme güncellenir)</span></label>
+          <textarea id="editor" class="mono" spellcheck="false" placeholder="README burada görünecek. Formu doldurup bir oluşturma düğmesine bas ya da doğrudan buraya yaz."></textarea>
+        </div>
+        <div class="card pane pane-preview">
+          <span class="pane-title">Önizleme</span>
+          <div id="preview" class="md" tabindex="0" aria-label="README önizlemesi"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/readme-olusturucu/app.js"></script>
+</body>
+</html>

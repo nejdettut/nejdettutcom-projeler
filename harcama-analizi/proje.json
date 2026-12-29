@@ -1,0 +1,25 @@
+{
+  "slug": "harcama-analizi",
+  "title": "Banka Ekstresi Harcama Analizi",
+  "tagline": "Ekstrenizi yükleyin, paranızın nereye gittiğini görün.",
+  "description": "Banka veya kredi kartı ekstresini (CSV) kategorilere ayıran, aylık eğilimi ve tekrarlayan ödemeleri gösteren tarayıcı uygulaması. Tanınamayan harcamalar isteğe bağlı olarak yapay zekâ ile sınıflandırılır.",
+  "longDescription": "Ay sonunda paranın nereye gittiğini bulmak için ekstreyi satır satır okumak yorucudur. Bu uygulama CSV dosyasını ya da yapıştırılan hücreleri okur, tarih, açıklama ve tutar sütunlarını otomatik tahmin eder ve Türkçe sayı biçimlerini (1.234,56) doğru yorumlar.\n\nHarcamalar önce tarayıcıda, sizin düzenleyebileceğiniz anahtar kelime kurallarıyla market, akaryakıt, restoran, fatura, ulaşım, eğitim, sağlık, e-ticaret gibi kategorilere ayrılır. Kuralların tanımadığı satırlar için dilerseniz yapay zekâdan yardım alabilirsiniz.\n\nSonuç ekranında kategori toplamları, aylık harcama ve gelir grafiği, en çok harcanan yerler ve her ay tekrarlanan ödemeler yer alır. Özet kopyalanabilir, CSV olarak indirilebilir veya yazdırılabilir.\n\nDosyanız sunucuya yüklenmez. Yapay zekâya yalnızca sizin isteğinizle, uzun numaralar silinmiş açıklamalar ve tutarlar gönderilir.",
+  "features": [
+    "CSV yükleme veya yapıştırma, esnek sütun eşleştirme (tek tutar ya da Borç/Alacak)",
+    "Türkçe ve İngilizce sayı biçimleri, Windows-1254 Türkçe karakter desteği",
+    "Düzenlenebilir kategori kuralları ve elle düzeltme",
+    "İsteğe bağlı yapay zekâ kategorileme (en fazla 150 satır)",
+    "Kategori, aylık eğilim, en çok harcanan yerler ve tekrarlayan ödeme analizi",
+    "Özet kopyalama, CSV indirme, yazdırma ve örnek veri"
+  ],
+  "howItWorks": [
+    "Ekstreyi CSV olarak yükleyin, yapıştırın ya da örnek veriyi deneyin.",
+    "Otomatik seçilen sütunları kontrol edip Analiz et'e basın.",
+    "İsterseniz tanınamayan harcamaları yapay zekâ ile kategorileyin.",
+    "Özeti inceleyin, kategorileri düzeltin ve dışa aktarın."
+  ],
+  "techStack": ["HTML", "CSS", "JavaScript", "Chart.js", "Yapay zekâ (JSON sınıflandırma)", "localStorage"],
+  "category": "finans",
+  "emoji": "🧾",
+  "disclaimer": "Sonuçlar yüklenen dosyaya ve otomatik sınıflandırmaya dayanan tahminlerdir; finansal danışmanlık değildir. Kesin bilgi için banka ekstrenizi esas alın."
+}

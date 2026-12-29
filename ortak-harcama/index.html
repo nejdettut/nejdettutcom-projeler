@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ortak Harcama Bölüştürücü</title>
+  <meta name="description" content="Ev arkadaşları, tatil ve aile harcamalarını bölüştür; kimin kime ne kadar ödeyeceğini en az transferle gör.">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/ortak-harcama/style.css">
+  <style>:root{--accent:#B45309}</style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Finans</span>
+      <h1>🤝 Ortak Harcama Bölüştürücü</h1>
+      <p>Ev arkadaşları, tatil ya da aile: harcamaları yaz, kimin kime ne kadar ödeyeceğini gör. Kayıt yok; veriler yalnızca bu tarayıcıda kalır.</p>
+    </section>
+
+    <div class="wrap stack">
+      <div id="notice" role="status" aria-live="polite"></div>
+
+      <section class="card" aria-labelledby="h-groups">
+        <h2 id="h-groups">Gruplar</h2>
+        <div id="group-list" class="chips"></div>
+        <form id="group-form" class="inline-form" autocomplete="off">
+          <div><label for="group-name">Yeni grup adı</label><input id="group-name" maxlength="60" placeholder="Örn. Ev giderleri"></div>
+          <button class="btn" type="submit">Grup oluştur</button>
+          <button class="btn ghost" type="button" id="demo">Örnekle doldur</button>
+        </form>
+        <details id="import-box">
+          <summary>Grup kodu ile yükle</summary>
+          <label for="import-code">Arkadaşının gönderdiği grup kodu</label>
+          <textarea id="import-code" spellcheck="false" placeholder='{"app":"ortak-harcama", ...}'></textarea>
+          <div class="row"><button class="btn" type="button" id="import">Grubu yükle</button></div>
+          <div id="import-msg" role="status" aria-live="polite"></div>
+        </details>
+      </section>
+
+      <div id="empty" class="card empty">
+        <p class="big">👋</p>
+        <p><strong>Henüz grup yok.</strong><br><span class="muted">Yukarıdan bir grup oluştur ya da “Örnekle doldur” ile hemen dene.</span></p>
+      </div>
+
+      <div id="workspace" class="stack" hidden>
+        <div class="row between">
+          <h2 id="group-title"></h2>
+          <div class="row">
+            <button class="link" type="button" id="rename-group">Adını değiştir</button>
+            <button class="link danger" type="button" id="delete-group">Grubu sil</button>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="h-people">
+          <h2 id="h-people"><span class="step">1</span> Kişiler</h2>
+          <ul id="member-list" class="chips"></ul>
+          <form id="member-form" class="inline-form" autocomplete="off">
+            <div><label for="member-name">Kişi ekle (virgülle birkaç kişi yazabilirsin)</label><input id="member-name" maxlength="200" placeholder="Ayşe, Mehmet, Can"></div>
+            <button class="btn" type="submit">Ekle</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="h-expense">
+          <h2 id="h-expense"><span class="step">2</span> <span id="expense-heading">Harcama ekle</span></h2>
+          <p id="need-people" class="muted">Harcama eklemek için önce en az iki kişi ekle.</p>
+          <form id="expense-form" autocomplete="off" novalidate>
+            <div class="grid grid-2 tight">
+              <div><label for="title">Açıklama</label><input id="title" maxlength="80" placeholder="Örn. Market alışverişi"></div>
+              <div><label for="amount">Tutar (₺)</label><input id="amount" inputmode="decimal" placeholder="0,00"></div>
+              <div><label for="payer">Kim ödedi?</label><select id="payer"></select></div>
+              <div><label for="date">Tarih</label><input id="date" type="date"></div>
+            </div>
+            <fieldset>
+              <legend>Nasıl bölünsün?</legend>
+              <div class="segments">
+                <label><input type="radio" name="mode" value="equal" checked><span>Eşit</span></label>
+                <label><input type="radio" name="mode" value="shares"><span>Paya göre</span></label>
+                <label><input type="radio" name="mode" value="exact"><span>Tutar gir</span></label>
+              </div>
+              <p id="mode-help" class="muted small"></p>
+              <div id="split-list"></div>
+              <p id="split-status" class="small" aria-live="polite"></p>
+            </fieldset>
+            <div id="expense-error" role="alert"></div>
+            <div class="row">
+              <button class="btn" type="submit" id="save-expense">Harcamayı kaydet</button>
+              <button class="btn ghost" type="button" id="cancel-edit" hidden>Vazgeç</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="h-result">
+          <h2 id="h-result"><span class="step">3</span> Hesaplaşma</h2>
+          <div class="stats">
+            <div><span class="muted small">Toplam harcama</span><strong id="total"></strong></div>
+            <div><span class="muted small">Gereken transfer</span><strong id="transfer-count"></strong></div>
+          </div>
+          <ul id="transfers" class="list"></ul>
+          <h3>Bakiyeler</h3>
+          <ul id="balances" class="list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="h-history">
+          <h2 id="h-history">Harcama geçmişi</h2>
+          <ul id="expense-list" class="list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="h-share">
+          <h2 id="h-share">Paylaş ve yedekle</h2>
+          <div class="row">
+            <button class="btn" type="button" id="copy-summary">Özeti kopyala</button>
+            <button class="btn ghost" type="button" id="copy-code">Grup kodunu kopyala</button>
+            <button class="btn ghost" type="button" id="download-txt">Özet (.txt)</button>
+            <button class="btn ghost" type="button" id="download-csv">Harcamalar (.csv)</button>
+          </div>
+          <p class="muted small">Grup kodu; kişi adlarını ve tüm harcamaları içerir. Arkadaşın “Grup kodu ile yükle” bölümüne yapıştırınca aynı grubu görür. Değişiklikler kendiliğinden eşitlenmez.</p>
+          <div id="share-fallback" hidden><label for="share-text">Elle kopyala</label><textarea id="share-text" readonly></textarea></div>
+        </section>
+      </div>
+
+      <p class="alert info">Hesaplamalar girdiğin bilgilere dayanır; para göndermeden önce tutarları grubunla kontrol et. Bu araç ödeme yapmaz, finansal ya da hukuki danışmanlık vermez.</p>
+    </div>
+  </main>
+  <script src="/shared/lab.js"></script>
+  <script src="/ortak-harcama/settle.js"></script>
+  <script src="/ortak-harcama/app.js"></script>
+</body>
+</html>

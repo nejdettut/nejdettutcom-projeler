@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banka Ekstresi Harcama Analizi — nejdettut.com</title>
+<meta name="description" content="Banka veya kredi kartı ekstrenizi CSV olarak yükleyin; harcamalarınızı kategorilere ayırın, aylık eğilimi ve düzenli ödemeleri görün.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/harcama-analizi/style.css">
+</head>
+<body>
+<main>
+<section class="hero">
+  <span class="eyebrow">Finans</span>
+  <h1>🧾 Banka Ekstresi Harcama Analizi</h1>
+  <p>Ekstrenizi yükleyin ya da yapıştırın: paranız nereye gidiyor, hangi ödemeler her ay tekrarlanıyor, tek ekranda görün.</p>
+</section>
+
+<div class="wrap">
+  <div class="alert info privacy">
+    <strong>Gizlilik:</strong> Dosyanız tarayıcınızda işlenir, sunucuya yüklenmez. Yalnızca siz <em>“Yapay zekâ ile kategorile”</em> düğmesine basarsanız, kuralların tanıyamadığı harcamaların açıklama ve tutarları (en fazla 150 satır) yapay zekâ servisine gönderilir. IBAN, kart ve hesap numarası gibi uzun rakam dizileri önceden silinir. Açıklamadaki kişi adları otomatik silinemeyebilir; göndermeden önce listeyi inceleyin.
+  </div>
+
+  <section class="card" aria-labelledby="step1">
+    <h2 id="step1">1. Ekstreyi ekleyin</h2>
+    <div id="drop" class="drop">
+      <label for="file">CSV dosyası seçin (ya da buraya sürükleyin)</label>
+      <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain">
+    </div>
+    <label for="paste">veya metni yapıştırın (Excel’den kopyalanan hücreler de olur)</label>
+    <textarea id="paste" spellcheck="false" placeholder="Tarih;Açıklama;Tutar&#10;03.11.2026;MIGROS ANKARA;-845,90"></textarea>
+    <div class="row mt">
+      <button class="btn" id="read">Sütunları oku</button>
+      <button class="btn ghost" id="sample">Örnekle doldur</button>
+      <button class="btn ghost" id="sampleDl">Örnek CSV indir</button>
+    </div>
+    <p class="small muted">Excel (.xlsx) dosyanız varsa “Farklı Kaydet → CSV” ile kaydedin.</p>
+    <label class="check"><input type="checkbox" id="remember"> Bu cihazda ekstreyi hatırla (ortak bilgisayarda işaretlemeyin)</label>
+    <div id="readErr" role="alert"></div>
+  </section>
+
+  <section class="card mt hidden" id="mapCard" aria-labelledby="step2">
+    <h2 id="step2">2. Sütunları eşleştirin</h2>
+    <p class="small muted">Otomatik tahmin yaptık; yanlışsa değiştirin.</p>
+    <div class="fields">
+      <div><label for="delim">Ayırıcı</label><select id="delim"><option value=";">Noktalı virgül (;)</option><option value=",">Virgül (,)</option><option value="&#9;">Sekme</option><option value="|">Dikey çizgi (|)</option></select></div>
+      <div><label for="headerRow">Başlık satırı (0 = yok)</label><input type="number" id="headerRow" min="0" step="1"></div>
+      <div><label for="colDate">Tarih sütunu</label><select id="colDate"></select></div>
+      <div><label for="colDesc">Açıklama sütunu</label><select id="colDesc"></select></div>
+      <div><label for="amountMode">Tutar düzeni</label><select id="amountMode"><option value="single">Tek tutar sütunu</option><option value="split">Ayrı Borç / Alacak sütunları</option></select></div>
+      <div class="m-single"><label for="colAmount">Tutar sütunu</label><select id="colAmount"></select></div>
+      <div class="m-single"><label for="sign">Harcamalar hangi işaretli?</label><select id="sign"><option value="auto">Otomatik</option><option value="negative">Eksi (−) olanlar (hesap ekstresi)</option><option value="positive">Artı olanlar (kredi kartı ekstresi)</option></select></div>
+      <div class="m-single"><label for="colDir">Borç/Alacak göstergesi (isteğe bağlı)</label><select id="colDir"></select></div>
+      <div class="m-split"><label for="colDebit">Borç (çıkan) sütunu</label><select id="colDebit"></select></div>
+      <div class="m-split"><label for="colCredit">Alacak (giren) sütunu</label><select id="colCredit"></select></div>
+      <div><label for="numFmt">Sayı biçimi</label><select id="numFmt"><option value="auto">Otomatik</option><option value="tr">1.234,56 (Türkçe)</option><option value="en">1,234.56 (İngilizce)</option></select></div>
+      <div><label for="dateFmt">Tarih biçimi</label><select id="dateFmt"><option value="auto">Otomatik</option><option value="dmy">GG.AA.YYYY</option><option value="mdy">AA/GG/YYYY</option></select></div>
+    </div>
+    <div class="scroll mt" tabindex="0" aria-label="Önizleme tablosu"><table class="tbl" id="preview"></table></div>
+    <p id="parseInfo" class="small" aria-live="polite"></p>
+    <button class="btn" id="analyze">Analiz et</button>
+  </section>
+
+  <div id="dash" class="hidden">
+    <section class="card mt" aria-labelledby="step3">
+      <div class="row between">
+        <h2 id="step3">3. Harcama özeti</h2>
+        <div class="month"><label for="month">Dönem</label><select id="month"></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="exclude" checked> Para transferi, kredi kartı ödemesi ve birikimi harcamaya sayma</label>
+      <div class="tiles" id="tiles" aria-live="polite"></div>
+      <div id="aiBox" class="ai"></div>
+      <div id="aiErr" role="alert"></div>
+      <div class="row mt noprint">
+        <button class="btn ghost" id="copy">Özeti kopyala</button>
+        <button class="btn ghost" id="csv">CSV indir</button>
+        <button class="btn ghost" id="print">Yazdır / PDF</button>
+      </div>
+      <p class="small muted">Rakamlar, yüklediğiniz dosyaya ve kategori kurallarına dayanan tahminlerdir; finansal danışmanlık değildir. Kesin bilgi için banka ekstrenizi esas alın.</p>
+    </section>
+
+    <div class="grid charts mt">
+      <section class="card">
+        <h2>Kategorilere göre</h2>
+        <div class="chart" id="catBox"><canvas id="catChart" role="img" aria-label="Kategori toplamları çubuk grafiği"></canvas></div>
+        <div class="scroll"><table class="tbl" id="catTable"></table></div>
+      </section>
+      <section class="card">
+        <h2>Aylık eğilim</h2>
+        <div class="chart"><canvas id="trendChart" role="img" aria-label="Aylık harcama ve gelir grafiği"></canvas></div>
+        <div class="scroll"><table class="tbl" id="trendTable"></table></div>
+        <p class="small muted">İlk ve son ay eksik olabilir. “Gelir / iade”, ters yönlü tüm hareketleri kapsar.</p>
+      </section>
+      <section class="card">
+        <h2>En çok harcanan yerler</h2>
+        <div class="scroll"><table class="tbl" id="merchants"></table></div>
+      </section>
+      <section class="card">
+        <h2>Düzenli (tekrarlayan) ödemeler</h2>
+        <div id="recurring"></div>
+      </section>
+    </div>
+
+    <section class="card mt">
+      <h2>İşlemler</h2>
+      <p class="small muted">Kategoriyi değiştirirseniz aynı açıklamalı tüm işlemler güncellenir ve bu cihazda hatırlanır.</p>
+      <div class="fields">
+        <div><label for="q">Ara</label><input type="search" id="q" placeholder="Açıklamada ara"></div>
+        <div><label for="fcat">Kategori</label><select id="fcat"></select></div>
+      </div>
+      <div class="scroll mt"><table class="tbl" id="tx"></table></div>
+      <button class="btn ghost mt hidden noprint" id="more">Daha fazla göster</button>
+    </section>
+  </div>
+
+  <details class="card mt noprint" id="rulesBox">
+    <summary><strong>Kategori kurallarını düzenle</strong></summary>
+    <p class="small muted">Her kategori için anahtar kelimeleri virgülle ayırın. 4 harf ve altı kelimeler tam kelime olarak aranır; en uzun eşleşme kazanır.</p>
+    <div id="rules" class="fields"></div>
+    <label for="newCat">Yeni kategori adı</label>
+    <div class="row nowrap"><input id="newCat" maxlength="30" placeholder="Örn. Evcil Hayvan"><button class="btn ghost" id="addCat">Ekle</button></div>
+    <div class="row mt">
+      <button class="btn" id="saveRules">Kuralları kaydet</button>
+      <button class="btn ghost" id="resetRules">Varsayılana dön</button>
+      <button class="btn ghost" id="wipe">Kayıtlı verilerimi sil</button>
+    </div>
+    <p class="small" id="rulesMsg" aria-live="polite"></p>
+  </details>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/shared/lab.js"></script>
+<script src="/harcama-analizi/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "slug": "is-ilani-analizi",
+  "title": "İş İlanı Analizi ve Uygunluk Puanı",
+  "tagline": "Başvurmadan önce ilanı çöz, ne kadar uygun olduğunu gör",
+  "description": "İş ilanını yapıştır, becerilerini yaz; yapay zekâ uygunluk puanını, eksiklerini, olası uyarı işaretlerini ve mülakat sorularını çıkarsın.",
+  "longDescription": "İş ilanları çoğu zaman uzun istek listeleri ve belirsiz ifadelerle doludur. Hangi koşulun gerçekten zorunlu olduğunu, hangisinin olsa iyi olur anlamına geldiğini ayırmak zaman alır.\n\nBu uygulama ilan metnini senin becerilerin ve deneyiminle karşılaştırır. 100 üzerinden bir uygunluk puanı, beceri beceri eşleştirme tablosu ve eksiklerini kapatman için somut öğrenme önerileri sunar.\n\nAyrıca ücretsiz fazla mesai iması veya belirsiz ücret gibi dikkat edilmesi gereken noktaları, gelebilecek mülakat sorularını ve işverene sorman gerekenleri listeler. Analizlerin tarayıcında saklanır, ilanları yan yana karşılaştırabilirsin.",
+  "features": ["100 üzerinden uygunluk puanı ve gösterge", "Zorunlu ve tercih edilen becerilerin renkli ayrımı", "Beceri eşleştirme tablosu", "Uyarı işaretleri ve satır arasındaki beklentiler", "Eksikler için öğrenme önerileri", "5 mülakat sorusu ve işverene sorulacaklar", "Kayıtlı ilanları karşılaştırma", "Kopyalama, .md ve .csv indirme, yazdırma"],
+  "howItWorks": ["İlan metnini yapıştır", "Becerilerini ve deneyimini yaz", "İlanı analiz et düğmesine bas", "Raporu incele, kaydet ve diğer ilanlarla karşılaştır"],
+  "techStack": ["JavaScript", "HTML", "CSS", "SVG", "localStorage", "Yapay zekâ (sunucu tarafı vekil)"],
+  "category": "kariyer",
+  "emoji": "🔎",
+  "disclaimer": "Puan ve yorumlar yapay zekâ tahminidir; işe alım sonucunu göstermez. Uyarı işaretleri kesin hüküm veya hukuki görüş değildir."
+}

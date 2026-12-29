@@ -1,0 +1,60 @@
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;background:var(--accent);border-color:var(--accent)}
+.count{display:inline-block;min-width:20px;padding:0 5px;margin-left:4px;border-radius:999px;font-size:12px;background:color-mix(in srgb,currentColor 18%,transparent)}
+button:focus-visible,.toggles input:focus-visible+span,.check input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.step{margin-bottom:16px}
+h2{margin:0 0 6px;font-size:19px;line-height:1.3}
+.step h2 b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;margin-right:6px;font-size:14px;color:#fff;background:var(--accent)}
+.row.nowrap{flex-wrap:nowrap}.row.nowrap input{flex:1;min-width:0}
+.grid.tight{gap:0 16px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+.check{display:flex;align-items:center;gap:8px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}
+.chips:empty::before{content:"Henüz malzeme eklemedin. Yaz ya da aşağıdan seç.";color:var(--muted);font-size:13px}
+.chips button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;color:#fff;background:var(--accent)}
+.pantry-group{margin-top:10px}
+.pantry-group p{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--muted)}
+.pantry-group div,.toggles{display:flex;flex-wrap:wrap;gap:7px}
+.pick{font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.pick[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:700}
+fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}legend{font-size:13px;font-weight:600;padding:0;margin-bottom:6px}
+.toggles label{margin:0;position:relative;font-weight:500;cursor:pointer}
+.toggles input{position:absolute;opacity:0}
+.toggles span{display:inline-block;font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px}
+.toggles input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:700}
+.toggles input:checked+span::before{content:"✓ "}
+.actions{margin-bottom:4px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:16px;align-items:start}
+.recipe{display:flex;flex-direction:column;gap:12px;padding:18px;min-width:0;overflow-wrap:anywhere}
+.recipe h3{margin:0;font-size:20px;line-height:1.25}
+.recipe h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.scaler{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-weight:700;font-size:14px}
+.scaler button{font:inherit;font-size:18px;font-weight:800;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.scaler button:disabled{opacity:.4;cursor:not-allowed}
+.recipe ul,.recipe ol{margin:0;padding-left:20px}
+.recipe ol li{margin-bottom:6px}
+.missing{border:1px dashed var(--amber);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--amber) 9%,transparent)}
+.missing .btn{width:100%;margin-top:8px;padding:9px}
+.tip{margin:0;font-size:14px;border-left:4px solid var(--accent);padding-left:10px}
+.recipe .alert{margin:0}
+.recipe .row .btn{padding:8px 12px;font-size:13px}
+.shopping{list-style:none;padding:0;margin:14px 0}
+.shopping li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:9px 0}
+.shopping label{display:flex;align-items:center;gap:10px;margin:0;flex:1;min-width:0;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.shopping input:checked+span{text-decoration:line-through;color:var(--muted)}
+.shopping button{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;padding:6px 10px}
+.empty{text-align:center;color:var(--muted)}
+.skeleton{height:280px;background:linear-gradient(100deg,var(--card) 30%,var(--line) 50%,var(--card) 70%);background-size:300% 100%;animation:shine 1.3s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+#error{scroll-margin-top:80px}
+@media print{
+  :root{--bg:#fff;--card:#fff;--text:#000;--muted:#333;--line:#bbb}
+  .lab-top,.lab-foot,.hero,.tabs,form,#panel-find>.alert,.btn,.scaler button,.shopping button{display:none!important}
+  .card{box-shadow:none}
+  body.print-recipe .recipe:not(.print-target){display:none}
+  body.print-recipe .cards{display:block}
+}

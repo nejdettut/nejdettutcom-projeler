@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brütten Nete Maaş Hesaplayıcı (2026) | nejdettut.com</title>
+<meta name="description" content="2026 parametreleriyle brütten nete ve netten brüte maaş, 12 aylık bordro tablosu ve işveren maliyeti.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/maas-hesaplayici/style.css">
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Kariyer · 2026</span>
+  <h1>Brütten Nete Maaş Hesaplayıcı</h1>
+  <p>Brüt maaşından eline geçecek tutarı ya da hedeflediğin net için gereken brütü ay ay gör. SGK, gelir vergisi dilimleri, damga vergisi, asgari ücret istisnası ve işveren maliyeti dahil.</p>
+</section>
+<main class="wrap">
+  <form id="form" class="card" novalidate>
+    <fieldset class="seg">
+      <legend>Hesaplama yönü</legend>
+      <label><input type="radio" name="mode" value="gross" checked><span>Brütten nete</span></label>
+      <label><input type="radio" name="mode" value="net"><span>Netten brüte</span></label>
+    </fieldset>
+    <label for="amount" id="amountLabel">Aylık brüt maaş (TL)</label>
+    <input id="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Örn. 60000" required>
+    <details>
+      <summary>Ek seçenekler (zam, işveren indirimi, önceki matrah)</summary>
+      <div class="fields">
+        <div><label for="raiseRate">Yıl içi zam oranı (%)</label><input id="raiseRate" type="number" min="0" max="500" step="0.1" value="0"></div>
+        <div><label for="raiseMonth">Zammın başladığı ay</label><select id="raiseMonth"></select></div>
+        <div><label for="discount">İşveren SGK indirimi</label>
+          <select id="discount"><option value="2">2 puan (imalat dışı)</option><option value="5">5 puan (imalat)</option><option value="0">İndirim yok</option></select></div>
+        <div><label for="previousBase">Ocak öncesi devreden vergi matrahı (TL)</label><input id="previousBase" type="number" min="0" step="0.01" value="0"></div>
+      </div>
+      <p class="muted small">Devreden matrahı yalnızca aynı takvim yılında önceki işvereninden aktarılan kümülatif matrah varsa gir; hesap Ocak–Aralık için yapılır.</p>
+    </details>
+    <div class="row actions">
+      <button class="btn" type="submit" id="calcBtn">Hesapla</button>
+      <button class="btn ghost" type="button" id="sampleBtn">Örnekle doldur</button>
+    </div>
+    <div id="error" role="alert"></div>
+  </form>
+
+  <details class="card" id="settings">
+    <summary><strong>Ayarlar</strong> <span class="muted small">— 2026 parametreleri, istersen değiştir</span></summary>
+    <div class="fields" id="paramFields"></div>
+    <h3>Gelir vergisi dilimleri (ücret)</h3>
+    <div id="bracketFields"></div>
+    <button class="btn ghost" type="button" id="resetBtn">2026 varsayılanlarına dön</button>
+  </details>
+
+  <p id="empty" class="card muted empty">Maaşını yazıp <strong>Hesapla</strong> düğmesine bas; 12 aylık bordro tablon burada görünecek.</p>
+
+  <section id="result" hidden aria-live="polite">
+    <div class="tiles" id="tiles"></div>
+    <div class="card">
+      <h2 id="chartTitle">Aylara göre net maaş</h2>
+      <div id="chart"></div>
+      <p class="muted small" id="chartNote" aria-live="polite">Ayrıntı için bir sütunun üzerine gel, dokun ya da Tab ile seç.</p>
+    </div>
+    <div class="card">
+      <h2>12 aylık bordro tablosu (TL)</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Bordro tablosu"><table id="payTable"></table></div>
+    </div>
+    <div class="card">
+      <h2>İşveren maliyeti (TL)</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="İşveren maliyeti tablosu"><table id="costTable"></table></div>
+    </div>
+    <div class="row exports">
+      <button class="btn" type="button" id="csvBtn">CSV indir</button>
+      <button class="btn ghost" type="button" id="copyBtn">Özeti kopyala</button>
+      <button class="btn ghost" type="button" id="printBtn">Yazdır / PDF</button>
+    </div>
+  </section>
+
+  <p class="alert info"><strong>Bu bir tahmindir.</strong> Resmî bordro, mali müşavirlik veya hukuki görüş yerine geçmez. Engellilik indirimi, BES, sendika aidatı, yan haklar, teşvikler (asgari ücret desteği dahil), emekli çalışan (SGDP), eksik gün ve bölgesel/sektörel istisnalar hesaba katılmaz.</p>
+
+  <div class="card small">
+    <h2>Kaynaklar <span class="muted">(erişim: 29 Aralık 2026)</span></h2>
+    <ul>
+      <li>Asgari ücret (brüt 33.030 TL), SGK tavanı (297.270 TL), işçi ve işveren oranları: <a href="https://tr.andersen.com/tr/images/pdf/and_02-2026-yili-asgari-ucret.pdf" target="_blank" rel="noopener">Andersen, 2026 Yılı Asgari Ücreti ve SGK Prim Tavanı</a></li>
+      <li>Gelir vergisi dilimleri (GV Genel Tebliği Seri No: 332, RG 31.12.2025): <a href="https://www.alomaliye.com/2025/12/31/2026-yili-vergi-dilimleri/" target="_blank" rel="noopener">Alomaliye, 2026 Yılı Vergi Dilimleri</a></li>
+      <li>Damga vergisi (binde 7,59): <a href="https://www.pwc.com.tr/tr/hizmetlerimiz/vergi/vergi-portali/pratik-bilgiler/oranlar/damga-vergisi-oran-ve-tutarlari.html" target="_blank" rel="noopener">PwC Türkiye, Damga Vergisi Oran ve Tutarları</a></li>
+      <li>İşveren primleri ve indirim puanları: <a href="https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/" target="_blank" rel="noopener">Alomaliye, SGK Primleri Rehberi 2026</a></li>
+      <li>Aylık istisna tutarları (kontrol için): <a href="https://teamso.com/tr/asgari-ucret-gelir-vergisi-istisnasi-2026" target="_blank" rel="noopener">Teamso, 2026 istisna tablosu</a></li>
+    </ul>
+    <p class="muted">Not: 1 Ocak 2027'den itibaren asgari ücret brüt 42.966 TL olarak açıklandı; bu araç 2026 yılını hesaplar.</p>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/maas-hesaplayici/app.js"></script>
+</body>
+</html>

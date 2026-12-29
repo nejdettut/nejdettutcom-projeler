@@ -1,0 +1,25 @@
+{
+  "slug": "egzersiz-programi",
+  "title": "Kişisel Egzersiz Programı",
+  "tagline": "Hedefine göre haftalık plan, sesli sayaç ve haftalık seri takibi",
+  "description": "Hedefini, seviyeni, süreni ve ekipmanını seç; yapay zekâ sana haftalık egzersiz planı hazırlasın. Sesli aralık sayacıyla uygula ve ilerlemeni takip et.",
+  "longDescription": "Spora başlamak isteyen pek çok kişi ne yapacağını bilemediği için erteliyor. Bu uygulama hedefine (genel sağlık, kondisyon, esneklik, güç), seviyene, haftada ayırabileceğin güne ve süreye göre sana özel bir haftalık plan çıkarır.\n\nHer harekette set ve tekrar ya da süre, dinlenme, kısa bir form ipucu ve daha kolay ile daha zor seçenek bulunur. Dizin hassassa ya da sessiz çalışman gerekiyorsa bunu yazman yeterli.\n\nSayaç ısınmadan soğumaya kadar antrenmanı adım adım yürütür, geçişlerde sesli uyarı verir. Tamamladığın günler tarayıcında saklanır; hedefine ulaştığın her hafta serini büyütür.",
+  "features": [
+    "Hedef, seviye, gün, süre, ekipman ve kısıtlara göre haftalık plan",
+    "Her hareket için form ipucu, kolay ve zor alternatif",
+    "Sesli uyarılı antrenman sayacı (ısınma, setler, dinlenme, soğuma)",
+    "Hareket işaretleme, haftalık seri ve toplam antrenman takibi",
+    "Planı kopyalama, .txt indirme ve yazdırma",
+    "Yapay zekâ beklemeden denenebilen hazır örnek plan"
+  ],
+  "howItWorks": [
+    "Formu doldur veya “Örnekle doldur” düğmesine bas",
+    "Yapay zekâ haftalık planı gün kartları olarak hazırlar",
+    "Bir günü seçip sayaçla antrenmanı uygula",
+    "Tamamlanan günler işaretlenir, haftalık serin güncellenir"
+  ],
+  "techStack": ["JavaScript", "Yapay Zekâ (LLM, JSON çıktı)", "Web Audio API", "localStorage", "HTML/CSS"],
+  "category": "saglik",
+  "emoji": "🏃",
+  "disclaimer": "Bu uygulama tıbbi öneri vermez. Bir sağlık sorunun, sakatlığın veya hamilelik durumun varsa egzersize başlamadan önce doktoruna danış. Ağrı, baş dönmesi, göğüste sıkışma veya nefes darlığı olursa hemen dur."
+}

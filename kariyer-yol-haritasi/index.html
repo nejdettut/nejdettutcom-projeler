@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>90 Günlük Kariyer Yol Haritası — nejdettut.com</title>
+<meta name="description" content="Hedef mesleğine 12 haftalık, haftalık saatine göre hazırlanan yapay zekâ destekli öğrenme planı. İlerlemeni işaretle, takvime ekle, indir.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/kariyer-yol-haritasi/style.css">
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Kariyer · Yapay zekâ destekli</span>
+  <h1>90 Günlük Kariyer Yol Haritası</h1>
+  <p>Şu an neredesin, nereye varmak istiyorsun? Haftada ayırabileceğin süreye göre 12 haftalık bir plan çıkar, görevleri işaretleyerek ilerle.</p>
+</section>
+
+<main class="wrap">
+  <form id="planForm" class="card" novalidate>
+    <div class="row between">
+      <h2 class="h">1. Kendini anlat</h2>
+      <button type="button" class="btn ghost compact" id="sampleBtn">Örnekle doldur</button>
+    </div>
+    <div class="grid grid-2">
+      <div>
+        <label for="currentRole">Şu anki rolün</label>
+        <input id="currentRole" maxlength="120" required placeholder="Örn. Muhasebe elemanı, yeni mezun">
+      </div>
+      <div>
+        <label for="targetRole">Hedef rolün</label>
+        <input id="targetRole" maxlength="120" required placeholder="Örn. Veri analisti">
+      </div>
+    </div>
+    <label for="skills">Mevcut becerilerin</label>
+    <textarea id="skills" maxlength="1500" placeholder="Örn. İyi düzeyde Excel, temel İngilizce, raporlama"></textarea>
+    <div class="grid grid-2">
+      <div>
+        <label for="hours">Haftada ayırabileceğin süre (saat)</label>
+        <input id="hours" type="number" min="1" max="40" step="1" value="8" required inputmode="numeric">
+      </div>
+      <div>
+        <label for="style">Öğrenme tarzın</label>
+        <select id="style">
+          <option>Uygulayarak / proje yaparak</option>
+          <option>Video izleyerek</option>
+          <option>Okuyarak (doküman, kitap)</option>
+          <option>Karma</option>
+        </select>
+      </div>
+    </div>
+    <label for="notes">Eklemek istediklerin <span class="muted">(isteğe bağlı)</span></label>
+    <input id="notes" maxlength="300" placeholder="Örn. İngilizce kaynaklar sorun değil, hafta içi akşamları çalışabiliyorum">
+    <p class="muted small">Yazdıkların plan üretmek için yapay zekâ servisine gönderilir; ad, telefon gibi kişisel bilgi yazma.</p>
+    <button type="submit" class="btn full" id="createBtn">Yol haritamı oluştur</button>
+    <div id="formError" aria-live="polite"></div>
+  </form>
+
+  <div id="loading" class="card loading" hidden role="status">
+    <span class="loader" aria-hidden="true"></span>
+    <div><strong>12 haftalık planın hazırlanıyor…</strong><div class="muted small">Bu işlem yarım dakikayı bulabilir.</div></div>
+  </div>
+
+  <div id="empty" class="card empty">
+    <div aria-hidden="true" class="big">🗺️</div>
+    <strong>Henüz bir yol haritan yok</strong>
+    <p class="muted small">Formu doldur; haftalık hedefler, görevler, ücretsiz kaynaklar, mini projeler ve kontrol noktaları burada görünecek.</p>
+  </div>
+
+  <section id="planView" hidden aria-labelledby="planTitle">
+    <div class="card summary">
+      <h2 class="h" id="planTitle" tabindex="-1"></h2>
+      <p id="planSummary" class="muted"></p>
+      <div class="progress-head"><span id="progressText" aria-live="polite"></span><strong id="progressPct"></strong></div>
+      <div class="bar" role="progressbar" aria-label="Genel ilerleme" aria-valuemin="0" aria-valuemax="100" id="progressBar"><span></span></div>
+      <p id="nowText" class="small muted"></p>
+      <div class="grid grid-2">
+        <div>
+          <label for="startDate">Başlangıç tarihi</label>
+          <input type="date" id="startDate">
+        </div>
+        <div>
+          <label for="remindTime">Haftalık hatırlatma saati</label>
+          <input type="time" id="remindTime" value="19:00">
+        </div>
+      </div>
+      <div class="row actions">
+        <button type="button" class="btn" id="icsBtn">Takvime ekle (.ics)</button>
+        <button type="button" class="btn ghost" id="mdBtn">Planı indir (.md)</button>
+        <button type="button" class="btn ghost" id="copyBtn">Kopyala</button>
+        <button type="button" class="btn ghost" id="printBtn">Yazdır</button>
+        <button type="button" class="btn ghost danger" id="resetBtn">Planı sil</button>
+      </div>
+      <div id="actionMsg" class="small muted" aria-live="polite"></div>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+    <p class="muted small">Planı yapay zekâ hazırlar; kaynakların güncel ve ücretsiz olduğunu başlamadan önce kontrol et. İlerlemen yalnızca bu tarayıcıda saklanır.</p>
+  </section>
+</main>
+
+<noscript><p class="wrap">Bu uygulama için JavaScript açık olmalı.</p></noscript>
+<script src="/shared/lab.js"></script>
+<script src="/kariyer-yol-haritasi/app.js"></script>
+</body>
+</html>

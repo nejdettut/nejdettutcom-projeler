@@ -106,7 +106,7 @@
     document.body.insertBefore(top, document.body.firstChild);
     var foot = document.createElement("footer");
     foot.className = "lab-foot";
-    foot.innerHTML = 'Nejdet Tut · <a href="https://www.nejdettut.com">nejdettut.com</a> · Açık kaynak eğitim projesi. Yapay zekâ hata yapabilir; önemli kararlarda uzmana danış.';
+    foot.innerHTML = 'Nejdet Tut · <a href="https://www.nejdettut.com">nejdettut.com</a> · Açık kaynak eğitim projesi. Sonuçlar bilgilendirme amaçlıdır; önemli kararlarda uzmana danış.';
     document.body.appendChild(foot);
   }
 

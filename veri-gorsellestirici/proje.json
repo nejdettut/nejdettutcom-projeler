@@ -1,0 +1,24 @@
+{
+  "slug": "veri-gorsellestirici",
+  "title": "Tarayıcıda Python ile Veri Analizi",
+  "tagline": "CSV yükle, pandas ile incele, grafiğini çiz ve kodunu öğren",
+  "description": "Kurulum gerektirmeden tarayıcıda çalışan Python veri analizi aracı. CSV dosyanı ya da örnek veriyi aç, tabloları ve grafikleri gör, üretilen kodu öğren ve değiştir.",
+  "longDescription": "Not listesi, satış dökümü, anket sonucu ya da ölçüm tablosu: Elindeki CSV dosyasını birkaç saniyede anlamak için program kurmana gerek yok. Python, pandas ve matplotlib doğrudan tarayıcında çalışır; dosyan hiçbir sunucuya gönderilmez.\n\nVeri yüklenince ilk satırları, sütun türlerini, eksik değerleri ve özet istatistikleri görürsün. Ardından grafik türünü ve sütunları seçerek çizgi, sütun, histogram, dağılım veya pasta grafiği çizersin.\n\nHer grafiğin arkasındaki kod olduğu gibi gösterilir. Kodu editöre aktarıp değiştirebilir, kendi pandas komutlarını deneyebilirsin. Bu yüzden araç hem günlük işler hem de Bilişim derslerinde veri okuryazarlığı için kullanışlıdır.",
+  "features": [
+    "Kurulumsuz Python: pandas ve matplotlib tarayıcıda",
+    "Türkçe Excel CSV desteği (; ayracı, virgüllü sayı, Türkçe karakter)",
+    "İlk satırlar, veri türleri, eksik değerler ve describe()",
+    "Çizgi, sütun, histogram, dağılım ve pasta grafikleri",
+    "Python kodunu gösterme, kopyalama ve indirme",
+    "Çıktı yakalayan düzenlenebilir kod hücresi"
+  ],
+  "howItWorks": [
+    "Sayfa açılınca Python motoru yüklenir ve ilerleme çubuğu gösterilir",
+    "CSV dosyanı yükle ya da örnek veri setini seç",
+    "Tabloları incele, grafik türünü ve sütunları seçip çiz",
+    "Üretilen kodu editöre aktarıp kendin değiştir"
+  ],
+  "techStack": ["Python", "Pyodide", "pandas", "matplotlib", "JavaScript", "Web Workers"],
+  "category": "yazilim",
+  "emoji": "📈"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "sql-asistani",
+  "title": "SQL Sorgu Asistanı ve Oyun Alanı",
+  "tagline": "Türkçe sor, SQL'ini gör, tarayıcında çalıştır ve öğren.",
+  "description": "Türkçe soruları yapay zekâ ile SQL'e çeviren ve sorguları tarayıcıda gerçek bir SQLite veritabanında çalıştıran öğrenme alanı. Örnek veritabanları, kendi tablolarını yükleme ve 10 otomatik kontrollü alıştırma içerir.",
+  "longDescription": "SQL öğrenmek ya da elindeki veriden hızlıca yanıt almak için kurulum gerektirmeyen bir çalışma alanı. Veritabanı sql.js (SQLite WebAssembly) ile tamamen tarayıcında çalışır.\n\n“En çok sipariş veren 5 müşteri” gibi bir soru yazdığında yapay zekâ sorguyu ve kısa açıklamasını üretir; sorgu hemen çalışır. Sonucu inceleyebilir, sorguyu değiştirip yeniden çalıştırabilirsin.\n\nOkul ve e-ticaret örnek veritabanları hazır gelir. Dilersen CREATE TABLE ve INSERT komutlarını yapıştırarak kendi verinle de çalışabilirsin.\n\nBaşlangıç alıştırmaları SELECT, WHERE, ORDER BY, GROUP BY, JOIN, LEFT JOIN ve HAVING konularını sırayla işler; cevabın, sonuç kümesi beklenenle karşılaştırılarak kontrol edilir.",
+  "features": ["Türkçe sorudan SQL üretimi ve açıklaması", "Tarayıcıda çalışan SQLite (sql.js)", "Okul ve e-ticaret örnek veritabanları", "Kendi SQL betiğini veya .sql dosyanı yükleme", "Şema görüntüleyici", "10 alıştırma ve otomatik kontrol", "Sorgu geçmişi, CSV indirme ve kopyalama"],
+  "howItWorks": ["Bir veritabanı seç ya da kendi tablolarını yükle.", "Sorunu Türkçe yaz veya SQL'i elle gir.", "Yapay zekâ yalnızca okuma sorgusu üretir; sorgu tarayıcında çalışır.", "Sonucu incele, sorguyu düzenle, alıştırmalarla pekiştir."],
+  "techStack": ["JavaScript", "sql.js (SQLite WebAssembly)", "Web Worker", "Yapay zekâ (LLM)", "HTML/CSS"],
+  "category": "yazilim",
+  "emoji": "🗄️"
+}

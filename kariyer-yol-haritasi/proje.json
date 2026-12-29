@@ -1,0 +1,12 @@
+{
+  "slug": "kariyer-yol-haritasi",
+  "title": "90 Günlük Kariyer Yol Haritası",
+  "tagline": "Hedef mesleğine 12 haftalık, sana göre hazırlanmış plan",
+  "description": "Mevcut rolünü, becerilerini, hedefini ve haftalık süreni yaz; yapay zekâ 12 haftalık görevli bir öğrenme planı hazırlasın. İlerlemeni işaretle, takvimine ekle.",
+  "longDescription": "Meslek değiştirmek ya da bir üst role hazırlanmak isteyenlerin en büyük sorunu nereden başlayacağını bilememek. Bu uygulama, bulunduğun nokta ile hedefin arasındaki farkı 12 haftalık uygulanabilir adımlara böler.\n\nHer haftada bir hedef, haftalık süreni aşmayacak görevler, bilinen ücretsiz kaynaklar, bir mini proje ve kendini sınayacağın bir kontrol noktası bulunur. Kaynaklar için uydurma bağlantı verilmez; adlarıyla önerilir ve tek tıkla aratılır.\n\nİlerlemen tarayıcında saklanır; hesap açman gerekmez. Planı Markdown olarak indirebilir ya da haftalık hatırlatmaları takvim dosyası (.ics) olarak telefonuna veya bilgisayarına ekleyebilirsin.",
+  "features": ["Haftalık süreye ve öğrenme tarzına göre 12 haftalık plan", "İşaretlenebilir görevler ve ilerleme çubuğu", "Başlangıç tarihine göre bu haftanın vurgulanması", "Takvim (.ics) ve Markdown (.md) dışa aktarma", "Yazdırma ve panoya kopyalama", "Veriler yalnızca tarayıcında saklanır"],
+  "howItWorks": ["Mevcut rolünü, becerilerini ve hedefini yaz", "Haftalık süreni ve öğrenme tarzını seç", "Yapay zekâ 12 haftalık planı hazırlasın", "Görevleri işaretle, hatırlatmaları takvimine ekle"],
+  "techStack": ["HTML", "CSS", "JavaScript", "Yapay zekâ (sunucu tarafı ara katman)", "localStorage", "iCalendar (.ics)", "Vercel"],
+  "category": "kariyer",
+  "emoji": "🗺️"
+}

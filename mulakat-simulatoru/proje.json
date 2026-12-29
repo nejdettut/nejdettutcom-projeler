@@ -1,0 +1,25 @@
+{
+  "slug": "mulakat-simulatoru",
+  "title": "İş Mülakatı Simülatörü",
+  "tagline": "Gerçek mülakattan önce yapay zekâ ile prova yap.",
+  "description": "Pozisyonunu, seviyeni ve sektörünü yaz; yapay zekâ mülakatçı 6 soru sorsun. Yazarak veya sesle cevapla, anında geri bildirim ve puan karnesi al.",
+  "longDescription": "İş görüşmesine hazırlanmanın en iyi yolu prova yapmaktır. Bu uygulama başvurduğun pozisyona, deneyim seviyene ve istersen iş ilanının metnine göre davranışsal ve teknik soruları tek tek sorar.\n\nHer cevaptan sonra neyi iyi yaptığını ve neyi geliştirebileceğini kısaca söyler. Mülakat bitince iletişim, derinlik ve STAR yapısı puanlarını, güçlü yönlerini, gelişim alanlarını ve en zayıf cevabın için örnek bir yanıtı içeren karne hazırlar.\n\nDestekleyen tarayıcılarda cevaplarını Türkçe konuşarak da yazdırabilirsin. Karneyi Markdown dosyası olarak indirebilir ya da yazdırabilirsin.",
+  "features": [
+    "Pozisyon, seviye, sektör ve iş ilanına göre sorular",
+    "Davranışsal ve teknik karışık 6 soru",
+    "Her cevaba kısa geri bildirim",
+    "İsteğe bağlı Türkçe sesle yazma",
+    "100 üzerinden puan karnesi ve örnek cevap",
+    "Raporu .md indirme, kopyalama, yazdırma",
+    "Yarım kalan mülakata devam etme ve son 5 puan"
+  ],
+  "howItWorks": [
+    "Pozisyon bilgilerini gir (veya Örnekle doldur)",
+    "Soruları tek tek yazarak ya da sesle cevapla",
+    "Her cevabın ardından geri bildirimi oku",
+    "Sonunda karneni incele ve raporu indir"
+  ],
+  "techStack": ["JavaScript", "Yapay zekâ (LLM)", "Web Speech API", "localStorage", "HTML / CSS"],
+  "category": "kariyer",
+  "emoji": "🎤"
+}

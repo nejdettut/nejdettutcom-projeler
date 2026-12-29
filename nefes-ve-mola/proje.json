@@ -1,0 +1,25 @@
+{
+  "slug": "nefes-ve-mola",
+  "title": "Nefes ve Mola Asistanı",
+  "tagline": "Nefes al, odaklan, zamanında mola ver.",
+  "description": "Masa başında çalışanlar ve öğrenciler için rehberli nefes egzersizleri, ayarlanabilir çalışma/mola zamanlayıcısı ve çizimli 1 dakikalık mikro molalar.",
+  "longDescription": "Uzun süre ekran başında kalınca mola vermek çoğu zaman unutulur; gözler yorulur, omuzlar gerilir. Nefes ve Mola Asistanı bunu kolay bir alışkanlığa dönüştürür.\n\nNefes bölümünde kutu nefesi, 4-7-8 ve uzun nefes verme düzenleri, büyüyüp küçülen sakin bir daire eşliğinde uygulanır. Zamanlayıcı çalışma ve mola turlarını takip eder, çalışırken 20-20-20 gibi kısa molalar önerir.\n\nHesap açmak gerekmez. İstatistikler yalnızca kendi tarayıcında saklanır.",
+  "features": [
+    "Kutu nefesi, 4-7-8, uzun nefes verme ve özel düzen",
+    "İsteğe bağlı yumuşak sesler ve hareket azaltma seçeneği",
+    "Süreleri ayarlanabilir çalışma/mola zamanlayıcısı",
+    "Çizimli 1 dakikalık mikro molalar (20-20-20, boyun, omuz, bilek)",
+    "İsteğe bağlı tarayıcı bildirimleri",
+    "Günlük istatistik, 7 günlük grafik ve CSV indirme"
+  ],
+  "howItWorks": [
+    "Bir nefes düzeni ve süre seçip başla",
+    "Çalışma zamanlayıcısını kendi temponla kur",
+    "Hatırlatma gelince 1 dakikalık molayı uygula",
+    "İstatistik bölümünden gününü gözden geçir"
+  ],
+  "techStack": ["HTML", "CSS", "JavaScript", "Web Audio API", "Notifications API", "localStorage"],
+  "category": "saglik",
+  "emoji": "🌬️",
+  "disclaimer": "Bu uygulama tıbbi bir araç değildir; tanı koymaz ve tedavi etmez. Süren kaygı ya da sıkıntı için bir uzmana danış; acil durumda 112'yi ara."
+}

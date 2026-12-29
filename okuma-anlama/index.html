@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okuma Hızı ve Anlama Testi | nejdettut.com</title>
+<meta name="description" content="3-12. sınıflar için yapay zekâ destekli okuma metni, süre ölçümü, anlama soruları, gelişim grafiği ve yazdırılabilir çalışma kâğıdı.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/okuma-anlama/style.css">
+<style>:root{--accent:#0284C7}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">📖 Eğitim</span>
+    <h1>Okuma Hızı ve Anlama Testi</h1>
+    <p>Sınıf düzeyini seç, metni oku, 5 soruyu yanıtla. Dakikada kaç kelime okuduğunu ve ne kadarını anladığını gör.</p>
+  </section>
+
+  <div class="wrap">
+    <ol class="steps" aria-label="Test adımları">
+      <li data-step="setup">1. Hazırlık</li>
+      <li data-step="read">2. Okuma</li>
+      <li data-step="quiz">3. Sorular</li>
+      <li data-step="result">4. Sonuç</li>
+    </ol>
+
+    <section class="card" id="stepSetup" aria-labelledby="setupTitle">
+      <h2 id="setupTitle" tabindex="-1">Testi hazırla</h2>
+      <form id="setupForm" novalidate>
+        <label for="grade">Sınıf düzeyi</label>
+        <select id="grade"></select>
+
+        <fieldset class="modes">
+          <legend>Metin kaynağı</legend>
+          <label><input type="radio" name="mode" value="topic" checked> <span>Konu seç, metni yapay zekâ yazsın</span></label>
+          <label><input type="radio" name="mode" value="own"> <span>Kendi metnimi yapıştıracağım</span></label>
+        </fieldset>
+
+        <div id="topicBox">
+          <label for="topic">Konu</label>
+          <input id="topic" maxlength="120" placeholder="Örn. Arıların dünyası" autocomplete="off">
+          <div class="chips" id="chips" aria-label="Konu önerileri"></div>
+        </div>
+
+        <div id="ownBox" hidden>
+          <label for="ownText">Okuma metni</label>
+          <textarea id="ownText" rows="9" maxlength="8000" placeholder="Metni buraya yapıştır (40-1200 kelime)." aria-describedby="ownCount"></textarea>
+          <div class="small muted" id="ownCount">0 kelime</div>
+          <label for="ownTitle">Metin başlığı (isteğe bağlı)</label>
+          <input id="ownTitle" maxlength="120">
+          <p class="small muted">Metin, soru üretmek için yapay zekâ hizmetine gönderilir. Kişisel bilgi içeren metin yapıştırma.</p>
+        </div>
+
+        <div class="row actions">
+          <button type="submit" class="btn" id="prepareBtn">Testi hazırla</button>
+          <button type="button" class="btn ghost" id="sampleBtn">Örnekle doldur</button>
+        </div>
+        <div id="setupError" role="alert"></div>
+      </form>
+    </section>
+
+    <section class="card" id="stepReady" hidden aria-labelledby="readyTitle">
+      <h2 id="readyTitle" tabindex="-1">Metin hazır</h2>
+      <p id="readyInfo"></p>
+      <p class="muted">"Okumaya başla" düğmesine bastığında metin açılır ve süre işlemeye başlar. Her zamanki hızında, anlayarak oku. Sorular sırasında metin gizlenir.</p>
+      <div class="row actions">
+        <button type="button" class="btn" id="startBtn">Okumaya başla</button>
+        <button type="button" class="btn ghost" data-action="new">Vazgeç</button>
+      </div>
+      <details class="teacher">
+        <summary>Öğretmenler için: çalışma kâğıdı</summary>
+        <p class="small muted">Metin ve sorular A4 kâğıda uygun biçimde yazdırılır veya PDF olarak kaydedilir.</p>
+        <label class="check"><input type="checkbox" id="withKey" checked> <span>Cevap anahtarını ayrı sayfaya ekle</span></label>
+        <div class="row actions">
+          <button type="button" class="btn ghost" id="printBtn">Yazdır / PDF</button>
+          <button type="button" class="btn ghost" id="txtBtn">Metin dosyası indir (.txt)</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="stepRead" hidden aria-labelledby="readTitle">
+      <div class="timerbar">
+        <span class="pill" aria-label="Geçen süre">⏱ <span id="timer">0:00</span></span>
+        <button type="button" class="btn" id="finishBtn">Okumayı bitirdim</button>
+      </div>
+      <h2 id="readTitle" tabindex="-1"></h2>
+      <div id="passage" class="passage"></div>
+      <div class="row actions">
+        <button type="button" class="btn" id="finishBtn2">Okumayı bitirdim</button>
+        <button type="button" class="btn ghost" id="cancelBtn">İptal et</button>
+      </div>
+    </section>
+
+    <section class="card" id="stepQuiz" hidden aria-labelledby="quizTitle">
+      <h2 id="quizTitle" tabindex="-1">Anlama soruları</h2>
+      <form id="quizForm" novalidate>
+        <div id="questions"></div>
+        <div id="quizError" role="alert"></div>
+        <div class="row actions"><button type="submit" class="btn">Testi bitir</button></div>
+      </form>
+    </section>
+
+    <section id="stepResult" hidden aria-labelledby="resultTitle">
+      <div class="card">
+        <h2 id="resultTitle" tabindex="-1">Sonuç</h2>
+        <div class="stats" id="stats"></div>
+        <div id="speedBox"></div>
+        <p id="advice"></p>
+        <div class="row actions">
+          <button type="button" class="btn" data-action="new">Yeni test</button>
+          <button type="button" class="btn ghost" id="copyBtn">Sonucu kopyala</button>
+          <button type="button" class="btn ghost" id="printBtn2">Çalışma kâğıdını yazdır</button>
+        </div>
+        <p class="small muted" id="copyStatus" role="status"></p>
+      </div>
+      <div class="card gap">
+        <h2>Cevaplar ve açıklamalar</h2>
+        <div id="review"></div>
+        <details><summary>Metni yeniden göster</summary><div id="passageAgain" class="passage"></div></details>
+      </div>
+    </section>
+
+    <section class="card gap" id="historyCard" aria-labelledby="historyTitle">
+      <h2 id="historyTitle">Gelişim geçmişi</h2>
+      <p class="muted" id="historyEmpty">Henüz kayıt yok. İlk testini tamamladığında burada grafiğin oluşacak.</p>
+      <div id="historyBody" hidden>
+        <div class="grid grid-2">
+          <figure><figcaption>Okuma hızı (kelime/dk)</figcaption><div class="chartbox"><canvas id="wpmChart" role="img" aria-label="Testlere göre okuma hızı grafiği"></canvas></div></figure>
+          <figure><figcaption>Anlama başarısı (%)</figcaption><div class="chartbox"><canvas id="scoreChart" role="img" aria-label="Testlere göre anlama başarısı grafiği"></canvas></div></figure>
+        </div>
+        <p class="small muted" id="chartError" hidden>Grafik yüklenemedi; kayıtlar aşağıdaki tabloda.</p>
+        <details><summary>Tabloyu göster</summary><div class="tablewrap md"><table id="historyTable"></table></div></details>
+        <div class="row actions">
+          <button type="button" class="btn ghost" id="csvBtn">CSV indir</button>
+          <button type="button" class="btn ghost" id="clearBtn">Geçmişi sil</button>
+        </div>
+        <p class="small muted">Kayıtlar yalnızca bu tarayıcıda tutulur (son 50 test).</p>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="printArea"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+<script src="/shared/lab.js"></script>
+<script src="/okuma-anlama/app.js"></script>
+</body>
+</html>

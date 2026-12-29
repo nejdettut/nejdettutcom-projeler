@@ -1,0 +1,26 @@
+{
+  "slug": "butce-planlayici",
+  "title": "Aylık Bütçe Planlayıcı",
+  "tagline": "Planla, karşılaştır, paranın nereye gittiğini gör.",
+  "description": "Gelir ve giderlerini ay ay planla, gerçekleşenle karşılaştır, 50/30/20 kuralına göre tasarrufunu gör. Veriler yalnızca tarayıcında saklanır.",
+  "longDescription": "Ay sonunda paranın nereye gittiğini hatırlamak zordur. Aylık Bütçe Planlayıcı, her ay için gelirlerini ve gider kategorilerini (kira, market, fatura, ulaşım, eğitim ve kendi eklediklerin) planlanan ve gerçekleşen tutarlarla tutmanı sağlar.\n\nKalan para ve tasarruf oranı anında hesaplanır. İhtiyaç, istek ve birikim dağılımın 50/30/20 kuralıyla karşılaştırılır; halka ve çubuk grafikler harcamalarını görünür kılar. Birden fazla ay kaydettiğinde aylar arası gidişatı da izlersin.\n\nVerilerin yalnızca tarayıcında saklanır ve CSV olarak indirip geri yükleyebilirsin. İstersen yalnızca kategori toplamlarını yapay zekâya gönderip 5 pratik tasarruf önerisi alırsın.",
+  "features": [
+    "Ay ay planlanan ve gerçekleşen bütçe",
+    "Kalan para ve tasarruf oranı hesabı",
+    "50/30/20 kuralı karşılaştırması",
+    "Halka, çubuk ve aylık gidişat grafikleri",
+    "Önceki ayın planını kopyalama",
+    "CSV dışa ve içe aktarma, yazdırma",
+    "Yalnızca toplamlarla çalışan yapay zekâ tasarruf önerisi"
+  ],
+  "howItWorks": [
+    "Ayı seç ve hazır kategorilerle başla",
+    "Planladığın ve gerçekleşen tutarları gir",
+    "Özet, 50/30/20 karşılaştırması ve grafikleri incele",
+    "İstersen tasarruf önerisi al ve verini CSV olarak yedekle"
+  ],
+  "techStack": ["JavaScript", "Chart.js", "HTML", "CSS", "localStorage", "Intl API", "Yapay zekâ (isteğe bağlı)"],
+  "category": "finans",
+  "emoji": "📊",
+  "disclaimer": "Bu araç bilgilendirme amaçlıdır, finansal danışmanlık değildir. Hesaplar girdiğin tutarlara dayanır ve tahminidir."
+}

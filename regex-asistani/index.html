@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regex Asistanı — Türkçe düzenli ifade üretici ve test aracı</title>
+<meta name="description" content="Ne aradığını Türkçe anlat, regex üretilsin; ya da deseni yapıştır, parça parça açıklansın. Canlı test, yakalama grupları, JavaScript ve Python kodu.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/regex-asistani/style.css">
+<style>:root{--accent:#6366F1}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">🧩 Yazılım</span>
+    <h1>Regex Asistanı</h1>
+    <p>Aradığını Türkçe anlat, düzenli ifadeyi al. Ya da elindeki deseni yapıştır, parça parça öğren. Canlı test et, JavaScript ve Python koduna çevir.</p>
+  </section>
+
+  <div class="wrap grid">
+    <section class="card">
+      <div class="tabs" role="group" aria-label="Çalışma modu">
+        <button type="button" data-mode="generate" aria-pressed="true">✍️ Tarif et</button>
+        <button type="button" data-mode="explain" aria-pressed="false">🔍 Açıkla</button>
+        <button type="button" data-mode="library" aria-pressed="false">📚 Hazır desenler</button>
+      </div>
+
+      <form id="generateForm" data-panel="generate">
+        <label for="descInput">Neyi eşleştirmek istiyorsun?</label>
+        <textarea id="descInput" maxlength="800" rows="3" placeholder="Örn: Metindeki 2024 ile başlayan sipariş numaralarını bul (2024-AB-1234 gibi)"></textarea>
+        <div class="row chips" id="descChips" aria-label="Örnek tarifler"></div>
+        <div class="row">
+          <button class="btn" id="generateBtn" type="submit">Regex üret</button>
+          <button class="btn ghost" id="demoBtn" type="button">Örnekle doldur</button>
+        </div>
+      </form>
+
+      <form id="explainForm" data-panel="explain" hidden>
+        <p class="small muted">Deseni aşağıdaki test alanına yaz ya da yapıştır, sonra açıklat. <code>/desen/gi</code> biçimi otomatik ayrılır.</p>
+        <label for="explainInput">Açıklanacak desen</label>
+        <input id="explainInput" class="mono" maxlength="1200" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="/^\d{5}$/m">
+        <div class="row">
+          <button class="btn" id="explainBtn" type="submit">Parça parça açıkla</button>
+          <button class="btn ghost" id="demoExplainBtn" type="button">Örnekle doldur</button>
+        </div>
+      </form>
+
+      <div data-panel="library" hidden>
+        <label for="librarySearch">Desen ara <span class="muted">(çevrimdışı çalışır)</span></label>
+        <input id="librarySearch" type="search" placeholder="telefon, IBAN, tarih…">
+        <div class="library" id="libraryList"></div>
+        <div id="savedBox"></div>
+      </div>
+      <div id="errBox" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="explanationCard" hidden aria-live="polite">
+      <div class="row between">
+        <h2 id="explanationTitle">Açıklama</h2>
+        <button class="btn ghost sm" id="reportBtn" type="button">⬇ Rapor (.md)</button>
+      </div>
+      <p id="explanationSummary"></p>
+      <div id="explanationWarning"></div>
+      <ol class="parts" id="partsList"></ol>
+      <div class="grid grid-2" id="examplesBox"></div>
+    </section>
+
+    <section class="card" id="testerCard">
+      <h2>Canlı test</h2>
+      <label for="patternInput">Desen</label>
+      <div class="pattern-row">
+        <span class="mono muted" aria-hidden="true">/</span>
+        <input id="patternInput" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="\d+">
+        <span class="mono muted" aria-hidden="true">/</span>
+        <input id="flagsInput" class="mono flags" maxlength="8" aria-label="Bayraklar" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="g">
+      </div>
+      <div class="row flag-row" id="flagBoxes"></div>
+      <div class="row">
+        <button class="btn ghost sm" id="copyPatternBtn" type="button">Deseni kopyala</button>
+        <button class="btn ghost sm" id="saveBtn" type="button">☆ Kaydet</button>
+        <button class="btn ghost sm" id="clearBtn" type="button">Temizle</button>
+      </div>
+      <label for="textInput">Test metni</label>
+      <textarea id="textInput" class="mono" rows="5" maxlength="20000" spellcheck="false" placeholder="Eşleşmeleri görmek istediğin metni yapıştır…"></textarea>
+      <div id="testStatus" class="status" role="status"></div>
+      <div class="highlight mono" id="highlightBox" tabindex="0" aria-label="Eşleşmelerin vurgulandığı metin"></div>
+      <div class="table-scroll" id="groupTable"></div>
+    </section>
+
+    <section class="card" id="codeCard">
+      <div class="row between">
+        <h2>Koda dönüştür</h2>
+        <div class="tabs small-tabs" role="group" aria-label="Programlama dili">
+          <button type="button" data-lang="js" aria-pressed="true">JavaScript</button>
+          <button type="button" data-lang="py" aria-pressed="false">Python</button>
+        </div>
+      </div>
+      <pre class="code" tabindex="0"><code id="codeBox"></code></pre>
+      <button class="btn ghost sm" id="copyCodeBtn" type="button">Kodu kopyala</button>
+      <h3>JavaScript ↔ Python farkları</h3>
+      <ul id="flavorList" class="small"></ul>
+    </section>
+  </div>
+</main>
+<script src="/shared/lab.js"></script>
+<script src="/regex-asistani/core.js"></script>
+<script src="/regex-asistani/library.js"></script>
+<script src="/regex-asistani/app.js"></script>
+</body>
+</html>

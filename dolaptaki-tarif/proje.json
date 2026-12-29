@@ -1,0 +1,26 @@
+{
+  "slug": "dolaptaki-tarif",
+  "title": "Dolaptakiyle Ne Pişirsem?",
+  "tagline": "Evdeki malzemelerden 3 ev yemeği önerisi",
+  "description": "Dolabındaki malzemeleri seç; süre, kişi sayısı, diyet ve alerjine göre yapay zekâ 3 Türk ev yemeği önersin. Eksikleri alışveriş listene ekle.",
+  "longDescription": "“Bugün ne pişirsem?” sorusu her evde her gün sorulur. Bu uygulama cevabı markete gitmeden, evde olanlardan başlayarak arar.\n\nMalzemelerini yazarak ya da hazır listeden dokunarak seçersin; vaktini, kişi sayısını, beslenme tercihini ve kaçınmak istediğin alerjenleri belirtirsin. Yapay zekâ süre, zorluk, kullanılan ve eksik malzemeler, yapılış adımları ve püf noktasıyla 3 tarif hazırlar.\n\nKişi sayısını değiştirince miktarlar yeniden hesaplanır. Eksikler alışveriş listene eklenir, beğendiğin tarifler favorilerinde kalır. Veriler yalnızca kendi tarayıcında saklanır; tarif istediğinde seçtiğin malzeme ve tercihler yapay zekâ servisine gönderilir.",
+  "features": [
+    "Malzeme etiketleri ve Türk mutfağına uygun hızlı seçim listesi",
+    "Süre, kişi sayısı, beslenme tercihi ve alerjen seçimi",
+    "Kullanılan ve eksik malzemeleri ayrı gösteren 3 tarif",
+    "Kişi sayısına göre miktar ölçekleme",
+    "Alışveriş listesi: işaretleme, kopyalama, indirme, yazdırma",
+    "Favori tarifler; tarifi kopyalama, indirme ve yazdırma",
+    "Seçilen alerjenler için ek kelime taraması ve uyarı"
+  ],
+  "howItWorks": [
+    "Evdeki malzemeleri ekle",
+    "Süre, kişi sayısı, diyet ve alerjenleri seç",
+    "“Tarif öner” düğmesine bas",
+    "Tarifi seç, eksikleri listene ekle ve pişir"
+  ],
+  "techStack": ["HTML", "CSS", "JavaScript", "localStorage", "Yapay zekâ (sunucu tarafı vekil)"],
+  "category": "gunluk",
+  "emoji": "🍲",
+  "disclaimer": "Tarifler yapay zekâ ile üretilir ve hata içerebilir. Alerjin veya özel bir diyetin varsa malzemeleri ve ürün etiketlerini kendin kontrol et; alerjen içermediği garanti edilmez."
+}

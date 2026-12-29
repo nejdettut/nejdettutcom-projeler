@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarayıcıda Python ile Veri Analizi · nejdettut.com</title>
+  <meta name="description" content="CSV dosyanı yükle; pandas ile incele, matplotlib ile grafiğini çiz, üretilen Python kodunu gör ve değiştir. Kurulum yok, verin cihazından çıkmaz.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/veri-gorsellestirici/style.css">
+  <style>:root{--accent:#6366F1}</style>
+</head>
+<body>
+  <section class="hero">
+    <span class="eyebrow"><span lang="en">Python · pandas · matplotlib</span></span>
+    <h1>Tarayıcıda Python ile Veri Analizi</h1>
+    <p>Dosyanı yükle ya da örnek veri seç. Tabloyu incele, grafiğini çiz ve arkasındaki Python kodunu öğren. Kurulum yok; verin cihazından çıkmaz.</p>
+  </section>
+
+  <main class="wrap stack">
+    <div id="engine" class="card engine" role="status" aria-live="polite">
+      <div class="row between"><strong id="engineText">Python hazırlanıyor…</strong><span id="enginePct" class="muted small">%0</span></div>
+      <progress id="engineBar" max="100" value="0" aria-label="Python yükleme durumu"></progress>
+      <p class="muted small" id="engineHint">İlk açılışta yaklaşık 20–30 MB indirilir; tarayıcın bunları saklar, sonraki ziyaretler daha hızlı açılır.</p>
+      <button type="button" class="btn ghost" id="retry" hidden>Tekrar dene</button>
+    </div>
+
+    <section class="card" aria-labelledby="h-data">
+      <h2 id="h-data"><span class="step">1</span> Veriyi seç</h2>
+      <div class="samples" id="samples"></div>
+      <label class="drop" id="drop" for="file">
+        <strong>Kendi CSV dosyanı yükle</strong>
+        <span class="muted small">Tıkla ya da sürükle bırak · .csv, .tsv, .txt · en fazla 5 MB</span>
+        <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls,text/csv">
+      </label>
+      <p class="muted small">Excel dosyan mı var? Excel'de <b>Dosya → Farklı Kaydet → CSV UTF-8</b> seçip kaydet. Noktalı virgül ve virgüllü ondalık sayılar otomatik tanınır.</p>
+      <div id="dataError" aria-live="assertive"></div>
+    </section>
+
+    <div id="workspace" hidden class="stack">
+      <section class="card" aria-labelledby="h-look">
+        <h2 id="h-look"><span class="step">2</span> Veriyi tanı</h2>
+        <div class="row" id="summary"></div>
+        <h3>İlk 10 satır <code>df.head(10)</code></h3>
+        <div class="scroll" id="head" tabindex="0" role="region" aria-label="İlk satırlar"></div>
+        <h3>Sütunlar ve eksik değerler <code>df.dtypes</code> · <code>df.isna().sum()</code></h3>
+        <div class="scroll" id="types" tabindex="0" role="region" aria-label="Sütun bilgileri"></div>
+        <h3>Özet istatistikler <code>df.describe()</code></h3>
+        <div class="scroll" id="describe" tabindex="0" role="region" aria-label="Özet istatistikler"></div>
+        <p class="muted small">count: dolu hücre · mean: ortalama · std: standart sapma · min/max: en küçük/büyük · 50%: ortanca (medyan)</p>
+        <details><summary>Python kodunu göster</summary><pre id="loadCode"></pre></details>
+        <div class="row">
+          <button type="button" class="btn ghost" id="exportCsv">Veriyi CSV indir</button>
+          <button type="button" class="btn ghost" id="exportStats">Özeti CSV indir</button>
+          <button type="button" class="btn ghost" id="reload">Veriyi sıfırla</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-chart">
+        <h2 id="h-chart"><span class="step">3</span> Grafik çiz</h2>
+        <form id="chartForm">
+          <div class="fields">
+            <div><label for="kind">Grafik türü</label>
+              <select id="kind"><option value="line">Çizgi</option><option value="bar">Sütun</option><option value="hist">Histogram</option><option value="scatter">Dağılım</option><option value="pie">Pasta</option></select></div>
+            <div><label for="xcol" id="xlabel">X ekseni</label><select id="xcol"></select></div>
+            <div id="yField"><label for="ycol">Değer (Y)</label><select id="ycol"></select></div>
+            <div id="aggField"><label for="agg">Birleştirme</label>
+              <select id="agg"><option value="none">Yok (her satır ayrı)</option><option value="sum">Toplam</option><option value="mean">Ortalama</option><option value="count">Adet say</option><option value="max">En yüksek</option><option value="min">En düşük</option></select></div>
+            <div id="binsField"><label for="bins">Aralık sayısı</label><input id="bins" type="number" min="2" max="100" value="10"></div>
+            <div><label for="color">Renk</label><input id="color" type="color" value="#2563eb"></div>
+            <div><label for="title">Başlık (isteğe bağlı)</label><input id="title" type="text" maxlength="100" placeholder="Otomatik"></div>
+          </div>
+          <p class="muted small" id="chartHint"></p>
+          <button class="btn" id="draw">Grafiği çiz</button>
+        </form>
+        <div id="chartError" aria-live="assertive"></div>
+        <figure id="chart" class="chart" hidden><img id="chartImg" alt=""></figure>
+        <div id="chartTools" hidden>
+          <details><summary>Python kodunu göster</summary><pre id="chartCode"></pre></details>
+          <div class="row" id="chartActions">
+            <button type="button" class="btn ghost" id="savePng">PNG indir</button>
+            <button type="button" class="btn ghost" id="copyCode">Kodu kopyala</button>
+            <button type="button" class="btn ghost" id="savePy">.py indir</button>
+            <button type="button" class="btn ghost" id="toEditor">Editöre aktar ve değiştir</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-code">
+        <h2 id="h-code"><span class="step">4</span> Kendi kodunu yaz</h2>
+        <p class="muted small"><code>df</code>, <code>pd</code>, <code>np</code> ve <code>plt</code> hazır. Son satırdaki ifade kendiliğinden yazdırılır. <b>Ctrl/⌘ + Enter</b> çalıştırır. Sekme tuşu odağı sonraki düğmeye taşır.</p>
+        <div class="row" id="snippets"></div>
+        <label for="editor">Python kodu</label>
+        <textarea id="editor" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="row">
+          <button type="button" class="btn" id="run">▶ Çalıştır</button>
+          <button type="button" class="btn ghost" id="stop" hidden>■ Durdur</button>
+        </div>
+        <div id="output" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/shared/lab.js"></script>
+  <script src="/veri-gorsellestirici/logic.js"></script>
+  <script src="/veri-gorsellestirici/samples.js"></script>
+  <script src="/veri-gorsellestirici/app.js"></script>
+</body>
+</html>

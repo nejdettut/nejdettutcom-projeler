@@ -1,0 +1,25 @@
+{
+  "slug": "readme-olusturucu",
+  "title": "README Oluşturucu",
+  "tagline": "GitHub projen için dakikalar içinde düzenli bir README.md",
+  "description": "Proje bilgilerini forma yaz; yapay zekâ ya da hazır şablon README.md dosyanı oluştursun. Canlı önizleme ile düzenle, kopyala veya indir.",
+  "longDescription": "İyi bir README, projeni ilk kez gören birinin ne işe yaradığını ve nasıl çalıştıracağını hemen anlamasını sağlar. Öğrenciler ve yeni başlayanlar için en zor kısım çoğu zaman boş sayfaya bakmaktır.\n\nREADME Oluşturucu proje adı, özellikler, teknolojiler, kurulum ve çalıştırma komutları gibi bilgileri adım adım sorar. İstersen yapay zekâ metni akıcı biçimde yazar; istersen internet bağlantısı gerektirmeyen şablon modu aynı bilgilerden düzenli bir dosya üretir.\n\nSonuç solda Markdown olarak düzenlenir, sağda canlı önizlenir. Hazır olduğunda README.md olarak indirebilir veya panoya kopyalayabilirsin.",
+  "features": [
+    "Yapay zekâ ile README yazma",
+    "Yapay zekâsız, tarayıcıda çalışan şablon modu",
+    "Türkçe veya İngilizce çıktı",
+    "Rozet, içindekiler, ekran görüntüsü, katkı ve yol haritası bölümleri",
+    "Yan yana düzenleyici ve canlı Markdown önizleme",
+    "README.md indirme ve panoya kopyalama",
+    "Form ve metin tarayıcıda otomatik saklanır"
+  ],
+  "howItWorks": [
+    "Proje bilgilerini forma yaz veya örnekle doldur",
+    "Dili, lisansı ve istediğin bölümleri seç",
+    "Yapay zekâ ile ya da şablondan oluştur",
+    "Önizleyip düzenle, README.md dosyasını indir"
+  ],
+  "techStack": ["JavaScript", "HTML", "CSS", "Yapay zekâ (LLM)", "Markdown", "localStorage"],
+  "category": "yazilim",
+  "emoji": "📝"
+}

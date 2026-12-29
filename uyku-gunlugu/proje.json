@@ -1,0 +1,13 @@
+{
+  "slug": "uyku-gunlugu",
+  "title": "Uyku Günlüğü ve Analizi",
+  "tagline": "Geceni kaydet, uyku düzenini grafiklerle gör",
+  "description": "Yatış, kalkış, gece uyanmaları, kafein ve ekran alışkanlığını kaydeden; süre, düzen, kalite ve uyku borcunu grafiklerle gösteren uyku günlüğü. İsteğe bağlı yapay zekâ haftalık yorumu sunar.",
+  "longDescription": "Ne kadar ve ne kadar düzenli uyuduğunu hafızadan tahmin etmek zordur. Uyku Günlüğü, her sabah bir dakikalık kayıtla bunu görünür hâle getirir.\n\nSon 14 güne ait ortalama süre, yatış saati sapması, kalite ortalaması ve hedefe göre uyku borcu hesaplanır. Grafikler süreyi, yatış-kalkış düzenini ve kaliteyi gün gün gösterir; yeterli kayıt olduğunda kafein ve ekran alışkanlığına göre kalite karşılaştırması da çıkar.\n\nKayıtlar tarayıcının yerel deposunda tutulur ve CSV olarak indirilip geri yüklenebilir. Haftalık yorum istendiğinde yalnızca sayısal özet yapay zekâya gönderilir; notlar ve tarihler gönderilmez.",
+  "features": ["Gece kaydı: yatış, kalkış, dalma süresi, uyanma, kafein, ekran, kalite", "Uyku süresi, düzen ve kalite grafikleri", "Ayarlanabilir hedefe göre uyku borcu", "Kafein ve ekran alışkanlığına göre kalite karşılaştırması", "CSV indirme ve yükleme", "Yapay zekâ ile haftalık uyku hijyeni yorumu", "Örnek veriyle hemen deneme"],
+  "howItWorks": ["Uyandığında gecenin bilgilerini gir.", "Özet ve grafiklerden süreni ve düzenini izle.", "İstersen “Haftalık yorum” ile son 14 günün sayısal özetini yorumlat.", "Kayıtlarını CSV olarak yedekle."],
+  "techStack": ["JavaScript", "Chart.js", "localStorage", "Yapay zekâ (sunucu vekili)", "HTML/CSS"],
+  "category": "saglik",
+  "emoji": "😴",
+  "disclaimer": "Bu araç tıbbi tanı koymaz; yalnızca genel bilgi ve takip içindir. Süren uykusuzluk ya da nefes durmalarının eşlik ettiği horlama için doktora başvurun."
+}

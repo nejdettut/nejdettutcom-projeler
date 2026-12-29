@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abonelik ve Fatura Takipçisi | nejdettut.com Projeler</title>
+<meta name="description" content="Aboneliklerini ve faturalarını tek yerde takip et: aylık ve yıllık toplam, 30 günlük ödeme takvimi, takvim hatırlatıcısı ve yedekleme.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/abonelik-takipcisi/style.css">
+<style>:root{--accent:#B45309}@media (prefers-color-scheme:dark){:root{--accent:#D97706}}</style>
+</head>
+<body>
+<section class="hero">
+  <span class="eyebrow">Finans</span>
+  <h1>Abonelik ve Fatura Takipçisi</h1>
+  <p>Her ay cebinden ne kadar çıktığını gör, yaklaşan ödemeleri kaçırma, kullanmadığın aboneliklerden ne kadar tasarruf edebileceğini hesapla. Veriler yalnızca bu tarayıcıda saklanır.</p>
+</section>
+
+<main class="wrap">
+  <noscript><div class="alert err">Bu uygulama için JavaScript açık olmalı.</div></noscript>
+  <div id="storageWarn"></div>
+
+  <section class="stats" aria-label="Özet">
+    <div class="card stat"><span class="muted small">Aylık toplam</span><strong id="statMonthly">₺0,00</strong><span class="muted small">ortalama</span></div>
+    <div class="card stat"><span class="muted small">Yıllık toplam</span><strong id="statYearly">₺0,00</strong><span class="muted small" id="statCount">0 kayıt</span></div>
+    <div class="card stat"><span class="muted small">Önümüzdeki 30 gün</span><strong id="statUpcoming">₺0,00</strong><span class="muted small" id="statUpcomingCount">0 ödeme</span></div>
+    <div class="card stat save"><span class="muted small">Yıllık tasarruf fırsatı</span><strong id="statSaving">₺0,00</strong><span class="muted small" id="statUnused">0 kullanılmayan</span></div>
+  </section>
+  <div id="rateWarn" aria-live="polite"></div>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="formTitle">
+      <h2 id="formTitle">Yeni kayıt ekle</h2>
+      <form id="itemForm" novalidate>
+        <label for="name">Ad</label>
+        <input id="name" maxlength="60" autocomplete="off" placeholder="Örn. Müzik servisi, Elektrik faturası">
+        <div class="two">
+          <div><label for="kind">Tür</label>
+            <select id="kind"><option value="subscription">Abonelik</option><option value="bill">Fatura</option></select></div>
+          <div><label for="category">Kategori</label><select id="category"></select></div>
+          <div><label for="amount">Tutar</label><input id="amount" inputmode="decimal" autocomplete="off" placeholder="149,90"></div>
+          <div><label for="currency">Para birimi</label>
+            <select id="currency"><option value="TRY">TRY (₺)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option></select></div>
+          <div><label for="cycle">Ödeme sıklığı</label>
+            <select id="cycle"><option value="weekly">Haftalık</option><option value="monthly" selected>Aylık</option><option value="yearly">Yıllık</option></select></div>
+          <div><label for="date">Sonraki ödeme tarihi</label><input id="date" type="date" min="2000-01-01" max="2100-12-31"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="autoRenew" checked> <span>Otomatik yenilenir / otomatik ödenir</span></label>
+        <p class="muted small hint">Kapalıysa tarih kendiliğinden ilerlemez; ödeyince “Ödendi” düğmesine basarsın.</p>
+        <label class="check"><input type="checkbox" id="unused"> <span>Bunu kullanmıyorum</span></label>
+        <div id="formError" role="alert"></div>
+        <div class="row actions">
+          <button class="btn" type="submit" id="saveBtn">Ekle</button>
+          <button class="btn ghost" type="button" id="cancelBtn" hidden>Vazgeç</button>
+        </div>
+      </form>
+
+      <hr>
+      <h3>Döviz kuru ve hatırlatma</h3>
+      <p class="muted small">Kurları sen girersin (1 birim kaç TL). Uygulama kur çekmez.</p>
+      <div class="two">
+        <div><label for="rateUSD">1 USD = ? TL</label><input id="rateUSD" inputmode="decimal" autocomplete="off"></div>
+        <div><label for="rateEUR">1 EUR = ? TL</label><input id="rateEUR" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <label for="remind">Takvim hatırlatması</label>
+      <select id="remind">
+        <option value="0">Ödeme günü (09.00)</option>
+        <option value="1">1 gün önce (09.00)</option>
+        <option value="3">3 gün önce (09.00)</option>
+        <option value="7">7 gün önce (09.00)</option>
+      </select>
+    </section>
+
+    <div class="stack">
+      <section class="card" aria-labelledby="listTitle">
+        <div class="head">
+          <h2 id="listTitle">Kayıtlarım</h2>
+          <button class="btn ghost sm" type="button" id="demoBtn">Örnekle doldur</button>
+        </div>
+        <div class="filters" role="group" aria-label="Filtre">
+          <button type="button" data-filter="all" aria-pressed="true">Tümü</button>
+          <button type="button" data-filter="subscription" aria-pressed="false">Abonelik</button>
+          <button type="button" data-filter="bill" aria-pressed="false">Fatura</button>
+          <button type="button" data-filter="unused" aria-pressed="false">Kullanmıyorum</button>
+        </div>
+        <ul id="list" class="items"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="calTitle">
+        <h2 id="calTitle">Ödeme takvimi (30 gün)</h2>
+        <div id="calendar"></div>
+      </section>
+
+      <section class="card" aria-labelledby="catTitle">
+        <h2 id="catTitle">Kategorilere göre aylık gider</h2>
+        <div id="categories"></div>
+      </section>
+
+      <section class="card" aria-labelledby="backupTitle">
+        <h2 id="backupTitle">Yedekleme ve aktarma</h2>
+        <p class="muted small">Tarayıcı verilerini silersen kayıtlar da silinir; ara sıra yedek al.</p>
+        <div class="row">
+          <button class="btn ghost sm" type="button" id="exportJson">JSON indir</button>
+          <button class="btn ghost sm" type="button" id="exportCsv">CSV indir</button>
+          <button class="btn ghost sm" type="button" id="exportIcs">Tümünü takvime aktar (.ics)</button>
+          <button class="btn ghost sm" type="button" id="importBtn">Yedekten yükle</button>
+          <input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" hidden>
+        </div>
+        <div id="backupMsg" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="alert info small">Toplamlar girdiğin tutar ve kurlara dayanan tahminlerdir; finansal danışmanlık değildir. Aylık karşılık hesabı: haftalık × 52 ÷ 12, yıllık ÷ 12.</p>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button type="button" id="undoBtn">Geri al</button></div>
+
+<script src="/shared/lab.js"></script>
+<script src="/abonelik-takipcisi/app.js"></script>
+</body>
+</html>

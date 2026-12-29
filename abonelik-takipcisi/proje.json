@@ -1,0 +1,26 @@
+{
+  "slug": "abonelik-takipcisi",
+  "title": "Abonelik ve Fatura Takipçisi",
+  "tagline": "Her ay neye ne kadar ödediğini gör, hiçbir ödemeyi kaçırma.",
+  "description": "Aboneliklerini ve faturalarını tek listede toplayan, aylık ve yıllık toplamı, 30 günlük ödeme takvimini ve olası tasarrufu gösteren uygulama. Veriler yalnızca tarayıcında kalır.",
+  "longDescription": "Küçük küçük kesilen abonelikler ve farklı günlere dağılan faturalar, ay sonunda beklenmedik bir toplam oluşturur. Bu uygulama hepsini tek yerde toplar; haftalık, aylık ve yıllık ödemeleri karşılaştırılabilir hâle getirir.\n\nTL, dolar ve euro tutarları girebilirsin. Döviz kurunu sen belirlersin; toplamlar bu kurla TL'ye çevrilir. “Kullanmıyorum” olarak işaretlediğin kayıtların yıllık tutarı tasarruf fırsatı olarak ayrıca gösterilir.\n\nHer kayıt için takvim dosyası (.ics) indirip telefonunun ya da bilgisayarının takviminde tekrarlayan hatırlatıcı kurabilirsin. Verilerini JSON veya CSV olarak yedekleyip geri yükleyebilirsin.",
+  "features": [
+    "Haftalık, aylık ve yıllık abonelik ve fatura kaydı",
+    "TL, USD ve EUR desteği, kullanıcının girdiği kurla hesaplama",
+    "Aylık ve yıllık toplam, kategori dağılımı",
+    "Önümüzdeki 30 günün ödeme takvimi ve gecikmiş ödeme uyarısı",
+    "“Kullanmıyorum” işareti ve yıllık tasarruf hesabı",
+    "Kayıt başına ya da toplu .ics takvim hatırlatıcısı",
+    "JSON ve CSV yedekleme, yedekten geri yükleme"
+  ],
+  "howItWorks": [
+    "Ad, tutar, sıklık ve sonraki ödeme tarihini gir ya da “Örnekle doldur” ile dene.",
+    "Döviz kullanıyorsan kuru yaz.",
+    "Toplamları ve yaklaşan ödemeleri incele; kullanmadıklarını işaretle.",
+    "Hatırlatıcıyı takvimine ekle ve ara sıra yedek al."
+  ],
+  "techStack": ["JavaScript", "HTML", "CSS", "localStorage", "iCalendar (.ics)", "CSV/JSON"],
+  "category": "finans",
+  "emoji": "🔁",
+  "disclaimer": "Toplamlar girdiğin tutar ve kurlara dayanan tahminlerdir; finansal danışmanlık değildir."
+}

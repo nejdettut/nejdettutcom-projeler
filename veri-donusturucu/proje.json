@@ -1,0 +1,26 @@
+{
+  "slug": "veri-donusturucu",
+  "title": "JSON · CSV · YAML Dönüştürücü ve Doğrulayıcı",
+  "tagline": "Dosyanı bırak, hatayı satırıyla gör, istediğin biçime çevir.",
+  "description": "JSON, CSV ve YAML verilerini otomatik tanıyan, Türkçe hata mesajlarıyla doğrulayan ve birbirine dönüştüren araç. Veriler tarayıcından çıkmaz.",
+  "longDescription": "Bir API yanıtını Excel'de açmak, Excel'den aldığın listeyi JSON'a çevirmek ya da bozuk bir ayar dosyasındaki hatayı bulmak gündelik ama uğraştırıcı işlerdir. Bu araç dosyayı sürükleyip bırakman veya metni yapıştırman için tasarlandı; biçimi kendisi tanır.\n\nHata varsa satır ve sütun numarasını, ne yapman gerektiğini anlatan Türkçe bir mesajla gösterir ve tek tıkla hatalı yere götürür.\n\nTürkçe Excel düşünülerek noktalı virgül ayırıcı, virgüllü ondalık, UTF-8 BOM ve Windows-1254 kodlu dosya desteği eklendi. Tüm işlemler tarayıcında yapılır; verilerin hiçbir sunucuya gönderilmez.",
+  "features": [
+    "Sürükle-bırak, dosya seçme veya yapıştırma; otomatik biçim tanıma",
+    "Satır ve sütun bilgili Türkçe hata mesajları",
+    "JSON güzelleştirme ve sıkıştırma (sayılar olduğu gibi korunur)",
+    "JSON, CSV ve YAML arasında dönüştürme",
+    "İç içe alanları noktalı sütun adlarına açma ve geri toplama",
+    "Sıralanabilir, filtrelenebilir tablo önizlemesi",
+    "Noktalı yol ile JSON sorgulama",
+    "Sonucu indirme veya kopyalama"
+  ],
+  "howItWorks": [
+    "Dosyanı bırak, metni yapıştır veya örnek veriyle doldur.",
+    "Biçim tanınır ve doğrulanır; hata varsa satırı gösterilir.",
+    "Hedef biçimi ve seçenekleri belirle.",
+    "Tabloda incele, yol ile sorgula, sonucu indir."
+  ],
+  "techStack": ["JavaScript", "HTML", "CSS", "js-yaml", "Vercel"],
+  "category": "yazilim",
+  "emoji": "🔄"
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haftalık Yemek Planı ve Alışveriş Listesi | nejdettut.com</title>
+  <meta name="description" content="Aile büyüklüğü, bütçe ve zamanına göre 7 günlük Türk ev yemeği menüsü ve reyonlara ayrılmış alışveriş listesi.">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/haftalik-menu/style.css">
+  <style>:root{--accent:#E11D48}</style>
+</head>
+<body>
+  <header class="hero">
+    <span class="eyebrow">🗓️ Günlük Yaşam</span>
+    <h1>Haftalık Yemek Planı ve Alışveriş Listesi</h1>
+    <p>“Bu akşam ne pişirsem?” derdine son: evine uygun 7 günlük menüyü ve market listesini birlikte hazırla.</p>
+  </header>
+
+  <main class="wrap">
+    <form id="form" class="card no-print" novalidate>
+      <h2 class="step">1. Evini anlat</h2>
+      <div class="grid fields">
+        <div>
+          <label for="people">Kaç kişilik?</label>
+          <input id="people" type="number" min="1" max="12" value="3" inputmode="numeric">
+        </div>
+        <div>
+          <label for="budget">Bütçe</label>
+          <select id="budget">
+            <option value="ekonomik">Ekonomik</option>
+            <option value="orta" selected>Orta</option>
+            <option value="rahat">Rahat</option>
+          </select>
+        </div>
+        <div>
+          <label for="time">Bir öğün için mutfakta en fazla</label>
+          <select id="time">
+            <option value="20">20 dakika</option>
+            <option value="40" selected>40 dakika</option>
+            <option value="60">1 saat</option>
+            <option value="90">1,5 saat</option>
+          </select>
+        </div>
+      </div>
+      <fieldset>
+        <legend>Hangi öğünler planlansın?</legend>
+        <label class="chip"><input type="checkbox" name="meal" value="kahvalti"> Kahvaltı</label>
+        <label class="chip"><input type="checkbox" name="meal" value="ogle"> Öğle</label>
+        <label class="chip"><input type="checkbox" name="meal" value="aksam" checked> Akşam</label>
+      </fieldset>
+      <div class="grid grid-2">
+        <div>
+          <label for="likes">Tercihler (isteğe bağlı)</label>
+          <textarea id="likes" maxlength="400" placeholder="Örn. haftada 1 balık, sebze ağırlıklı, çocuklar makarna sever"></textarea>
+        </div>
+        <div>
+          <label for="dislikes">Sevilmeyenler / yenmeyenler (virgülle)</label>
+          <textarea id="dislikes" maxlength="300" placeholder="Örn. patlıcan, pırasa, sakatat"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn" id="generate">Menümü hazırla</button>
+        <button type="button" class="ghost" id="fill">Örnekle doldur</button>
+        <button type="button" class="ghost" id="demo">Örnek haftayı göster</button>
+      </div>
+      <p class="small muted">Bu uygulama tıbbi veya diyet tavsiyesi vermez. Alerji ve hastalık durumunda malzemeleri kendin kontrol et, uzmana danış.</p>
+      <div id="error" role="alert"></div>
+      <p id="status" class="small muted" aria-live="polite"></p>
+    </form>
+
+    <section id="empty" class="card empty no-print">
+      <div aria-hidden="true">🍲 🥗 🛒</div>
+      <p>Henüz bir planın yok. Formu doldurup <strong>Menümü hazırla</strong> de ya da önce örnek haftaya göz at.</p>
+    </section>
+
+    <div id="output" hidden>
+      <div class="toolbar no-print">
+        <button type="button" class="ghost" id="share">Paylaş</button>
+        <button type="button" class="ghost" id="copy">Metni kopyala</button>
+        <button type="button" class="ghost" id="download">.txt indir</button>
+        <button type="button" class="ghost" id="print">Yazdır</button>
+        <button type="button" class="ghost danger" id="clear">Planı sil</button>
+      </div>
+      <p id="notice" class="alert info" hidden></p>
+
+      <section aria-labelledby="planTitle">
+        <h2 id="planTitle" class="step">2. Haftanın menüsü</h2>
+        <p class="small muted no-print">Bir yemeği başka güne sürükle ya da “Güne taşı” listesini kullan. Beğenmediğini “Başka öner” ile yenile; alışveriş listesi kendiliğinden güncellenir.</p>
+        <div id="plan" class="days"></div>
+      </section>
+
+      <section aria-labelledby="listTitle" class="list-section">
+        <h2 id="listTitle" class="step">3. Alışveriş listesi</h2>
+        <p class="small muted" id="progress" aria-live="polite"></p>
+        <div id="list" class="aisles"></div>
+        <form id="addForm" class="add no-print">
+          <label for="extra" class="sr">Listeye ürün ekle</label>
+          <input id="extra" maxlength="60" placeholder="Listeye ürün ekle (örn. çay, peçete)">
+          <button type="submit" class="ghost">Ekle</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/shared/lab.js"></script>
+  <script src="/haftalik-menu/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sağlıklı Alışkanlık Takipçisi — nejdettut.com Projeler</title>
+<meta name="description" content="Su, yürüyüş, sebze-meyve, ekran molası, uyku ve okuma alışkanlıklarını günlük işaretle; serilerini, ısı haritanı ve haftalık ilerlemeni gör.">
+<link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/aliskanlik-takipcisi/style.css">
+<style>:root{--accent:#047857}</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">Sağlık ✅</span>
+    <h1>Sağlıklı Alışkanlık Takipçisi</h1>
+    <p>Küçük adımlar, düzenli tekrar. Gününü birkaç dokunuşla işaretle, serini koru ve haftanı tek bakışta gör. Verilerin yalnızca bu tarayıcıda kalır.</p>
+    <div class="row hero-actions">
+      <button type="button" class="btn ghost" id="demoBtn">Örnekle doldur</button>
+      <button type="button" class="btn ghost" id="undoDemoBtn" hidden>Örneği kaldır</button>
+    </div>
+    <p class="alert info" id="demoNote" hidden>Örnek veriler gösteriliyor. “Örneği kaldır” ile kendi verilerine dönersin.</p>
+    <p class="alert err" id="storageNote" role="alert" hidden></p>
+  </section>
+
+  <div class="wrap stack">
+    <section class="card" aria-labelledby="todayTitle">
+      <div class="day-head">
+        <div>
+          <h2 id="todayTitle">Bugün</h2>
+          <p class="muted small" id="daySummary" aria-live="polite"></p>
+        </div>
+        <div class="ring" id="ring" aria-hidden="true"><span id="ringText">%0</span></div>
+      </div>
+      <div class="date-nav">
+        <button type="button" class="icon-btn" id="prevDay" aria-label="Önceki gün">‹</button>
+        <label class="sr-only" for="dateInput">Tarih</label>
+        <input type="date" id="dateInput">
+        <button type="button" class="icon-btn" id="nextDay" aria-label="Sonraki gün">›</button>
+        <button type="button" class="btn ghost compact" id="todayBtn">Bugüne dön</button>
+      </div>
+      <ul class="habit-list" id="habitList"></ul>
+      <button type="button" class="btn" id="addBtn">+ Alışkanlık ekle</button>
+
+      <form id="habitForm" class="habit-form" hidden>
+        <h3 id="formTitle">Yeni alışkanlık</h3>
+        <div class="form-grid">
+          <div class="span2"><label for="fName">Ad</label><input id="fName" maxlength="40" required placeholder="Örn. Esneme hareketi"></div>
+          <div><label for="fEmoji">Simge</label><input id="fEmoji" maxlength="4" placeholder="🧘"></div>
+          <div><label for="fTarget">Günlük hedef</label><input id="fTarget" type="number" inputmode="decimal" min="0.5" max="100000" step="0.5" required value="1"></div>
+          <div><label for="fUnit">Birim</label><input id="fUnit" maxlength="16" placeholder="kez, dakika…"></div>
+          <div><label for="fStep">Artış miktarı (+/−)</label><input id="fStep" type="number" inputmode="decimal" min="0.5" max="10000" step="0.5" required value="1"></div>
+        </div>
+        <div class="row form-actions">
+          <button type="submit" class="btn">Kaydet</button>
+          <button type="button" class="btn ghost" id="cancelForm">Vazgeç</button>
+          <button type="button" class="btn ghost danger" id="deleteHabit" hidden>Alışkanlığı sil</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="weekTitle">
+      <h2 id="weekTitle">Son 7 gün</h2>
+      <div class="stats" id="stats"></div>
+      <p class="muted small">Her sütun, o gün hedeflerine ortalama ne kadar yaklaştığını gösterir.</p>
+      <div class="chart-box"><canvas id="weekChart" role="img" aria-label="Son 7 günün tamamlanma yüzdesi grafiği. Değerler aşağıdaki tabloda da yer alır."></canvas></div>
+      <p class="alert info" id="chartFallback" hidden>Grafik kütüphanesi yüklenemedi; değerleri tablodan izleyebilirsin.</p>
+      <details id="weekDetails"><summary>Tablo olarak göster</summary><div class="table-scroll" id="weekTable"></div></details>
+      <h3>Alışkanlığa göre</h3>
+      <ul class="meters" id="meters"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="heatTitle">
+      <h2 id="heatTitle">Seriler ve ısı haritası</h2>
+      <label for="heatSelect">Alışkanlık</label>
+      <select id="heatSelect"></select>
+      <div class="stats" id="streaks"></div>
+      <div class="heat-scroll" id="heatScroll"><div id="heatmap"></div></div>
+      <div class="legend small muted" aria-hidden="true">Az <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Hedef tamam</div>
+      <p class="muted small">Bir güne dokunarak (veya ok tuşları ve Enter ile) o günü açıp düzenleyebilirsin.</p>
+    </section>
+
+    <section class="card" aria-labelledby="aiTitle">
+      <h2 id="aiTitle">Haftalık değerlendirme</h2>
+      <p class="muted small">Yapay zekâya yalnızca tamamlanma yüzdeleri gönderilir. Günlük kayıtların, tarihler ve özel alışkanlık adların gönderilmez.</p>
+      <details><summary>Gönderilecek metni gör</summary><pre id="aiPreview"></pre></details>
+      <div class="row form-actions">
+        <button type="button" class="btn" id="aiBtn">Haftamı değerlendir</button>
+        <button type="button" class="btn ghost" id="copyBtn" hidden>Kopyala</button>
+      </div>
+      <div id="aiError" role="alert"></div>
+      <div class="result md" id="aiResult" aria-live="polite"></div>
+      <p class="alert info small">Bu uygulama genel sağlıklı yaşam takibi içindir; tıbbi tavsiye, tanı veya tedavi yerine geçmez. Hedefler herkese göre değişir. Bir şikâyetin veya sağlık sorunun varsa doktora ya da diyetisyene danış.</p>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card" aria-labelledby="icsTitle">
+        <h2 id="icsTitle">Takvim hatırlatıcısı</h2>
+        <p class="muted small">Seçtiğin saatte her gün tekrar eden bir <code>.ics</code> dosyası indir; Google Takvim, Outlook veya telefon takvimine ekle.</p>
+        <fieldset><legend>Alışkanlıklar</legend><div id="icsHabits"></div></fieldset>
+        <label for="icsTime">Saat</label><input type="time" id="icsTime" value="20:00">
+        <div class="row form-actions"><button type="button" class="btn" id="icsBtn">.ics indir</button></div>
+        <p class="small" id="icsMsg" role="status"></p>
+      </section>
+      <section class="card" aria-labelledby="backupTitle">
+        <h2 id="backupTitle">Yedekleme</h2>
+        <p class="muted small">Tarayıcı verileri silinirse kayıtların da silinir. Ara sıra yedek al; başka cihaza da bu dosyayla taşıyabilirsin.</p>
+        <div class="row form-actions">
+          <button type="button" class="btn" id="backupBtn">Yedek indir (JSON)</button>
+          <button type="button" class="btn ghost" id="restoreBtn">Yedekten yükle</button>
+          <button type="button" class="btn ghost" id="csvBtn">CSV indir</button>
+        </div>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+        <p class="small" id="backupMsg" role="status"></p>
+        <button type="button" class="btn ghost danger" id="resetBtn">Tüm verileri sil</button>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/shared/lab.js"></script>
+<script src="/aliskanlik-takipcisi/app.js"></script>
+</body>
+</html>

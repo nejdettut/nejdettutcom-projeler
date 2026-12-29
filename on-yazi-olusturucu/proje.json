@@ -1,0 +1,25 @@
+{
+  "slug": "on-yazi-olusturucu",
+  "title": "Ön Yazı (Cover Letter) Oluşturucu",
+  "tagline": "İş ilanına özel ön yazı, birkaç saniyede.",
+  "description": "İş ilanını ve deneyim notlarını yapıştır; yapay zekâ ilana özel Türkçe veya İngilizce ön yazı hazırlasın ve hangi şartları karşıladığını göstersin.",
+  "longDescription": "Aynı ön yazıyı her ilana göndermek başvurunu sıradanlaştırır; her ilan için baştan yazmak ise zaman alır. Bu uygulama iş ilanındaki beklentilerle senin deneyim notlarını karşılaştırıp ilana özel bir metin hazırlar.\n\nTonu (resmi, samimi, özgüvenli), dili (Türkçe, İngilizce) ve uzunluğu sen seçersin. Karşılanan şartlar listelenir, bir şarta tıkladığında mektuptaki ilgili cümle seçilir. Eksik görünen şartlar ve başvuru ipuçları da ayrıca gösterilir.\n\nMetni ekranda düzenleyebilir, kopyalayabilir, .txt veya Word'de açılabilen .html olarak indirebilir, yazdırabilir ve taslak olarak tarayıcında saklayabilirsin. Göndermeden önce metindeki her bilginin doğru olduğunu kontrol et.",
+  "features": [
+    "İlana özel Türkçe veya İngilizce ön yazı",
+    "Üç ton ve üç uzunluk seçeneği",
+    "Karşılanan ve eksik şart analizi",
+    "Şarta tıklayınca ilgili cümleyi seçme",
+    "Düzenlenebilir metin ve birden fazla sürüm",
+    "Kopyalama, .txt ve Word uyumlu .html indirme, yazdırma",
+    "Tarayıcıda saklanan taslaklar"
+  ],
+  "howItWorks": [
+    "İş ilanını ve kısa deneyim notlarını yapıştır.",
+    "Ton, dil ve uzunluk seç.",
+    "Yapay zekâ ön yazıyı ve şart analizini hazırlasın.",
+    "Metni düzenle, kopyala, indir veya taslak olarak kaydet."
+  ],
+  "techStack": ["HTML", "CSS", "JavaScript", "Yapay zekâ (sunucu tarafı ara katman)", "localStorage"],
+  "category": "kariyer",
+  "emoji": "✉️"
+}
